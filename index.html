@@ -411,6 +411,36 @@ button{cursor:pointer;background:none;border:0;padding:0}
 @media (prefers-reduced-motion:reduce){.sp-chip.now .sp-cd,.sp-b{animation:none}}
 @media (max-width:560px){#planBtn span,#todoBtn span{display:none}#planBtn,#todoBtn{padding:0 11px}}
 @media (max-width:560px){.bar .l{flex:1 1 0;min-width:0}.bar .r{flex:0 0 auto;gap:0}.bar .r .ib{width:38px}.bar .r .dv,#bSplit,#bGen,#bTodo{display:none}#edTitle{min-width:0;padding:6px 4px}}
+.mb{grid-column:1/-1;display:flex;flex-direction:column;gap:16px;max-width:1120px;width:100%}
+.mb-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 12px 12px 14px;background:var(--chrome);border:1px solid var(--line);border-radius:16px}
+.mb-logo{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--accs);color:var(--acc);flex:none}
+.mb-who{display:flex;flex-direction:column;line-height:1.3;min-width:0}.mb-who b{font-size:16px}.mb-who span{font-size:13px;color:var(--mut)}
+.mb-busy svg{animation:spSpin .9s linear infinite}
+.mb-warn{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--dan) 10%,var(--chrome));color:var(--dan);font-weight:600;font-size:14px}.mb-warn span{flex:1 1 220px}
+.mb-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.mb-c{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--chrome);border:1px solid var(--line);border-radius:16px;text-align:left;min-height:82px;transition:transform .15s,box-shadow .15s;color:var(--ink)}
+.mb-c:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.mb-c:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mb-c>i{width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--mc) 16%,var(--chrome));color:var(--mc);border:1px solid color-mix(in srgb,var(--mc) 30%,transparent);display:grid;place-items:center;flex:none;font-style:normal;font-weight:800;font-size:16px}
+.mb-c>div{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.mb-c b{font-size:15px;line-height:1.3;overflow-wrap:break-word;hyphens:auto}.mb-c>div span{font-size:13px;color:var(--mut)}
+.mb-new{background:var(--acc);color:light-dark(#fff,#0d1020);font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;flex:none;white-space:nowrap}
+.mb-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mb-top h2{margin:0;font-size:clamp(20px,2.4vw,26px);line-height:1.2;flex:1 1 260px;letter-spacing:-.01em}.mb-top a.btn{text-decoration:none;color:var(--ink)}
+.mb-sec{background:var(--chrome);border:1px solid var(--line);border-radius:16px;padding:4px 6px 8px}
+.mb-sec h3{margin:12px 12px 6px;font-size:13.5px;color:var(--mut);font-weight:700}
+.mb-f{display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:12px}.mb-f:hover{background:var(--hov)}
+.mb-f.new{background:color-mix(in srgb,var(--acc) 6%,transparent)}
+.mb-ty{width:40px;height:48px;border-radius:7px 14px 7px 7px;background:color-mix(in srgb,var(--tc) 13%,var(--chrome));color:var(--tc);border:1px solid color-mix(in srgb,var(--tc) 32%,var(--line));display:grid;place-items:end center;padding-bottom:6px;font-size:10px;font-weight:800;letter-spacing:.03em;flex:none}
+.mb-fn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.mb-fn b{font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:break-word;hyphens:auto}.mb-fn span{font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.mb-b{font-style:normal;font-size:11.5px;font-weight:700;border-radius:6px;padding:0 7px;white-space:nowrap;line-height:1.6}.mb-b.n{background:var(--acc);color:light-dark(#fff,#0d1020)}.mb-b.in{background:color-mix(in srgb,#22a55b 15%,var(--chrome));color:light-dark(#17703d,#7be0a6)}
+.mb-act{display:flex;gap:4px;align-items:center;flex:none}.mb-act .btn{height:38px;padding:0 12px;font-size:14px;gap:6px}.mb-act button[disabled]{opacity:.5;pointer-events:none}
+.mb-panel{background:var(--chrome);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;max-width:600px}.mb-panel h2{margin:0;font-size:22px}.mb-panel p{margin:0;color:var(--mut);line-height:1.5}
+.mb-empty{color:var(--mut);margin:6px 2px}
+.mb-dlg.off .mb-more{display:none}.mb-dlg p{line-height:1.5}.mb-dlg a{color:var(--acc);font-weight:600}
+.mb-sw{font-size:15px;font-weight:600;margin-bottom:14px}
+.mb-steps{margin:0 0 16px;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5}
+.mb-alt{color:var(--mut)}details.mb-alt{margin:0 0 12px;font-size:14px}details.mb-alt summary{cursor:pointer;font-weight:600;color:var(--acc);margin-bottom:8px}
+.tin{height:44px;border-radius:11px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;width:100%;color:var(--ink)}.tin:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.mb-err{color:var(--dan);font-weight:600;margin:0 0 12px}.mb-ok{color:light-dark(#17703d,#7be0a6);font-weight:600;margin:0 0 12px}.mb-note{color:var(--mut);margin:4px 0 0}
+@media (max-width:560px){.mb-f{flex-wrap:wrap}.mb-act{margin-left:52px}.mb-head .mb-who{flex:1 1 0}.mb-head .td-sp{display:none}}
 </style>
 </head>
 <body>
@@ -496,7 +526,7 @@ paper:'<path d="M6 3.5h12a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1
 pdf:'<path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5"/><path d="M8.5 16.5h7M8.5 13h7"/>',
 keys:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-6a1.5 1.5 0 0 1 3 0v6m0-4.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7-6.5 7-3 0-4.2-1.4-6-4.5L3.3 13a1.5 1.5 0 0 1 2.5-1.6L8 14"/>',
 cover:'<path d="M6 3.5h11.5A1.5 1.5 0 0 1 19 5v14a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.5z"/><path d="M8 3.5v17"/><rect x="10.5" y="7" width="6" height="3.5" rx=".6"/>',
-rename:'<path d="M4 20h16"/><path d="M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4z"/>',print:'<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/>',cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M7.5 14h3M13.5 14h3M7.5 17.5h3"/>',refresh:'<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.6h-4.6"/>',share:'<path d="M12 3.5v11.5"/><path d="M8 7.5l4-4 4 4"/><path d="M6.5 11H6a1.5 1.5 0 0 0-1.5 1.5v6.5A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-6.5A1.5 1.5 0 0 0 18 11h-.5"/>',todo:'<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M7.5 8.5l1.6 1.6 2.9-3.1M14 9h3M7.5 15l1.6 1.6 2.9-3.1M14 15.5h3"/>',split:'<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M12 4.5v15"/>',crop:'<path d="M7 3v14h14"/><path d="M3 7h14v14"/>',swap:'<path d="M5 8h13l-3.5-3.5"/><path d="M19 16H6l3.5 3.5"/>',chevd:'<path d="M6 9l6 6 6-6"/>',camera:'<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-1.8h5.4L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.4" r="3.4"/>',bone:'<path d="M7.2 4.3a2.3 2.3 0 0 0-3.4 2.9 2.3 2.3 0 0 0 2.5 3.2l7.3 7.3a2.3 2.3 0 0 0 3.2 2.5 2.3 2.3 0 0 0 2.9-3.4 2.3 2.3 0 0 0-2.9-2.6l-7-7a2.3 2.3 0 0 0-2.6-2.9z"/>',spark:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.6 15.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',cards:'<rect x="3" y="8" width="14" height="11" rx="2"/><path d="M7 5h11a3 3 0 0 1 3 3v8"/><path d="M7 13.5h6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',play:'<path d="M8 5.5v13l10.5-6.5z"/>',muscle:'<path d="M6 20c-1.5-4-.5-8.5 3-10.5l2.5-5 3.5 1.2-1.6 4.3c3.3 1.4 5.3 4.6 4.6 8.5"/><path d="M9.5 14.5c2-1.2 4.4-1 6.3.8"/>',arrow:'<path d="M5 19L18 6"/><path d="M9 6h9v9"/>',tape:'<path d="M3.5 9.5l15-5 2 6-15 5z"/><path d="M7 8.3l2 6M11 7l2 6M15 5.7l2 6" stroke-opacity=".55"/>',insert:'<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 8v8M8 12h8"/>',ruler:'<path d="M3 15.5L15.5 3 21 8.5 8.5 21z"/><path d="M7.5 11.5l1.8 1.8M10 9l1.2 1.2M12.5 6.5l1.8 1.8M15 4l1.2 1.2"/>',alL:'<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>',alC:'<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>',alR:'<path d="M4 6h16M10 10h10M4 14h16M10 18h10"/>',open:'<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/>'};
+rename:'<path d="M4 20h16"/><path d="M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4z"/>',print:'<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/>',cap:'<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6v4.4c0 1.3 2.5 2.9 5.5 2.9s5.5-1.6 5.5-2.9v-4.4"/><path d="M21.5 9.5v5.5"/>',dl:'<path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/>',cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M7.5 14h3M13.5 14h3M7.5 17.5h3"/>',refresh:'<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.6h-4.6"/>',share:'<path d="M12 3.5v11.5"/><path d="M8 7.5l4-4 4 4"/><path d="M6.5 11H6a1.5 1.5 0 0 0-1.5 1.5v6.5A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-6.5A1.5 1.5 0 0 0 18 11h-.5"/>',todo:'<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M7.5 8.5l1.6 1.6 2.9-3.1M14 9h3M7.5 15l1.6 1.6 2.9-3.1M14 15.5h3"/>',split:'<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M12 4.5v15"/>',crop:'<path d="M7 3v14h14"/><path d="M3 7h14v14"/>',swap:'<path d="M5 8h13l-3.5-3.5"/><path d="M19 16H6l3.5 3.5"/>',chevd:'<path d="M6 9l6 6 6-6"/>',camera:'<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-1.8h5.4L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.4" r="3.4"/>',bone:'<path d="M7.2 4.3a2.3 2.3 0 0 0-3.4 2.9 2.3 2.3 0 0 0 2.5 3.2l7.3 7.3a2.3 2.3 0 0 0 3.2 2.5 2.3 2.3 0 0 0 2.9-3.4 2.3 2.3 0 0 0-2.9-2.6l-7-7a2.3 2.3 0 0 0-2.6-2.9z"/>',spark:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.6 15.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',cards:'<rect x="3" y="8" width="14" height="11" rx="2"/><path d="M7 5h11a3 3 0 0 1 3 3v8"/><path d="M7 13.5h6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',play:'<path d="M8 5.5v13l10.5-6.5z"/>',muscle:'<path d="M6 20c-1.5-4-.5-8.5 3-10.5l2.5-5 3.5 1.2-1.6 4.3c3.3 1.4 5.3 4.6 4.6 8.5"/><path d="M9.5 14.5c2-1.2 4.4-1 6.3.8"/>',arrow:'<path d="M5 19L18 6"/><path d="M9 6h9v9"/>',tape:'<path d="M3.5 9.5l15-5 2 6-15 5z"/><path d="M7 8.3l2 6M11 7l2 6M15 5.7l2 6" stroke-opacity=".55"/>',insert:'<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 8v8M8 12h8"/>',ruler:'<path d="M3 15.5L15.5 3 21 8.5 8.5 21z"/><path d="M7.5 11.5l1.8 1.8M10 9l1.2 1.2M12.5 6.5l1.8 1.8M15 4l1.2 1.2"/>',alL:'<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>',alC:'<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>',alR:'<path d="M4 6h16M10 10h10M4 14h16M10 18h10"/>',open:'<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/>'};
 const icon=(n,s=22)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
 
 /* ---------- constants ---------- */
@@ -514,7 +544,7 @@ const fontOf=it=>{const F=FONTS[it.f]||FONTS.sans;return `${it.i?'italic ':''}${
 const TOOLS=[['pen','Stift','P'],['hl','Textmarker','H'],['eraser','Radierer','E'],['lasso','Lasso','L'],['shape','Formen','S'],['arrow','Pfeil','A'],['text','Text','T'],['tape','Lern-Tape','B'],['laser','Laserpointer','K'],['insert','Einfügen',''],['ruler','Lineal','R']];
 
 /* ---------- settings ---------- */
-const DEF={split:null,spKurs:null,spAll:null,genAmt:null,genStyle:null,pen:{st:'fountain',w:3,c:'#1b1c20',hold:true},hl:{w:18,c:'#ffe94d',straight:false},er:{mode:'stroke',w:18,hl:false},shape:{w:3,c:'#2448f5'},text:{sz:22,c:'#1b1c20',f:'sans',b:false,i:false,u:false,al:'l',bg:null},arrow:{mode:'straight',w:3,c:'#1b1c20',heads:'end',dash:false},tape:{w:26,c:'#f4a9b8'},laser:{c:'#ff2d2d'},finger:null,thumbs:null,v:2};
+const DEF={split:null,mebis:null,spKurs:null,spAll:null,genAmt:null,genStyle:null,pen:{st:'fountain',w:3,c:'#1b1c20',hold:true},hl:{w:18,c:'#ffe94d',straight:false},er:{mode:'stroke',w:18,hl:false},shape:{w:3,c:'#2448f5'},text:{sz:22,c:'#1b1c20',f:'sans',b:false,i:false,u:false,al:'l',bg:null},arrow:{mode:'straight',w:3,c:'#1b1c20',heads:'end',dash:false},tape:{w:26,c:'#f4a9b8'},laser:{c:'#ff2d2d'},finger:null,thumbs:null,v:2};
 const SET=(()=>{let s={};try{s=JSON.parse(localStorage.getItem('blattwerk.set')||'{}')||{};}catch(e){}const o={};for(const k in DEF)o[k]=(DEF[k]&&typeof DEF[k]==='object')?Object.assign({},DEF[k],s[k]&&typeof s[k]==='object'?s[k]:{}):(k in s?s[k]:DEF[k]);if((s.v|0)<2)o.er.mode='stroke';o.v=2;return o;})();
 const saveSet=()=>{try{localStorage.setItem('blattwerk.set',JSON.stringify(SET));}catch(e){}};
 let penSeen=false;try{penSeen=localStorage.getItem('blattwerk.pen')==='1';}catch(e){}
@@ -706,7 +736,7 @@ function coverEl(n){const cls=n.size==='a4l'?' l':n.size==='sq'?' q':'',cs=csOf(
 if(cs==='page'){const im=mk('img',{alt:''});const w=mk('div',{class:'pdfcv'+cls},im,n.pdf?mk('b',{text:'PDF'}):null,rib);const set=d=>{if(typeof d==='string'&&/^data:image\/(jpeg|png);base64,/.test(d)){im.src=d;w.classList.add('has');}};
 if(n.id&&THUMB.has(n.id))set(THUMB.get(n.id));else if(n.id)Store.get('th_'+n.id).then(d=>{if(d&&d.d){THUMB.set(n.id,d.d);set(d.d);}else pageThumb(n).then(set);}).catch(()=>{});return w;}
 return mk('div',{class:'cover'+cls+' cs-'+cs,style:'--c:'+n.cover},cs==='leather'?mk('div',{class:'stitch'}):null,cs==='band'?mk('div',{class:'band'}):null,mk('div',{class:'label',text:n.title}),rib);}
-function renderLib(){$('#tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===S.tab)));const cr=$('#crumb');cr.textContent='';if(S.tab==='decks'){renderDecks();return;}
+function renderLib(){$('#tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===S.tab)));const cr=$('#crumb');cr.textContent='';if(S.tab==='decks'){renderDecks();return;}if(S.tab==='mebis'){mbRender();return;}
 const fo=S.folder&&S.lib.folders.find(f=>f.id===S.folder);if(!fo)S.folder=null;if(fo&&S.tab==='all'&&!S.q)libCrumb(cr,fo);
 shelf.textContent='';if(!S.libLoaded){for(let i=0;i<5;i++)shelf.append(mk('div',{class:'card'},mk('div',{class:'cvbox'},mk('div',{class:'skel',style:'height:100%'}))));return;}
 const q=S.q.trim().toLowerCase();let nbs=S.lib.notebooks.filter(n=>q?n.title.toLowerCase().includes(q):S.tab==='fav'?n.fav:n.folder===S.folder);
@@ -2544,7 +2574,7 @@ if(typeof SP0!=='undefined'&&spOk(SP0))spTake(SP0,false);spChip();spRefresh();})
 async function spFetch(u,ms){const ac=typeof AbortController==='function'?new AbortController():null;const t=setTimeout(()=>ac&&ac.abort(),ms);try{const r=await fetch(u,{cache:'no-store',signal:ac?ac.signal:undefined});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(t);}}
 function spRefresh(){if(SP.busy)return SP.busy;SP.busy=(async()=>{let got=false;const db=await cu('db');
 if(db){try{const snap=await Promise.race([db.collection('plan').doc('stundenplan').get(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000))]);const v=snap&&snap.exists?snap.data():null;if(spOk(v)){spTake(v,true);got=true;}}catch(e){console.warn('plan db',e);}}
-else if(STANDALONE){for(const u of SP_URLS){try{const v=await spFetch(u,9000);if(spOk(v)){spTake(v,true);got=true;break;}}catch(e){}}}
+else if(STANDALONE&&navigator.onLine!==false){for(const u of SP_URLS){try{const v=await spFetch(u,9000);if(spOk(v)){spTake(v,true);got=true;break;}}catch(e){}}}
 SP.live=got;if(got)SP.at=Date.now();SP.ls.forEach(f=>f());spChip();return got;})().finally(()=>{SP.busy=null;});return SP.busy;}
 function spNext(now=new Date()){if(!SP.d)return null;const k=spKurs(),m=now.getHours()*60+now.getMinutes();
 for(let add=0;add<10;add++){const d=new Date(now);d.setDate(d.getDate()+add);const ds=spISO(d);const w=SP.d.weeks.find(w=>w.from&&w.to&&ds>=w.from&&ds<=w.to);if(!w)continue;const c=w.courses.find(c=>c.id===k);if(!c)continue;
@@ -2614,6 +2644,122 @@ CH.size?mk('span',{class:'sp-chgn',text:CH.size===1?'1 Stunde geändert':CH.size
 let sx=null;body.addEventListener('pointerdown',e=>{sx=[e.clientX,e.clientY];});body.addEventListener('pointerup',e=>{if(!sx)return;const dx=e.clientX-sx[0],dy=e.clientY-sx[1];sx=null;if((all||!wide)&&Math.abs(dx)>70&&Math.abs(dy)<45)step(dx<0?1:-1);});
 const ro=new ResizeObserver(()=>{const w=ov.clientWidth>=760;if(w!==wide)render();});ro.observe(ov);SP.ls.add(render);const tick=setInterval(render,60000);
 render();await spInit();render();if(!SP.busy&&Date.now()-SP.at>5*60000)spRefresh();}
+/* mebis (optional) */
+const MB_HOST='lernplattform.bycs.de';
+const MBX={d:null,loaded:false,busy:false,course:null,tok:0,pass:Math.random().toString(36).slice(2,12)};
+const mbOn=()=>!!SET.mebis;
+const mbAvail=()=>STANDALONE;
+const mbSiteOf=h=>{const v=String(h||MB_HOST).trim().replace(/\/+$/,'');return /^https?:\/\//i.test(v)?v:'https://'+v;};
+const mbSite=()=>mbSiteOf(MBX.d&&MBX.d.host);
+const mbHostLabel=()=>mbSite().replace(/^https?:\/\//,'');
+const mbCol=id=>`hsl(${SP_HUE[Math.abs(+id||0)%SP_HUE.length]} 58% 46%)`;
+const mbExt=n=>{const m=/\.([a-z0-9]{1,5})$/i.exec(n||'');return m?m[1].toLowerCase():'';};
+const mbIsPdf=f=>/pdf/i.test(f.mt)||mbExt(f.n)==='pdf';
+const mbTyCol=e=>e==='pdf'?'#d4282e':/^docx?|odt|rtf$/.test(e)?'#2b6cd8':/^pptx?|odp|key$/.test(e)?'#d9622b':/^xlsx?|ods|csv$/.test(e)?'#1f8a4c':/^(png|jpe?g|gif|webp|heic|svg)$/.test(e)?'#8b3fd1':/^(mp4|mov|mp3|m4a|wav)$/.test(e)?'#c2185b':'#61646c';
+const mbSize=b=>!b?'':b<1e6?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(b<1e7?1:0).replace('.',',')+' MB';
+const mbDate=t=>t?new Date(t*1000).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
+const mbKey=f=>String(f.u||'').split('?')[0];
+async function mbLoad(){if(MBX.loaded)return MBX.d;let d=null;try{d=await Store.get('mebis');}catch(e){}MBX.d=d&&typeof d==='object'?d:{};MBX.loaded=true;return MBX.d;}
+function mbSave(){if(MBX.d&&mbOn())Store.put('mebis',MBX.d);}
+function mbErr(e){const c=e&&e.code;if(c==='invalidtoken'||c==='invalidtokenerror')return 'Der mebis-Schlüssel ist ungültig oder abgelaufen. Verbinde mebis neu.';
+if(c==='accessexception'||c==='webservicenotavailable'||c==='servicenotavailable')return 'mebis erlaubt diesen Zugriff gerade nicht.';if(e&&e.name==='AbortError')return 'mebis antwortet nicht. Versuch es gleich noch einmal.';
+if(e&&(e.name==='TypeError'||/Failed to fetch|NetworkError|Load failed/i.test(e.message||'')))return navigator.onLine===false?'Keine Internetverbindung.':'mebis ist gerade nicht erreichbar. Prüfe die Adresse der Lernplattform.';
+return 'mebis meldet: '+((e&&e.message)||'unbekannter Fehler');}
+async function mbFetch(url,opt,ms=30000){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms);try{return await fetch(url,{...opt,signal:ac.signal,credentials:'omit',cache:'no-store'});}finally{clearTimeout(t);}}
+async function mbCall(fn,params={}){const d=MBX.d;if(!d||!d.token){const e=new Error('Nicht verbunden');e.code='invalidtoken';throw e;}
+const body=new URLSearchParams({wstoken:d.token,wsfunction:fn});for(const[k,v]of Object.entries(params))body.append(k,String(v));
+const r=await mbFetch(mbSite()+'/webservice/rest/server.php?moodlewsrestformat=json',{method:'POST',body});if(!r.ok)throw new Error('HTTP '+r.status);
+const j=await r.json();if(j&&j.exception){const e=new Error(j.message||j.errorcode);e.code=j.errorcode;throw e;}return j;}
+function mbParseToken(v){v=String(v||'').trim();const m=/token=([A-Za-z0-9+/=_-]+)/.exec(v);const b=m?m[1]:(/^[A-Za-z0-9+/=]{40,}$/.test(v)?v:null);
+if(b){try{const p=atob(b.replace(/-/g,'+').replace(/_/g,'/')).split(':::');if(p[1]&&/^[A-Za-z0-9]{16,64}$/.test(p[1]))return p[1];}catch(e){}}return /^[A-Za-z0-9]{16,64}$/.test(v)?v:null;}
+async function mbConnect(host,raw){const tok=mbParseToken(raw);if(!tok){const e=new Error('Das sieht nicht nach einem mebis-Schlüssel aus. Kopiere ihn noch einmal vollständig.');e.code='format';throw e;}
+const prev=MBX.d;MBX.d={...prev,host,token:tok};try{const si=await mbCall('core_webservice_get_site_info');
+MBX.d={host,token:tok,user:{id:si.userid,name:si.fullname||[si.firstname,si.lastname].filter(Boolean).join(' ')||si.username||'mebis'},site:si.sitename||'',funcs:(si.functions||[]).map(f=>f.name),seen:{},imp:(prev&&prev.host===host&&prev.imp)||{}};mbSave();return si;}catch(e){MBX.d=prev;throw e;}}
+async function mbSync(){const d=MBX.d;const cs=await mbCall('core_enrol_get_users_courses',{userid:d.user.id});d.courses=(Array.isArray(cs)?cs:[]).filter(c=>c.visible!==0&&!c.hidden).map(c=>({id:c.id,name:String(c.displayname||c.fullname||c.shortname||'Kurs'),short:String(c.shortname||'')}));d.bad=false;mbSave();return d.courses;}
+async function mbCourse(cid){const d=MBX.d;const secs=await mbCall('core_course_get_contents',{courseid:cid});let asg=[];
+if(!d.funcs||!d.funcs.length||d.funcs.includes('mod_assign_get_assignments')){try{const a=await mbCall('mod_assign_get_assignments',{'courseids[0]':cid});asg=(a&&a.courses&&a.courses[0]&&a.courses[0].assignments)||[];}catch(e){}}
+const byCm=new Map(asg.map(a=>[a.cmid,a]));
+const out=(Array.isArray(secs)?secs:[]).map(s=>({id:s.id,name:String(s.name||'Abschnitt'),items:(s.modules||[]).filter(m=>m.uservisible!==false&&m.visible!==0).map(m=>{let fs=(m.contents||[]).filter(f=>f&&f.type==='file'&&f.fileurl);
+if(/^(page|book|label|lesson|h5pactivity|scorm|imscp)$/.test(m.modname))fs=fs.filter(f=>!/\.(html?|css|js)$/i.test(f.filename||''));const a=byCm.get(m.id);if(a&&Array.isArray(a.introattachments))fs=fs.concat(a.introattachments);
+return{id:m.id,name:String(m.name||''),mod:String(m.modname||''),files:fs.map(f=>({n:String(f.filename||'Datei'),u:String(f.fileurl),sz:+f.filesize||0,t:+(f.timemodified||f.timecreated)||0,mt:String(f.mimetype||'')}))};}).filter(m=>m.files.length)})).filter(s=>s.items.length);
+d.contents=d.contents||{};d.contents[cid]={at:Date.now(),secs:out};d.seen=d.seen||{};if(d.seen[cid]==null)d.seen[cid]=Math.max(0,...mbFiles(cid).map(f=>f.t));mbSave();return out;}
+function mbFiles(cid){const c=MBX.d&&MBX.d.contents&&MBX.d.contents[cid];return c?c.secs.flatMap(s=>s.items.flatMap(m=>m.files)):[];}
+function mbNewIn(cid){const d=MBX.d;const seen=d&&d.seen&&d.seen[cid];if(seen==null)return 0;return mbFiles(cid).filter(f=>f.t>seen).length;}
+function mbNewCount(){const d=MBX.d;if(!d||!d.courses)return 0;return d.courses.reduce((a,c)=>a+mbNewIn(c.id),0);}
+function mbTab(){const tabs=$('#tabs');if(!tabs)return;let b=tabs.querySelector('[data-tab=mebis]');const show=mbOn()&&mbAvail();
+if(!show){if(b)b.remove();if(S.tab==='mebis')S.tab='all';return;}if(!b){b=mk('button',{'data-tab':'mebis','aria-pressed':String(S.tab==='mebis')});tabs.append(b);}
+const n=mbNewCount();b.textContent=n?`mebis · ${n} neu`:'mebis';}
+async function mbRefresh(quiet){if(MBX.busy||!MBX.d||!MBX.d.token)return;MBX.busy=true;if(S.tab==='mebis'&&S.view==='lib')renderLib();const before=mbNewCount();
+try{await mbSync();const cs=MBX.d.courses.slice();let i=0;const run=async()=>{while(i<cs.length){const c=cs[i++];try{await mbCourse(c.id);}catch(e){if(e&&e.code==='invalidtoken')throw e;console.warn('mebis',c.id,e);}}};
+await Promise.all([run(),run(),run()]);MBX.d.at=Date.now();MBX.d.err=null;mbSave();const n=mbNewCount()-before;if(!quiet)toast(n>0?`mebis: ${n} neue Datei${n===1?'':'en'}`:'mebis ist aktuell.');else if(n>0)toast(`mebis: ${n} neue Datei${n===1?'':'en'}`,4000);}
+catch(e){console.warn('mebis',e);MBX.d.err=mbErr(e);if(e&&(e.code==='invalidtoken'||e.code==='invalidtokenerror'))MBX.d.bad=true;mbSave();if(!quiet||MBX.d.bad)toast(MBX.d.err,5200);}
+finally{MBX.busy=false;mbTab();if(S.tab==='mebis'&&S.view==='lib')renderLib();}}
+async function mbGetFile(f){let r=null;try{r=await mbFetch(f.u,{method:'POST',body:new URLSearchParams({token:MBX.d.token})},90000);}catch(e){r=null;}
+if(!r||!r.ok){r=await mbFetch(f.u+(f.u.includes('?')?'&':'?')+'token='+encodeURIComponent(MBX.d.token),{},90000);}if(!r.ok)throw new Error('HTTP '+r.status);
+const b=await r.blob();if(/json/.test(b.type)||(b.size<600&&/^\s*\{/.test(await b.slice(0,40).text()))){let j=null;try{j=JSON.parse(await b.text());}catch(e){}if(j&&(j.error||j.exception)){const e=new Error(j.error||j.message);e.code=j.errorcode;throw e;}}return b;}
+function mbFolder(cid){const L=S.lib,d=MBX.d;d.fol=d.fol||{};let root=L.folders.find(f=>f.id===d.root);if(!root){root={id:uid(),name:'mebis',created:Date.now(),p:null};L.folders.push(root);d.root=root.id;}
+let f=L.folders.find(x=>x.id===d.fol[cid]&&x.p===root.id);if(!f){const c=(d.courses||[]).find(x=>x.id===cid);f={id:uid(),name:String(c?c.name:'Kurs').slice(0,80),created:Date.now(),p:root.id};L.folders.push(f);d.fol[cid]=f.id;}return f.id;}
+async function mbGet(cid,f,mode,btn){if(btn)btn.disabled=true;const t=toast(mode==='dl'?'Wird aus mebis geladen…':'Wird in NoodGotes geholt…',0);let blob;
+try{blob=await mbGetFile(f);}catch(e){t.close();if(btn)btn.disabled=false;toast(mbErr(e),5000);return;}t.close();
+if(mode==='dl'){await saveFile(f.n,blob);if(btn)btn.disabled=false;return;}
+const nb=await importPdf(new File([blob],f.n,{type:'application/pdf'}));if(!nb){if(btn)btn.disabled=false;return;}
+nb.folder=mbFolder(cid);MBX.d.imp=MBX.d.imp||{};MBX.d.imp[mbKey(f)]={nb:nb.id,t:f.t};mbSave();saveLib(true);renderLib();}
+function mbFileRow(cid,m,f,seen){const e=mbExt(f.n),pdf=mbIsPdf(f),imp=MBX.d.imp&&MBX.d.imp[mbKey(f)],nb=imp&&S.lib.notebooks.find(n=>n.id===imp.nb),newer=nb&&f.t>imp.t,isNew=seen!=null&&f.t>seen;
+const base=f.n.replace(/\.[^.]+$/,''),title=m.files.length===1&&m.name&&m.name.toLowerCase()!==base.toLowerCase()?m.name:f.n;
+const meta=[title!==f.n?f.n:(m.files.length>1&&m.name?m.name:''),mbSize(f.sz),mbDate(f.t)].filter(Boolean).join(' · ');
+const act=mk('div',{class:'mb-act'});
+if(pdf){if(nb&&!newer)act.append(mk('button',{type:'button',class:'btn',onclick:()=>openNb(nb),html:icon('open',17)+'<span>Öffnen</span>'}));
+else act.append(mk('button',{type:'button',class:'btn pri',title:'Als Notizbuch in NoodGotes holen und darauf schreiben',onclick:ev=>mbGet(cid,f,'nb',ev.currentTarget),html:icon('insert',17)+`<span>${newer?'Neue Version holen':'In NoodGotes'}</span>`}));}
+act.append(mk('button',{type:'button',class:'ib','aria-label':'Herunterladen: '+f.n,title:'Herunterladen',onclick:ev=>mbGet(cid,f,'dl',ev.currentTarget),html:icon('dl',20)}));
+return mk('div',{class:'mb-f'+(isNew?' new':'')},mk('span',{class:'mb-ty',style:'--tc:'+mbTyCol(e),text:(e||'datei').toUpperCase().slice(0,4)}),
+mk('div',{class:'mb-fn'},mk('b',{text:title}),mk('span',{},...[meta,isNew?mk('em',{class:'mb-b n',text:'neu'}):null,nb?mk('em',{class:'mb-b in',text:newer?'ältere Version in NoodGotes':'in NoodGotes'}):null].filter(Boolean))),act);}
+async function mbRender(){const tok=++MBX.tok;const cr=$('#crumb');cr.textContent='';shelf.textContent='';await mbLoad();if(tok!==MBX.tok||S.tab!=='mebis')return;const d=MBX.d;const w=mk('div',{class:'mb'});shelf.append(w);
+const panel=(h,p,btn)=>w.append(mk('div',{class:'mb-panel'},mk('span',{class:'mb-logo',html:icon('cap',26)}),mk('h2',{text:h}),mk('p',{text:p}),btn||null));
+if(!mbAvail()){panel('mebis','Die mebis-Anbindung gibt es nur in der Offline-Version von NoodGotes.');return;}
+if(!d.token||!d.user){panel('Mit mebis verbinden','Verbinde NoodGotes einmal mit deinem mebis-Konto. Danach siehst du hier deine Kurse und kannst hochgeladene Dateien herunterladen oder direkt als Notizbuch öffnen.',mk('button',{type:'button',class:'btn pri',onclick:mbDialog,html:icon('cap',18)+'<span>Verbinden…</span>'}));return;}
+const rb=mk('button',{type:'button',class:'ib'+(MBX.busy?' mb-busy':''),'aria-label':'Aktualisieren',title:'Aus mebis neu laden',html:icon('refresh',20),onclick:()=>mbRefresh(false)});
+const sb=mk('button',{type:'button',class:'ib','aria-label':'mebis-Einstellungen',title:'Einstellungen',html:icon('more',20),onclick:mbDialog});
+const ago=d.at?new Date(d.at).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' Uhr':'';
+w.append(mk('div',{class:'mb-head'},mk('span',{class:'mb-logo',html:icon('cap',22)}),mk('div',{class:'mb-who'},mk('b',{text:d.user.name}),mk('span',{text:mbHostLabel()+(MBX.busy?' · wird geladen…':ago?' · Stand '+ago:'')})),mk('span',{class:'td-sp'}),rb,sb));
+if(d.bad||d.err)w.append(mk('div',{class:'mb-warn'},mk('span',{text:d.err||'Der mebis-Schlüssel funktioniert nicht mehr.'}),d.bad?mk('button',{type:'button',class:'btn',onclick:mbDialog},'Neu verbinden…'):null));
+const cs=d.courses||[];if(!cs.length){w.append(mk('p',{class:'mb-empty',text:MBX.busy?'Deine Kurse werden geladen…':'Keine Kurse gefunden.'}));if(!MBX.busy&&!d.at)mbRefresh(true);return;}
+const q=S.q.trim().toLowerCase();
+if(q){const hits=[];for(const c of cs)for(const s of(d.contents&&d.contents[c.id]?d.contents[c.id].secs:[]))for(const m of s.items)for(const f of m.files)if((f.n+' '+m.name).toLowerCase().includes(q))hits.push([c,m,f]);
+const box=mk('div',{class:'mb-sec'},mk('h3',{text:hits.length?`${hits.length} Treffer in mebis`:'Nichts gefunden in mebis.'}));hits.slice(0,80).forEach(([c,m,f])=>{const r=mbFileRow(c.id,m,f,null);r.querySelector('.mb-fn span').prepend(c.name+' · ');box.append(r);});w.append(box);return;}
+const c=MBX.course!=null&&cs.find(x=>x.id===MBX.course);
+if(!c){MBX.course=null;const list=mk('div',{class:'mb-list'});for(const x of cs){const n=mbNewIn(x.id),fs=mbFiles(x.id).length,has=d.contents&&d.contents[x.id];
+list.append(mk('button',{type:'button',class:'mb-c',style:'--mc:'+mbCol(x.id),onclick:()=>{MBX.course=x.id;renderLib();}},mk('i',{text:(x.short||x.name).replace(/[^A-Za-zÄÖÜäöü0-9]/g,'').slice(0,2).toUpperCase()||'K'}),
+mk('div',{},mk('b',{text:x.name}),mk('span',{text:has?(fs===1?'1 Datei':fs+' Dateien'):'noch nicht geladen'})),n?mk('span',{class:'mb-new',text:n+' neu'}):null));}w.append(list);return;}
+cr.append(mk('button',{onclick:()=>{MBX.course=null;renderLib();},html:icon('back',18)+'<span>mebis</span>'}),mk('span',{text:'/'}),mk('span',{class:'cur',text:c.name}));
+const seen=d.seen?d.seen[c.id]:null;const data=d.contents&&d.contents[c.id];
+w.append(mk('div',{class:'mb-top'},mk('h2',{text:c.name}),mk('a',{class:'btn',href:mbSite()+'/course/view.php?id='+encodeURIComponent(c.id),target:'_blank',rel:'noopener',text:'In mebis öffnen ↗'})));
+if(!data){w.append(mk('p',{class:'mb-empty',text:'Dateien werden geladen…'}));try{await mbCourse(c.id);}catch(e){toast(mbErr(e),5000);}if(tok===MBX.tok&&S.tab==='mebis')renderLib();return;}
+if(!data.secs.length)w.append(mk('p',{class:'mb-empty',text:'In diesem Kurs sind keine Dateien hochgeladen.'}));
+for(const s of data.secs){const sec=mk('section',{class:'mb-sec'},mk('h3',{text:s.name}));for(const m of s.items)for(const f of m.files)sec.append(mbFileRow(c.id,m,f,seen));w.append(sec);}
+d.seen=d.seen||{};const mx=Math.max(seen||0,...mbFiles(c.id).map(f=>f.t));if(mx!==seen){d.seen[c.id]=mx;mbSave();mbTab();}
+if(Date.now()-data.at>10*60000&&!MBX.busy&&navigator.onLine!==false){mbCourse(c.id).then(()=>{if(tok===MBX.tok&&S.tab==='mebis'&&MBX.course===c.id)renderLib();}).catch(()=>{});}}
+function mbOff(){SET.mebis=false;saveSet();MBX.d={};MBX.course=null;MBX.loaded=true;try{Store.del('mebis');}catch(e){}if(S.tab==='mebis')S.tab='all';mbTab();renderLib();toast('mebis-Anbindung ist aus. Schlüssel und mebis-Daten sind gelöscht.',4200);}
+async function mbDialog(){await mbLoad();const d=MBX.d;
+if(!mbAvail()){await dialog({title:'mebis-Anbindung',body:mk('div',{class:'mb-dlg'},mk('p',{text:'Die mebis-Anbindung gibt es nur in der Offline-Version von NoodGotes. Die Claude-Version darf aus Sicherheitsgründen keine Verbindung zu anderen Seiten aufbauen.'}),mk('p',{},mk('a',{href:'https://mighteli.github.io/NoodGotes/',target:'_blank',rel:'noopener',text:'Offline-Version öffnen ↗'}))),ok:'OK',cancel:null});return;}
+let on=mbOn()||!d.token,hostV=d.host||MB_HOST,err='';
+for(;;){const sw=mk('input',{type:'checkbox'});sw.checked=on;
+const host=mk('input',{class:'tin',value:hostV,'aria-label':'Adresse der Lernplattform',spellcheck:'false',autocapitalize:'off',autocomplete:'off'});
+const key=mk('input',{class:'tin',type:'password',placeholder:d.token?'gespeichert – nur zum Ändern einfügen':'Schlüssel hier einfügen','aria-label':'mebis-Schlüssel',autocomplete:'off',spellcheck:'false',autocapitalize:'off'});
+const a1=mk('a',{target:'_blank',rel:'noopener',text:'Sicherheitsschlüssel ↗'}),a2=mk('a',{target:'_blank',rel:'noopener',text:'diese Anmeldeseite ↗'});
+const links=()=>{const s=mbSiteOf(host.value);a1.href=s+'/user/managetoken.php';a2.href=s+'/admin/tool/mobile/launch.php?service=moodle_mobile_app&passport='+MBX.pass+'&urlscheme=moodlemobile';};links();host.addEventListener('input',links);
+const steps=mk('ol',{class:'mb-steps'},mk('li',{},'Öffne in mebis die Seite ',a1,' (Profilbild → Einstellungen → Sicherheitsschlüssel).'),
+mk('li',{},'Kopiere den Schlüssel beim Dienst „Moodle mobile web service“ und füge ihn unten ein.'),
+mk('li',{class:'mb-alt'},mk('b',{text:'Kein Schlüssel zu sehen? '}),'Melde dich über ',a2,' an. Am PC drückst du danach F12, öffnest „Konsole“ und kopierst die Zeile mit „moodlemobile://token=…“. Am iPhone hältst du einen angezeigten Link gedrückt und wählst „Link kopieren“. Das Kopierte fügst du unten ein.'));
+const body=mk('div',{class:'mb-dlg'},mk('label',{class:'tog mb-sw'},sw,mk('span',{text:'mebis-Anbindung eingeschaltet'})),
+mk('div',{class:'mb-more'},d.user&&!err?mk('p',{class:'mb-ok',text:`Verbunden als ${d.user.name}${d.bad?' – der Schlüssel ist aber abgelaufen':''}`}):null,err?mk('p',{class:'mb-err',text:err}):null,fld('Adresse der Lernplattform',host),d.user&&!d.bad?null:steps,fld(d.user?'Neuer Schlüssel (nur zum Ändern)':'Schlüssel',key),d.user&&!d.bad?mk('details',{class:'mb-alt'},mk('summary',{text:'Wo bekomme ich einen neuen Schlüssel?'}),steps):null),
+mk('p',{class:'note mb-note',text:'Der Schlüssel bleibt nur auf diesem Gerät. Ausschalten löscht ihn und alle mebis-Daten aus NoodGotes und blendet den mebis-Bereich aus. Notizbücher, die du aus mebis geholt hast, bleiben.'}));
+const sync=()=>body.classList.toggle('off',!sw.checked);sw.addEventListener('change',sync);sync();
+const ok=await dialog({title:'mebis-Anbindung',body,ok:'Speichern',wide:true,focus:d.token?undefined:key});if(!ok)return;hostV=host.value.trim()||MB_HOST;on=sw.checked;
+if(!on){if(mbOn()||d.token){const sure=await dialog({title:'mebis-Anbindung ausschalten?',body:mk('p',{text:'Der Schlüssel und alle mebis-Daten werden aus NoodGotes gelöscht, und der mebis-Bereich verschwindet. Notizbücher, die du aus mebis geholt hast, bleiben erhalten.'}),ok:'Ausschalten',danger:true});if(!sure){on=true;continue;}}mbOff();return;}
+SET.mebis=true;saveSet();const raw=key.value.trim();
+if(!raw){if(d.token&&mbSiteOf(hostV)===mbSite()){mbTab();S.tab='mebis';renderLib();return;}MBX.d={...d,host:hostV};mbSave();mbTab();S.tab='mebis';S.folder=null;renderLib();return;}
+const t=toast('Verbinde mit mebis…',0);try{await mbConnect(hostV,raw);t.close();toast('Verbunden als '+MBX.d.user.name);mbTab();S.tab='mebis';S.folder=null;MBX.course=null;renderLib();mbRefresh(true);return;}
+catch(e){t.close();err=e&&e.code==='format'?e.message:mbErr(e);}}}
 /* laser */
 function laserStart(g,p){g.ctx=liveFor(g.s);LZ={s:g.s,pts:[{x:p.x,y:p.y,t:performance.now()}],on:true};requestAnimationFrame(laserTick);}
 function laserMove(g,list){if(!LZ)return;for(const ev of list){const r=pagePt(g,ev);LZ.pts.push({x:r.x,y:r.y,t:performance.now()});}}
@@ -2731,14 +2877,14 @@ if(!S.libLoaded){S.lib=normLib(structuredClone(d));lastRev=d.rev;S.libLoaded=tru
 if(S.nb){const i=L.notebooks.findIndex(n=>n.id===S.nb.id);if(i>=0)L.notebooks[i]=S.nb;}S.lib=L;if(S.view==='lib')renderLib();}
 async function boot(){$('#newBtn').innerHTML=icon('plus',18)+'<span>Neu</span>';$('#todoBtn').innerHTML=icon('todo',18)+'<span>To-do</span>';$('#todoBtn').onclick=openTodo;$('#planBtn').innerHTML=icon('cal',18)+'<span>Stundenplan</span>';$('#planBtn').onclick=openPlan;{const nv=document.querySelector('.lnav');if(nv&&!document.getElementById('spNow'))nv.append(mk('button',{type:'button',id:'spNow',class:'sp-chip',hidden:true,onclick:openPlan}));}buildEditorChrome();stage.dataset.tool=S.tool;$('#sort').value=S.sort;renderLib();
 $('#newBtn').addEventListener('click',e=>menu(e.currentTarget,[{label:'Notizbuch',icon:'cover',fn:newNbDialog},{label:'PDF importieren…',icon:'pdf',fn:()=>$('#fPdf').click()},{label:'Dokument scannen',icon:'camera',fn:()=>openScanner('new')},{label:'Ordner',icon:'folder',fn:newFolder},{label:'Lernset',icon:'cards',fn:newDeckDialog}]));
-$('#libMore').innerHTML=icon('more');$('#libMore').addEventListener('click',e=>menu(e.currentTarget,[{label:'Sicherung exportieren',icon:'export',fn:exportBackup},{label:'Sicherung importieren…',icon:'install',fn:()=>$('#fBak').click()}]));
+$('#libMore').innerHTML=icon('more');$('#libMore').addEventListener('click',e=>menu(e.currentTarget,[{label:'Sicherung exportieren',icon:'export',fn:exportBackup},{label:'Sicherung importieren…',icon:'install',fn:()=>$('#fBak').click()},'-',{label:'mebis-Anbindung…',icon:'cap',fn:mbDialog}]));
 $('#fBak').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)importBackup(f);});
 if(STANDALONE){let bip=null;window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();bip=ev;const b=$('#install');b.innerHTML=icon('install',18)+'<span>Als App installieren</span>';b.hidden=false;b.onclick=async()=>{b.hidden=true;try{bip.prompt();await bip.userChoice;}catch(_){}bip=null;};});window.addEventListener('appinstalled',()=>{$('#install').hidden=true;toast('NoodGotes ist jetzt als App installiert.');});try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(_){}}
 $('#q').addEventListener('input',e=>{S.q=e.target.value;renderLib();});libDnD();$('#sort').addEventListener('change',e=>{S.sort=e.target.value;try{localStorage.setItem('blattwerk.sort',S.sort);}catch(_){}renderLib();});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tab=b.dataset.tab;if(S.tab==='fav')S.folder=null;renderLib();});
 Store.onStatus(b=>{const v=b?'Speichert…':Store.mode==='memory'?'Nicht gespeichert':'Gespeichert',el=$('#svd');if(el.textContent!==v)el.textContent=v;});
 if(document.fonts&&document.fonts.load)Promise.all(['500 20px Figtree','600 20px Caveat','400 20px "Source Serif 4"','600 20px "Source Serif 4"'].map(f=>document.fonts.load(f).catch(()=>null))).then(()=>{for(const pg of S.pages.values())for(const it of pg.items)if(it.k==='t'){delete it._lay;delete it._bb;}for(const s of slots){s.dirty=true;if(s.th)s.th.dirty=true;}sched();thumbSoon();});
-await Store.init();setModeText();$('#svd').textContent=Store.mode==='memory'?'Nicht gespeichert':'Gespeichert';setupDesktop();spInit();setInterval(spChip,60000);addEventListener('online',()=>spRefresh());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-SP.at>20*60000)spRefresh();});setInterval(()=>{if(document.visibilityState==='visible')spRefresh();},60*60000);
+await Store.init();setModeText();$('#svd').textContent=Store.mode==='memory'?'Nicht gespeichert':'Gespeichert';setupDesktop();spInit();mbTab();if(mbOn()&&mbAvail())mbLoad().then(()=>{mbTab();if(MBX.d.token&&!MBX.d.bad&&navigator.onLine!==false&&Date.now()-(MBX.d.at||0)>2*3600e3)mbRefresh(true);});setInterval(spChip,60000);addEventListener('online',()=>spRefresh());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-SP.at>20*60000)spRefresh();});setInterval(()=>{if(document.visibilityState==='visible')spRefresh();},60*60000);
 if(Store.mode==='cloud'){const t=setTimeout(()=>{if(!S.libLoaded)shelf.replaceChildren(mk('div',{class:'empty',text:'Dein Speicher antwortet noch nicht. Prüfe die Verbindung – NoodGotes versucht es weiter.'}));},10000);
 Store.col.doc('lib').onSnapshot(snap=>{if(!(snap.metadata&&snap.metadata.fromCache))clearTimeout(t);onLibSnap(snap);},err=>{clearTimeout(t);console.warn(err);if(!S.libLoaded)shelf.replaceChildren(mk('div',{class:'empty',text:'Deine Notizbücher konnten gerade nicht geladen werden. Lade die Seite später neu.'}));});}
 else{let d=null;try{d=await Store.get('lib');}catch(e){}if(d){S.lib=normLib(d);lastRev=d.rev;S.libLoaded=true;migrateNames();renderLib();}else seed();}}
