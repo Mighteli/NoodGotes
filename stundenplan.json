@@ -1,0 +1,745 @@
+{
+ "v": 1,
+ "src": "https://stundenplan.physiotherapieschule-cham.de/",
+ "updated": "2026-11-30T22:33:10+00:00",
+ "weeks": [
+  {
+   "from": "2026-11-30",
+   "to": "2026-12-04",
+   "courses": [
+    {
+     "course": "OK 30",
+     "id": "OK30",
+     "days": [
+      "Montag",
+      "Dienstag",
+      "Mittwoch",
+      "Donnerstag",
+      "Freitag"
+     ],
+     "slots": [
+      {
+       "label": "08.15 bis 09.45",
+       "cells": [
+        {
+         "s": "Bewegungserziehung I",
+         "l": "Corinna Höpfl-Seebauer"
+        },
+        {
+         "s": "KG Chir OK",
+         "l": "Petra Kienberger"
+        },
+        {
+         "s": "KG Geriatrie",
+         "l": "Markus Klein"
+        },
+        {
+         "s": "KG Chir OK",
+         "l": "Petra Kienberger"
+        },
+        {
+         "s": "KG Gynäkologie",
+         "l": "Simone Bräu"
+        }
+       ],
+       "t0": "08:15",
+       "t1": "09:45"
+      },
+      {
+       "label": "10.00 bis 11.30",
+       "cells": [
+        {
+         "s": "Anatomie",
+         "l": "Timo Tauer"
+        },
+        {
+         "s": "KG Geriatrie",
+         "l": "Markus Klein"
+        },
+        {
+         "s": "KG Chir OK",
+         "l": "Petra Kienberger"
+        },
+        {
+         "s": "KG Innere Medizin",
+         "l": "Petra Kienberger"
+        },
+        {
+         "s": "Anatomie",
+         "l": "Timo Tauer"
+        }
+       ],
+       "t0": "10:00",
+       "t1": "11:30"
+      },
+      {
+       "label": "12.30 bis 14.00",
+       "cells": [
+        {
+         "s": "KG Pädiatrie OK",
+         "l": "Peter Bosl"
+        },
+        {
+         "s": "KL Psychiatrie",
+         "l": "Dr. Hagl"
+        },
+        {
+         "s": "KL Psychiatrie",
+         "l": "Dr. Hagl"
+        },
+        {
+         "s": "KG Orthopädie",
+         "l": "Georg Hüsch"
+        },
+        {
+         "s": "KG Innere Medizin",
+         "l": "Petra Kienberger"
+        }
+       ],
+       "t0": "12:30",
+       "t1": "14:00"
+      },
+      {
+       "label": "14.15 bis 15.45",
+       "cells": [
+        {
+         "s": "KG Pädiatrie OK",
+         "l": "Peter Bosl"
+        },
+        {
+         "s": "KL Psychiatrie",
+         "l": "Dr. Hagl"
+        },
+        {
+         "s": "KL Psychiatrie",
+         "l": "Dr. Hagl"
+        },
+        {
+         "s": "KG Orthopädie",
+         "l": "Georg Hüsch"
+        },
+        {
+         "s": "Berufskunde",
+         "l": "Simone Baier"
+        }
+       ],
+       "t0": "14:15",
+       "t1": "15:45"
+      },
+      {
+       "label": "16.00 bis 17.30",
+       "cells": [
+        null,
+        {
+         "s": "KL Psychiatrie",
+         "l": "Dr. Hagl"
+        },
+        {
+         "s": "KL Psychiatrie",
+         "l": "Dr. Hagl"
+        },
+        null,
+        null
+       ],
+       "t0": "16:00",
+       "t1": "17:30"
+      }
+     ]
+    },
+    {
+     "course": "MK 31",
+     "id": "MK31",
+     "days": [
+      "Montag",
+      "Dienstag",
+      "Mittwoch",
+      "Donnerstag",
+      "Freitag"
+     ],
+     "slots": [
+      {
+       "label": "08.15 bis 09.45",
+       "cells": [
+        {
+         "s": "Praktikum",
+         "l": ""
+        },
+        {
+         "s": "Praktikum",
+         "l": ""
+        },
+        {
+         "s": "Praktikum",
+         "l": ""
+        },
+        {
+         "s": "Praktikum",
+         "l": ""
+        },
+        {
+         "s": "Praktikum",
+         "l": ""
+        }
+       ],
+       "t0": "08:15",
+       "t1": "09:45"
+      },
+      {
+       "label": "10.00 bis 11.30",
+       "cells": [
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "t0": "10:00",
+       "t1": "11:30"
+      },
+      {
+       "label": "12.30 bis 14.00",
+       "cells": [
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "t0": "12:30",
+       "t1": "14:00"
+      },
+      {
+       "label": "14.15 bis 15.45",
+       "cells": [
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "t0": "14:15",
+       "t1": "15:45"
+      },
+      {
+       "label": "16.00 bis 17.30",
+       "cells": [
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "t0": "16:00",
+       "t1": "17:30"
+      }
+     ]
+    },
+    {
+     "course": "UK 32",
+     "id": "UK32",
+     "days": [
+      "Montag",
+      "Dienstag",
+      "Mittwoch",
+      "Donnerstag",
+      "Freitag"
+     ],
+     "slots": [
+      {
+       "label": "08.15 bis 09.45",
+       "cells": [
+        {
+         "s": "Anatomie",
+         "l": "Timo Tauer"
+        },
+        {
+         "s": "Physik + Biomechanik",
+         "l": "Ludwig Wenzl"
+        },
+        {
+         "s": "Trainings- und Bewegungslehre",
+         "l": "Stefan Jarosch"
+        },
+        {
+         "s": "KG Techniken",
+         "l": "Lisa Borowiak"
+        },
+        {
+         "s": "Anatomie",
+         "l": "Timo Tauer"
+        }
+       ],
+       "t0": "08:15",
+       "t1": "09:45"
+      },
+      {
+       "label": "10.00 bis 11.30",
+       "cells": [
+        {
+         "s": "Bewegungserziehung I",
+         "l": "Corinna Höpfl-Seebauer"
+        },
+        {
+         "s": "Physik + Biomechanik",
+         "l": "Ludwig Wenzl"
+        },
+        {
+         "s": "Atemtherapie",
+         "l": "Klausur"
+        },
+        {
+         "s": "KG Techniken",
+         "l": "Lisa Borowiak"
+        },
+        {
+         "s": "KG Chirurgie",
+         "l": "Simone Bräu"
+        }
+       ],
+       "t0": "10:00",
+       "t1": "11:30"
+      },
+      {
+       "label": "12.30 bis 14.00",
+       "cells": [
+        {
+         "s": "Allgemeine Krankheitslehre",
+         "l": "Timo Tauer"
+        },
+        {
+         "s": "Projekt UK",
+         "l": ""
+        },
+        {
+         "s": "PNF",
+         "l": "Markus Klein"
+        },
+        {
+         "s": "Befund",
+         "l": "Peter Bosl"
+        },
+        {
+         "s": "Elektrotherapie",
+         "l": "Sebastian Mayer"
+        }
+       ],
+       "t0": "12:30",
+       "t1": "14:00"
+      },
+      {
+       "label": "14.15 bis 15.45",
+       "cells": [
+        {
+         "s": "Massage I",
+         "l": "Simone Baier"
+        },
+        {
+         "s": "Projekt UK",
+         "l": ""
+        },
+        {
+         "s": "KG Innere Medizin",
+         "l": "Petra Kienberger"
+        },
+        {
+         "s": "Befund",
+         "l": "Peter Bosl"
+        },
+        {
+         "s": "Elektrotherapie",
+         "l": "Sebastian Mayer"
+        }
+       ],
+       "t0": "14:15",
+       "t1": "15:45"
+      },
+      {
+       "label": "16.00 bis 17.30",
+       "cells": [
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "t0": "16:00",
+       "t1": "17:30"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2026-12-07",
+   "to": "2026-12-11",
+   "courses": [
+    {
+     "course": "OK 30",
+     "id": "OK30",
+     "days": [
+      "Montag",
+      "Dienstag",
+      "Mittwoch",
+      "Donnerstag",
+      "Freitag"
+     ],
+     "slots": [
+      {
+       "label": "08.15 bis 09.45",
+       "cells": [
+        {
+         "s": "Bewegungserziehung I",
+         "l": "Corinna Höpfl-Seebauer"
+        },
+        {
+         "s": "Physiologie",
+         "l": "Dr. Scheingraber"
+        },
+        {
+         "s": "KG Chir OK",
+         "l": "Petra Kienberger"
+        },
+        {
+         "s": "KL Gynäkologie",
+         "l": "Dr. Aukofer"
+        },
+        {
+         "s": "Bewegungserziehung I",
+         "l": "Corinna Höpfl-Seebauer"
+        }
+       ],
+       "t0": "08:15",
+       "t1": "09:45"
+      },
+      {
+       "label": "10.00 bis 11.30",
+       "cells": [
+        {
+         "s": "KG Gynäkologie",
+         "l": "Simone Bräu"
+        },
+        {
+         "s": "Physiologie",
+         "l": "Dr. Scheingraber"
+        },
+        {
+         "s": "KG Geriatrie",
+         "l": "Markus Klein"
+        },
+        {
+         "s": "KL Innere Medizin",
+         "l": "Dr. Aukofer"
+        },
+        {
+         "s": "Anatomie",
+         "l": "Timo Tauer"
+        }
+       ],
+       "t0": "10:00",
+       "t1": "11:30"
+      },
+      {
+       "label": "12.30 bis 14.00",
+       "cells": [
+        {
+         "s": "KG Pädiatrie OK",
+         "l": "Peter Bosl"
+        },
+        {
+         "s": "KL Psychiatrie",
+         "l": "Dr. Hagl"
+        },
+        {
+         "s": "KL Psychiatrie",
+         "l": "Dr. Hagl"
+        },
+        {
+         "s": "KG Orthopädie",
+         "l": "Georg Hüsch"
+        },
+        {
+         "s": "KG Innere Medizin",
+         "l": "Petra Kienberger"
+        }
+       ],
+       "t0": "12:30",
+       "t1": "14:00"
+      },
+      {
+       "label": "14.15 bis 15.45",
+       "cells": [
+        {
+         "s": "KG Pädiatrie OK",
+         "l": "Peter Bosl"
+        },
+        {
+         "s": "KL Psychiatrie",
+         "l": "Dr. Hagl"
+        },
+        {
+         "s": "KL Psychiatrie",
+         "l": "Dr. Hagl"
+        },
+        {
+         "s": "KG Orthopädie",
+         "l": "Georg Hüsch"
+        },
+        {
+         "s": "Berufskunde",
+         "l": "Simone Baier"
+        }
+       ],
+       "t0": "14:15",
+       "t1": "15:45"
+      },
+      {
+       "label": "16.00 bis 17.30",
+       "cells": [
+        null,
+        {
+         "s": "KL Psychiatrie",
+         "l": "Dr. Hagl"
+        },
+        {
+         "s": "KL Psychiatrie",
+         "l": "Dr. Hagl"
+        },
+        null,
+        null
+       ],
+       "t0": "16:00",
+       "t1": "17:30"
+      }
+     ]
+    },
+    {
+     "course": "MK 31",
+     "id": "MK31",
+     "days": [
+      "Montag",
+      "Dienstag",
+      "Mittwoch",
+      "Donnerstag",
+      "Freitag"
+     ],
+     "slots": [
+      {
+       "label": "08.15 bis 09.45",
+       "cells": [
+        {
+         "s": "Rückholtag",
+         "l": ""
+        },
+        {
+         "s": "Praktikum",
+         "l": ""
+        },
+        {
+         "s": "Praktikum",
+         "l": ""
+        },
+        {
+         "s": "Praktikum",
+         "l": ""
+        },
+        {
+         "s": "Praktikum",
+         "l": ""
+        }
+       ],
+       "t0": "08:15",
+       "t1": "09:45"
+      },
+      {
+       "label": "10.00 bis 11.30",
+       "cells": [
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "t0": "10:00",
+       "t1": "11:30"
+      },
+      {
+       "label": "12.30 bis 14.00",
+       "cells": [
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "t0": "12:30",
+       "t1": "14:00"
+      },
+      {
+       "label": "14.15 bis 15.45",
+       "cells": [
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "t0": "14:15",
+       "t1": "15:45"
+      },
+      {
+       "label": "16.00 bis 17.30",
+       "cells": [
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "t0": "16:00",
+       "t1": "17:30"
+      }
+     ]
+    },
+    {
+     "course": "UK 32",
+     "id": "UK32",
+     "days": [
+      "Montag",
+      "Dienstag",
+      "Mittwoch",
+      "Donnerstag",
+      "Freitag"
+     ],
+     "slots": [
+      {
+       "label": "08.15 bis 09.45",
+       "cells": [
+        {
+         "s": "PNF",
+         "l": "Markus Klein"
+        },
+        {
+         "s": "Physik + Biomechanik",
+         "l": "Ludwig Wenzl"
+        },
+        {
+         "s": "Trainings- und Bewegungslehre",
+         "l": "Stefan Jarosch"
+        },
+        {
+         "s": "KG Techniken",
+         "l": "Lisa Borowiak"
+        },
+        {
+         "s": "Anatomie",
+         "l": "Timo Tauer"
+        }
+       ],
+       "t0": "08:15",
+       "t1": "09:45"
+      },
+      {
+       "label": "10.00 bis 11.30",
+       "cells": [
+        {
+         "s": "Bewegungserziehung I",
+         "l": "Corinna Höpfl-Seebauer"
+        },
+        {
+         "s": "Physik + Biomechanik",
+         "l": "Ludwig Wenzl"
+        },
+        {
+         "s": "KG Innere Medizin",
+         "l": "Petra Kienberger"
+        },
+        {
+         "s": "Befund",
+         "l": "Peter Bosl"
+        },
+        {
+         "s": "KG Chirurgie",
+         "l": "Simone Bräu"
+        }
+       ],
+       "t0": "10:00",
+       "t1": "11:30"
+      },
+      {
+       "label": "12.30 bis 14.00",
+       "cells": [
+        {
+         "s": "Massage I",
+         "l": "Simone Baier"
+        },
+        {
+         "s": "Projekt UK",
+         "l": ""
+        },
+        {
+         "s": "Elektrotherapie",
+         "l": "praktische Prüfung"
+        },
+        {
+         "s": "Physiologie",
+         "l": "Dr. Scheingraber"
+        },
+        {
+         "s": "Elektrotherapie",
+         "l": "praktische Prüfung"
+        }
+       ],
+       "t0": "12:30",
+       "t1": "14:00"
+      },
+      {
+       "label": "14.15 bis 15.45",
+       "cells": [
+        {
+         "s": "Atemtherapie",
+         "l": "Markus Klein"
+        },
+        {
+         "s": "Projekt UK",
+         "l": ""
+        },
+        {
+         "s": "Elektrotherapie",
+         "l": "Sebastian Mayer"
+        },
+        {
+         "s": "Physiologie",
+         "l": "Dr. Scheingraber"
+        },
+        {
+         "s": "Elektrotherapie",
+         "l": "Sebastian Mayer"
+        }
+       ],
+       "t0": "14:15",
+       "t1": "15:45"
+      },
+      {
+       "label": "16.00 bis 17.30",
+       "cells": [
+        null,
+        null,
+        {
+         "s": "Elektrotherapie",
+         "l": "Sebastian Mayer"
+        },
+        null,
+        {
+         "s": "Elektrotherapie",
+         "l": "praktische Prüfung"
+        }
+       ],
+       "t0": "16:00",
+       "t1": "17:30"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
