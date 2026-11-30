@@ -2,7 +2,7 @@
 
 Handschriftliche Notizen, Notizbücher und PDFs zum Beschriften – als App im Browser, die auch **ohne Internet** funktioniert.
 
-**App öffnen:** https://mighteli.github.io/noodgotes/
+**App öffnen:** https://mighteli.github.io/NoodGotes/
 
 ## Installieren (Windows)
 1. Die Adresse oben in **Edge** oder **Chrome** öffnen.
