@@ -88,7 +88,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 #ed{height:100%;display:flex;flex-direction:column;background:var(--desk)}
 .bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--chrome);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .bar .l{display:flex;align-items:center;gap:2px;flex:1 1 180px}
-.bar .r{display:flex;align-items:center;gap:2px;flex:1 1 180px;justify-content:flex-end}
+.bar .r{display:flex;align-items:center;gap:2px;flex:1 1 180px;justify-content:flex-end}.bar .l{min-width:0;flex-basis:90px}.bar .r{min-width:max-content}@media (max-width:1060px) and (min-width:861px){.bar .tools{order:3;margin:0 auto}}
 .tools{display:flex;gap:2px;background:var(--well);padding:3px;border-radius:13px;flex:none}
 .tools .ib{width:44px;height:40px}
 .tools .ib i{position:absolute;left:13px;right:13px;bottom:3px;height:3px;border-radius:2px;background:var(--dot)}
@@ -2529,10 +2529,11 @@ const srcN=mk('p',{class:'note'});list();const cardsB=mk('button',{type:'button'
 const nood=mk('div',{class:'bnood'},vseg,wrap,mk('div',{class:'row bmrow'},mseg,cap),leg,mk('div',{class:'row'},cardsB),srcN);
 const sch=mk('div',{class:'bschool'}),sfr=mk('div',{class:'bsf'}),sim=mk('img',{class:'bsimg',alt:''}),simw=mk('div',{class:'bsv',title:'Klicken zum Vergrößern',onclick:()=>simw.classList.toggle('zoom')},sim),sn=mk('p',{class:'note'});
 const school=async()=>{const tok=++st.tok;sch.textContent='';await bsLoad();if(tok!==st.tok)return;const bn=BONES[st.b];
+if(!BSX.idx&&!st.nbTried){st.nbTried=true;const wait=mk('div',{class:'bsload'},mk('b',{text:'Abbildungen der Schule'}),mk('p',{text:'Ich schaue, ob deine Schul-PDF „Knochen Körper“ schon als Notizbuch in deiner Bibliothek liegt…'}));sch.append(wait);const hit=await bsNbFind();if(tok!==st.tok)return;wait.remove();if(hit&&await bsImportNb(hit.nb,hit.k)){list();school();return;}if(tok!==st.tok)return;}
 if(!BSX.idx){sch.append(mk('div',{class:'bsload'},mk('b',{text:'Abbildungen der Schule laden'}),mk('p',{text:'Wähle einmal deine Schul-PDF „Knochen Körper“ aus. NoodGotes schneidet daraus die Abbildungen mit deinen Markierungen aus und ordnet sie den Knochen zu. Sie bleiben nur bei dir gespeichert.'}),mk('button',{type:'button',class:'btn pri',html:icon('pdf',18)+'<span>Schul-PDF auswählen…</span>',onclick:async()=>{const f=await bsPick();if(f&&await bsImport(f)){list();school();}}})));return;}
 const figs=bsFigs(st.b);if(!figs.length){sch.append(mk('p',{class:'bsnone',text:`Für ${bn.name} ist in deiner Schul-PDF keine Abbildung. Wähle links einen anderen Knochen oder schalte oben auf die NoodGotes-Zeichnung.`}));return;}
 if(!figs.some(f=>f.id===st.sf))st.sf=figs[0].id;sfr.replaceChildren(...figs.map(f=>mk('button',{type:'button',class:'bsc','aria-pressed':String(f.id===st.sf),onclick:()=>{st.sf=f.id;school();}},mk('span',{text:f.t}),mk('small',{text:'S. '+f.p}))));
-simw.classList.remove('zoom');sim.removeAttribute('src');const r=await bsImg(st.sf);if(tok!==st.tok)return;if(r){const u=imgUrl(r.src);if(u)sim.src=u;}
+simw.classList.remove('zoom');sim.removeAttribute('src');const r=await bsImg(st.sf);if(tok!==st.tok)return;if(r){const u=r.url||imgUrl(r.src);if(u)sim.src=u;}
 sn.textContent='Abbildung aus deiner Schul-PDF, mit deinen Markierungen. Klick auf das Bild vergrößert es.';sch.append(sfr,simw,sn,mk('button',{type:'button',class:'btn bsre',html:icon('pdf',18)+'<span>Schul-PDF neu laden…</span>',onclick:async()=>{const f=await bsPick();if(f&&await bsImport(f)){BSX.img.clear();school();}}}));};
 const showSrc=()=>{nood.hidden=st.src==='school';sch.hidden=st.src!=='school';q.placeholder=st.src==='school'?'Knochen suchen…':'Knochen oder Merkmal suchen…';list();if(st.src==='school')school();};
 const srcSeg=init?null:seg([['nood','NoodGotes-Zeichnung'],['school','Abbildung der Schule']],st.src,v=>{st.src=v;SET.boneSrc=v;saveSet();showSrc();});if(srcSeg)srcSeg.classList.add('bsrc');
@@ -2988,26 +2989,36 @@ const BSF=[
 {id:'s33',p:33,t:'Humerus',b:['humerus']},{id:'s34',p:34,t:'Humerus – zum Abfragen',b:['humerus']},
 {id:'s35',p:35,t:'Radius',b:['unterarm']},{id:'s36',p:36,t:'Ulna',b:['unterarm']},{id:'s37',p:37,t:'Ulna – Merkmale',b:['unterarm']},
 {id:'s39',p:39,t:'Handwurzel',b:['hand']},{id:'s40',p:40,t:'Hand – Notizen',b:['hand']}];
-const BSX={idx:null,loaded:false,img:new Map()};
+const BSX={idx:null,loaded:false,img:new Map(),bundled:false};
 const bsFigs=b=>BSF.filter(f=>f.b.includes(b)).sort((x,y)=>x.b.length-y.b.length);
-async function bsLoad(){if(BSX.loaded)return BSX.idx;let d=null;try{d=await Store.get('bschool');}catch(e){}BSX.idx=d&&d.figs?d:null;BSX.loaded=true;return BSX.idx;}
-async function bsImg(id){if(BSX.img.has(id))return BSX.img.get(id);let r=null;try{r=await Store.get('bsi_'+id);}catch(e){}if(r&&r.src)BSX.img.set(id,r);return r&&r.src?r:null;}
+async function bsLoad(){if(BSX.loaded)return BSX.idx;let d=null;try{d=await Store.get('bschool');}catch(e){}BSX.bundled=false;
+if(!(d&&d.figs)&&!STANDALONE){try{const r=await fetch('bs/index.json',{cache:'no-cache'});if(r.ok){const j=await r.json();if(j&&j.figs&&Object.keys(j.figs).length){d=j;BSX.bundled=true;}}}catch(e){}}
+BSX.idx=d&&d.figs?d:null;BSX.loaded=true;return BSX.idx;}
+async function bsImg(id){if(BSX.img.has(id))return BSX.img.get(id);let r=null;try{r=await Store.get('bsi_'+id);}catch(e){}if(r&&r.src){BSX.img.set(id,r);return r;}
+if(BSX.bundled&&BSX.idx&&BSX.idx.figs[id]&&/^[a-z0-9]+$/.test(id)){try{const q=await fetch('bs/'+id+'.jpg');if(q.ok){const blob=await q.blob(),f=BSX.idx.figs[id];const b={bundle:true,blob,url:URL.createObjectURL(blob),w:f.w,h:f.h};BSX.img.set(id,b);return b;}}catch(e){}}return null;}
 function bsTrim(c,x0,y0,x1,y1){const x=c.getContext('2d'),W=x1-x0,H=y1-y0;let d;try{d=x.getImageData(x0,y0,W,H).data;}catch(e){return{x:x0,y:y0,w:W,h:H};}
 let a=W,b=H,cR=-1,dB=-1;for(let y=0;y<H;y+=2){const row=y*W*4;for(let i=0;i<W;i+=2){const k=row+i*4;if(Math.min(d[k],d[k+1],d[k+2])<196){if(i<a)a=i;if(i>cR)cR=i;if(y<b)b=y;if(y>dB)dB=y;}}}
 if(cR<0)return{x:x0,y:y0,w:W,h:H};const pad=Math.round(Math.max(W,H)*.025);const X=Math.max(0,a-pad),Y=Math.max(0,b-pad),R=Math.min(W,cR+pad),B=Math.min(H,dB+pad);return{x:x0+X,y:y0+Y,w:R-X,h:B-Y};}
+async function bsBuild(pageOf,t,name){const out={v:1,at:Date.now(),name:String(name||'').slice(0,120),figs:{}};let n=0,cache=null;
+try{for(const f of BSF){t.set(`Abbildung ${++n} von ${BSF.length} wird übernommen…`);let c;
+if(cache&&cache.p===f.p)c=cache.c;else{const pg=await pageOf(f.p);if(!pg)continue;const v1=pg.getViewport({scale:1});const vp=pg.getViewport({scale:Math.min(2.6,1900/v1.width)});c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:vp}).promise;if(cache)cache.c.width=0;cache={p:f.p,c};}
+const cr=f.c||[0,0,1,1];const bx=bsTrim(c,Math.round(cr[0]*c.width),Math.round(cr[1]*c.height),Math.round(cr[2]*c.width),Math.round(cr[3]*c.height));
+const o=document.createElement('canvas');o.width=bx.w;o.height=bx.h;const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,bx.w,bx.h);ox.drawImage(c,bx.x,bx.y,bx.w,bx.h,0,0,bx.w,bx.h);
+const blob=await new Promise(r=>o.toBlob(r,'image/jpeg',.88));const r=await storeImage(new File([blob],f.id+'.jpg',{type:'image/jpeg'}));Store.put('bsi_'+f.id,r);BSX.img.set(f.id,r);out.figs[f.id]={w:r.w,h:r.h};o.width=0;}}
+finally{if(cache)cache.c.width=0;}Store.put('bschool',out);BSX.idx=out;BSX.loaded=true;BSX.bundled=false;return Object.keys(out.figs).length;}
 async function bsImport(file){let t=toast('Schul-PDF wird gelesen…',0);let R;try{R=await readPdf(file,t);}catch(e){t.close();toast(e.message||'Das ist keine lesbare PDF-Datei.',4200);return false;}const{doc,tw}=R;
 try{let ok=doc.numPages>=40;if(ok){try{const tc=await(await doc.getPage(2)).getTextContent();ok=tc.items.map(i=>i.str).join(' ').toLowerCase().includes('acromion');}catch(e){ok=false;}}
 if(!ok){t.close();const go=await dialog({title:'Andere PDF?',body:mk('p',{text:'Diese PDF sieht anders aus als deine Schul-PDF „Knochen Körper“ (40 Seiten, Seite 2 = Arm-Übersicht). Die Abbildungen werden nach Seitenzahlen ausgeschnitten und passen dann vielleicht nicht zu den Knochen. Trotzdem verwenden?'}),ok:'Trotzdem verwenden'});if(!go)return false;t=toast('Abbildungen werden übernommen…',0);}
-const out={v:1,at:Date.now(),name:String(file.name||'').slice(0,120),figs:{}};let n=0;let cache=null;
-for(const f of BSF){if(f.p>doc.numPages)continue;t.set(`Abbildung ${++n} von ${BSF.length} wird übernommen…`);let c;
-if(cache&&cache.p===f.p)c=cache.c;else{const pg=await doc.getPage(f.p);const v1=pg.getViewport({scale:1});const vp=pg.getViewport({scale:Math.min(2.6,1900/v1.width)});c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:vp}).promise;if(cache)cache.c.width=0;cache={p:f.p,c};}
-const cr=f.c||[0,0,1,1];const bx=bsTrim(c,Math.round(cr[0]*c.width),Math.round(cr[1]*c.height),Math.round(cr[2]*c.width),Math.round(cr[3]*c.height));
-const o=document.createElement('canvas');o.width=bx.w;o.height=bx.h;const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,bx.w,bx.h);ox.drawImage(c,bx.x,bx.y,bx.w,bx.h,0,0,bx.w,bx.h);
-const blob=await new Promise(r=>o.toBlob(r,'image/jpeg',.88));const r=await storeImage(new File([blob],f.id+'.jpg',{type:'image/jpeg'}));Store.put('bsi_'+f.id,r);BSX.img.set(f.id,r);out.figs[f.id]={w:r.w,h:r.h};o.width=0;}
-if(cache)cache.c.width=0;Store.put('bschool',out);BSX.idx=out;BSX.loaded=true;t.close();toast(`${Object.keys(out.figs).length} Abbildungen der Schule übernommen.`,3600);return true;}
+const k=await bsBuild(p=>p<=doc.numPages?doc.getPage(p):null,t,file.name);t.close();toast(`${k} Abbildungen der Schule übernommen.`,3600);return true;}
 catch(e){console.warn(e);t.close();toast((e&&e.message)||'Die Abbildungen konnten nicht übernommen werden.',4600);return false;}finally{freeDoc(doc,tw);}}
+/* the school PDF may already sit in the library as a notebook: take the figures from there */
+async function bsNbFind(){if(!S.lib)return null;for(const nb of S.lib.notebooks){if(!(nb.v>=2&&Array.isArray(nb.pdfs)))continue;const ks=new Map();for(const q of nb.pdfs){if(q.img||!q.s)continue;ks.set(q.k,(ks.get(q.k)||0)+(q.c||0));}
+for(const[k,c]of ks){if(c<40)continue;const q=nb.pdfs.find(x=>x.k===k&&!x.img&&x.a<=1&&1<x.a+x.c);if(!q)continue;const docs=new Map();let tx='';try{tx=await ftxPdf(q.s,1-q.a,docs);}catch(e){}ftxRelease(docs);if(tx.toLowerCase().includes('acromion'))return{nb,k};}}return null;}
+async function bsImportNb(nb,k){const t=toast(`Abbildungen werden aus „${nb.title}“ übernommen…`,0);try{const n=await bsBuild(async p=>{const q=nb.pdfs.find(x=>x.k===k&&!x.img&&x.a<=p-1&&p-1<x.a+x.c);if(!q)return null;const d=await getPdf(q.s);return d.getPage(p-q.a);},t,nb.title);t.close();toast(`${n} Abbildungen der Schule aus „${nb.title}“ übernommen.`,3800);return true;}
+catch(e){console.warn(e);t.close();toast('Die Abbildungen konnten nicht übernommen werden.',4600);return false;}}
 function bsPick(){return new Promise(res=>{const inp=mk('input',{type:'file',accept:'application/pdf,.pdf',style:'display:none'});inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];inp.remove();res(f||null);});document.body.append(inp);inp.click();});}
-async function bsInsert(s,fid){const r=await bsImg(fid);if(!r){toast('Diese Abbildung ist noch nicht geladen.');return;}if(r.src.startsWith('a:')&&S.nb&&!S.nb.srcs.includes(r.src))S.nb.srcs.push(r.src);await loadImg(r.src);
+async function bsInsert(s,fid){let r=await bsImg(fid);if(!r){toast('Diese Abbildung ist noch nicht geladen.');return;}
+if(r.bundle){try{const r2=await storeImage(new File([r.blob],fid+'.jpg',{type:'image/jpeg'}));Store.put('bsi_'+fid,r2);BSX.img.set(fid,r2);r=r2;}catch(e){toast((e&&e.message)||'Die Abbildung konnte nicht eingefügt werden.',4200);return;}}if(r.src.startsWith('a:')&&S.nb&&!S.nb.srcs.includes(r.src))S.nb.srcs.push(r.src);await loadImg(r.src);
 const f=BSF.find(x=>x.id===fid);const sc=Math.min(1,(s.w-60)/r.w,(s.h*.62)/r.h),w=r.w*sc,h=r.h*sc,p=placeAt(s,w,h);const it={k:'i',x:p.x,y:p.y,w,h,src:r.src};setItems(s,[...s.page.items,it]);select(s,[it]);if(f)toast(`„${f.t}“ eingefügt`,2000);}
 /* seiten drehen, format, bilder als seite */
 const bgRot=bg=>bg&&bg.r?((bg.r%360)+360)%360:0;
