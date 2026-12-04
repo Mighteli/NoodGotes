@@ -1,0 +1,64 @@
+name: Stundenplan
+
+# Holt den Stundenplan der Physiotherapieschule Cham und committet stundenplan.json,
+# wenn sich der Plan geändert hat. Läuft kostenlos bei GitHub, ohne Claude.
+
+on:
+  schedule:
+    - cron: '17 4-20 * * *'   # stündlich, etwa 5–21 Uhr deutscher Zeit (GitHub rechnet in UTC)
+  workflow_dispatch:          # manuell starten: Actions → Stundenplan → Run workflow
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stundenplan
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Plan von der Schulseite holen
+        run: |
+          python3 tools/stundenplan.py stundenplan.json || {
+            echo "Erster Versuch fehlgeschlagen – neuer Versuch in 60 Sekunden."
+            sleep 60
+            python3 tools/stundenplan.py stundenplan.json || {
+              echo "::error::Die Schulseite war nicht lesbar (möglicherweise neuer Seitenaufbau)."
+              exit 1
+            }
+          }
+
+      - name: Prüfen und veröffentlichen
+        run: |
+          if git diff --quiet -- stundenplan.json; then
+            echo "Unverändert."
+            exit 0
+          fi
+
+          python3 - <<'EOF' || { git checkout -- stundenplan.json; exit 1; }
+          import datetime, json, sys, zoneinfo
+          heute = datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Berlin')).date().isoformat()
+          d = json.load(open('stundenplan.json', encoding='utf-8'))
+          aktuell = [w for w in d.get('weeks', []) if (w.get('to') or '') >= heute]
+          if not aktuell:
+              print('::error::Keine Woche mit Enddatum heute oder später – nichts veröffentlicht.')
+              sys.exit(1)
+          def faecher(c):
+              return [x for s in c.get('slots', []) for x in s.get('cells', []) if x and x.get('s')]
+          if not any(c.get('id') == 'OK30' and faecher(c) for w in aktuell for c in w.get('courses', [])):
+              print('::error::Kurs OK 30 fehlt oder hat keine Fächer – nichts veröffentlicht.')
+              sys.exit(1)
+          print('Geprüft: %d aktuelle Woche(n), OK 30 vorhanden.' % len(aktuell))
+          EOF
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stundenplan.json
+          git commit -m "Stundenplan aktualisiert"
+          git pull --rebase
+          git push
