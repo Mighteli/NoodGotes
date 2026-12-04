@@ -157,11 +157,11 @@ def split_cell(txt):
     return {'s': lines[0], 'l': ' · '.join(lines[1:])}
 
 
-def parse_table(t):
+def parse_table(t, extra=''):
     g = grid(t['rows'])
     if not g:
         return None
-    ctx = t['before'] + '\n' + t.get('caption', '')
+    ctx = t['before'] + '\n' + extra + '\n' + t.get('caption', '')
     # Titelzeilen innerhalb der Tabelle (z. B. eine Zeile über alle Spalten)
     head_i = None
     for i, line in enumerate(g[:6]):
@@ -228,10 +228,15 @@ def parse(html):
     p.feed(html)
     p.close()
     weeks = {}
+    # Die Schule schreibt Kurs und Woche in eine eigene kleine Kopf-Tabelle direkt
+    # vor jedem Plan. Text aus solchen Tabellen gilt als Überschrift für den nächsten Plan.
+    head = ''
     for t in p.tables:
-        r = parse_table(t)
+        r = parse_table(t, head)
         if not r:
+            head += '\n' + '\n'.join(' '.join(clean(c.get('t', '')) for c in row) for row in t['rows'])
             continue
+        head = ''
         key = (r.get('from') or '', r.get('to') or '')
         w = weeks.setdefault(key, {'from': r.get('from'), 'to': r.get('to'), 'courses': []})
         r.pop('from', None)
