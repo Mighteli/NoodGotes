@@ -620,7 +620,7 @@ async function write(key,v){await gate();try{return await write0(key,v);}finally
 let lastErr=0;function report(e,key){console.warn('save',key,e);if(Date.now()-lastErr<4000)return;lastErr=Date.now();const c=e&&e.code;toast(c==='quota_exceeded'?'Dein Speicher ist voll. Lösche alte Notizbücher, um weiterzuschreiben.':c==='invalid_argument'?'Diese Seite ist zu groß zum Speichern. Verteile den Inhalt auf mehrere Seiten.':c==='revoked'?'Der Zugriff auf deinen Speicher wurde beendet.':'Speichern fehlgeschlagen. Beim nächsten Ändern wird es erneut versucht.',4200);}
 async function pump(key){if(busy.has(key))return;busy.add(key);st();try{while(pend.has(key)){const v=pend.get(key);pend.delete(key);try{await write(key,v);}catch(e){report(e,key);}}}finally{busy.delete(key);st();}}
 return{init,get,put:(k,v)=>{pend.set(k,v);pump(k);},del:k=>{pend.set(k,DEL);pump(k);},putNow:async(k,v)=>{pend.delete(k);await write(k,v);},
-busy:k=>busy.has(k)||pend.has(k),onStatus:f=>ls.push(f),get mode(){return mode;},get col(){return col;}};})();
+busy:k=>busy.has(k)||pend.has(k),dirty:()=>busy.size>0||pend.size>0,onStatus:f=>ls.push(f),get mode(){return mode;},get col(){return col;}};})();
 
 /* ---------- binary files (PDF, images) ---------- */
 let pdfjsP=null;
@@ -700,12 +700,13 @@ let libT=0,lastRev=null;
 function saveLib(now,delay=900){clearTimeout(libT);const go=()=>{libT=0;lastRev=uid();Store.put('lib',{v:1,rev:lastRev,notebooks:S.lib.notebooks.map(n=>cp(n,{pages:packPages(n.pages)})),folders:S.lib.folders});};if(now)go();else libT=setTimeout(go,delay);}
 const libDirty=()=>libT!==0||Store.busy('lib');
 function touchNb(){if(!S.nb)return;S.nb.updated=Date.now();if(!libT)saveLib(false,10000);}
-function writePage(pg){S.pages.set(pg.id,pg);const parts=[[]];let size=0;for(const it of pg.items){const o=it._e||(it._e=encItem(it));const l=it._l||(it._l=JSON.stringify(o).length+1);if(size+l>200000&&parts[parts.length-1].length){parts.push([]);size=0;}parts[parts.length-1].push(o);size+=l;}
+function writePage(pg){S.pages.set(pg.id,pg);const E=S.edit,items=E&&E.s&&E.s.page===pg?edDraftItems(E):pg.items;const parts=[[]];let size=0;for(const it of items){const o=it._e||(it._e=encItem(it));const l=it._l||(it._l=JSON.stringify(o).length+1);if(size+l>200000&&parts[parts.length-1].length){parts.push([]);size=0;}parts[parts.length-1].push(o);size+=l;}
 Store.put('pg_'+pg.id,{v:1,w:pg.w,h:pg.h,paper:pg.paper,bg:pg.bg||null,n:parts.length,it:parts[0]});for(let i=1;i<parts.length;i++)Store.put(`pp_${pg.id}_${i}`,{it:parts[i]});for(let i=parts.length;i<(pg._parts||1);i++)Store.del(`pp_${pg.id}_${i}`);
 const np=parts.length;pg._parts=np;pg._saved=true;for(const n of S.lib.notebooks){const e=n.pages.find(x=>x[0]===pg.id);if(e&&e[3]!==np){e[3]=np;saveLib();}}}
 const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:1200}):setTimeout(f,0);
-function savePage(pg){clearTimeout(pg._t);const go=()=>{if(G){pg._t=setTimeout(go,500);return;}pg._t=0;writePage(pg);};pg._t=setTimeout(go,1600);}
+function savePage(pg){clearTimeout(pg._t);const go=()=>{if(G){pg._t=setTimeout(go,400);return;}pg._t=0;writePage(pg);};pg._t=setTimeout(go,800);}
 function flushAll(){for(const pg of S.pages.values())if(pg._t){clearTimeout(pg._t);pg._t=0;writePage(pg);}if(libT)saveLib(true);}
+function saveNow(){const E=S.edit;if(E){try{edSync(E,true);}catch(e){}clearTimeout(E.asT);if(E.s&&E.s.page){clearTimeout(E.s.page._t);E.s.page._t=0;writePage(E.s.page);}}flushAll();}
 function pdfPart(nb,id){const m=/^(.+)-p(\d+)$/.exec(id);if(!m)return null;const k=m[1],i=+m[2];const q=(nb.pdfs||[]).find(x=>x.k===k&&i>=x.a&&i<x.a+x.c);return q?{q,i}:null;}
 function defaultPage(nb,e){const r=pdfPart(nb,e[0]);const bg=r?(r.q.img?{img:r.q.img}:{src:r.q.s,n:r.i-r.q.a}):null;return{id:e[0],w:e[1],h:e[2],paper:bg?{t:'blank',c:'#ffffff'}:{...nb.paper},bg,items:[],_parts:1,_saved:false};}
 async function loadPage(nb,e){if(S.pages.has(e[0]))return S.pages.get(e[0]);const lazy=nb.v>=2&&!e[3]&&pdfPart(nb,e[0]);const d=lazy?null:await Store.get('pg_'+e[0]);let pg;if(!d)pg=defaultPage(nb,e);else{let its=Array.isArray(d.it)?d.it:[];const n=clamp(+d.n||1,1,64);if(n>1){const rest=await Promise.all(Array.from({length:n-1},(_,i)=>Store.get(`pp_${e[0]}_${i+1}`)));for(const r of rest)if(r&&Array.isArray(r.it))its=its.concat(r.it);}
@@ -3116,7 +3117,9 @@ function edOff(root,node,off){if(!node||!root.contains(node))return null;let n=0
 function edGetSel(E){const sel=getSelection();if(!sel||!sel.rangeCount)return null;const r=sel.getRangeAt(0),a=edOff(E.ta,r.startContainer,r.startOffset),b=edOff(E.ta,r.endContainer,r.endOffset);if(a==null||b==null)return null;let f=edOff(E.ta,sel.focusNode,sel.focusOffset);if(f==null)f=b;return{a:Math.min(a,b),b:Math.max(a,b),f};}
 function edSetSel(E,a,b){const root=E.ta,n=rtText(E.runs).length;a=clamp(a,0,n);b=clamp(b??a,0,n);const loc=p=>{let k=0,last=null;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let t;while((t=tw.nextNode())){const l=t.data.length;if(p<=k+l)return[t,p-k];k+=l;last=t;}return last?[last,last.data.length]:[root,0];};
 const[n1,o1]=loc(a),[n2,o2]=b===a?[n1,o1]:loc(b);try{const sel=getSelection(),r=document.createRange();r.setStart(n1,o1);r.setEnd(n2,o2);sel.removeAllRanges();sel.addRange(r);}catch(e){}E.sa=a;E.sb=b;}
-function edToD(E){const d=E.d;d.txt=rtText(E.runs);const rt=rtNorm(d,E.runs);if(rt)d.rt=rt;else delete d.rt;delete d._lay;delete d._bb;}
+function edToD(E){const d=E.d;d.txt=rtText(E.runs);const rt=rtNorm(d,E.runs);if(rt)d.rt=rt;else delete d.rt;delete d._lay;delete d._bb;if(S.edit===E){clearTimeout(E.asT);E.asT=setTimeout(()=>{if(S.edit===E&&E.s&&E.s.page)writePage(E.s.page);},900);}}
+function edDraftItems(E){const pg=E.s.page,full=rtText(E.runs);let e=full.length;while(e>0&&/\s/.test(full[e-1]))e--;let n=null;if(e>0){n=cp(E.d,{txt:full.slice(0,e)});delete n.rt;const rt=rtNorm(n,rtSlice(E.runs,0,e));if(rt)n.rt=rt;}
+if(E.isNew)return n?[...pg.items,n]:pg.items;return pg.items.flatMap(x=>x===E.it?(n?[n]:[]):[x]);}
 const edBase=d=>({f:d.f,sz:d.sz,c:d.c,b:d.b,i:d.i,u:d.u,al:d.al,bg:d.bg});
 function edState(E){return{runs:E.runs.map(r=>({...r})),base:edBase(E.d),sa:E.sa,sb:E.sb};}
 function edSnap(E,kind){const now=Date.now();if(kind==='t'&&E.hk==='t'&&now-E.ht<1200){E.ht=now;return;}E.hist.push(edState(E));if(E.hist.length>200)E.hist.shift();E.fut=[];E.hk=kind;E.ht=now;}
@@ -3454,8 +3457,9 @@ else if(m&&k==='g'){e.preventDefault();jumpDialog();}else if(k==='home'||k==='en
 else if(!m&&!e.altKey){const map={p:'pen',h:'hl',e:'eraser',l:'lasso',s:'shape',t:'text',k:'laser',a:'arrow',b:'tape',r:'ruler'};if(map[k]){e.preventDefault();setTool(map[k]);}}});
 window.addEventListener('keyup',e=>{if(e.key===' '){spaceDown=false;if(!PAN)stage.classList.remove('panning');}});
 window.addEventListener('resize',()=>{if(S.view==='ed'){layout();posSelBar();updScrub();}});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushAll();});
-window.addEventListener('pagehide',flushAll);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveNow();});
+window.addEventListener('pagehide',saveNow);
+window.addEventListener('beforeunload',e=>{saveNow();if(Store.dirty()||libT){e.preventDefault();e.returnValue='';return '';}});
 
 /* ---------- sample notebooks (first start) ---------- */
 function sampleLib(){const now=Date.now(),H=(pts,o)=>{const out=[];let t=o.ph||0;const j=o.j==null?.7:o.j;for(let i=0;i<pts.length-1;i++){const[x0,y0]=pts[i],[x1,y1]=pts[i+1],L=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.ceil(L/3));for(let k=0;k<n;k++){const u=k/n;t+=.09;out.push(x0+(x1-x0)*u+Math.sin(t*1.7)*j,y0+(y1-y0)*u+Math.cos(t*1.3)*j,.52+.26*Math.sin(t*.9));}}const l=pts[pts.length-1];out.push(l[0],l[1],.35);return{k:'s',t:'pen',st:o.st||'fountain',c:o.c,w:o.w||3,pts:out};};
