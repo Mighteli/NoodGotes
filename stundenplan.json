@@ -1,7 +1,7 @@
 {
  "v": 1,
  "src": "https://stundenplan.physiotherapieschule-cham.de/",
- "updated": "2026-12-06T21:54:07+00:00",
+ "updated": "2026-12-07T15:23:29+00:00",
  "weeks": [
   {
    "from": "2026-12-07",
@@ -80,16 +80,16 @@
          "l": "Peter Bosl"
         },
         {
-         "s": "KL Psychiatrie",
-         "l": "Dr. Hagl"
+         "s": "KG Chir OK",
+         "l": "Petra Kienberger"
         },
         {
-         "s": "KL Psychiatrie",
-         "l": "Dr. Hagl"
+         "s": "Berufskunde",
+         "l": "Simone Baier"
         },
         {
-         "s": "KG Orthopädie",
-         "l": "Georg Hüsch"
+         "s": "KG Neurologie",
+         "l": "Kai Dombrofsky"
         },
         {
          "s": "KG Innere Medizin",
@@ -107,16 +107,16 @@
          "l": "Peter Bosl"
         },
         {
-         "s": "KL Psychiatrie",
-         "l": "Dr. Hagl"
-        },
-        {
-         "s": "KL Psychiatrie",
-         "l": "Dr. Hagl"
-        },
-        {
          "s": "KG Orthopädie",
          "l": "Georg Hüsch"
+        },
+        {
+         "s": "KG Innere Medizin",
+         "l": "Petra Kienberger"
+        },
+        {
+         "s": "KG Neurologie",
+         "l": "Kai Dombrofsky"
         },
         {
          "s": "Berufskunde",
@@ -130,14 +130,8 @@
        "label": "16.00 bis 17.30",
        "cells": [
         null,
-        {
-         "s": "KL Psychiatrie",
-         "l": "Dr. Hagl"
-        },
-        {
-         "s": "KL Psychiatrie",
-         "l": "Dr. Hagl"
-        },
+        null,
+        null,
         null,
         null
        ],
@@ -406,15 +400,18 @@
          "s": "Bewegungserziehung I",
          "l": "Corinna Höpfl-Seebauer"
         },
-        null,
+        {
+         "s": "Physiologie",
+         "l": "Dr. Scheingraber"
+        },
         null,
         {
          "s": "Anatomie",
          "l": "Timo Tauer"
         },
         {
-         "s": "Bewegungserziehung I",
-         "l": ".Achtung Dozent nicht da"
+         "s": "Anatomie",
+         "l": "Timo Tauer"
         }
        ],
        "t0": "08:15",
@@ -427,7 +424,10 @@
          "s": "KG Gynäkologie",
          "l": "Kurzarbeit"
         },
-        null,
+        {
+         "s": "Physiologie",
+         "l": "Dr. Scheingraber"
+        },
         null,
         {
          "s": "Anatomie",
@@ -441,11 +441,23 @@
       {
        "label": "12.30 bis 14.00",
        "cells": [
+        {
+         "s": "KG Pädiatrie OK",
+         "l": "Peter Bosl"
+        },
+        {
+         "s": "KG Orthopädie",
+         "l": "Georg Hüsch"
+        },
         null,
-        null,
-        null,
-        null,
-        null
+        {
+         "s": "KG Neurologie",
+         "l": "Kai Dombrofsky"
+        },
+        {
+         "s": "Wissenschaftliche Grundlagen",
+         "l": "Josef Bachmeier"
+        }
        ],
        "t0": "12:30",
        "t1": "14:00"
@@ -453,11 +465,23 @@
       {
        "label": "14.15 bis 15.45",
        "cells": [
+        {
+         "s": "KG Pädiatrie OK",
+         "l": "Peter Bosl"
+        },
+        {
+         "s": "KG Chirurgie",
+         "l": "Simone Bräu"
+        },
         null,
-        null,
-        null,
-        null,
-        null
+        {
+         "s": "KG Neurologie",
+         "l": "Kai Dombrofsky"
+        },
+        {
+         "s": "Wissenschaftliche Grundlagen",
+         "l": "Josef Bachmeier"
+        }
        ],
        "t0": "14:15",
        "t1": "15:45"
