@@ -1,7 +1,7 @@
 {
  "v": 1,
  "src": "https://stundenplan.physiotherapieschule-cham.de/",
- "updated": "2026-12-07T15:23:29+00:00",
+ "updated": "2026-12-09T02:38:12+00:00",
  "weeks": [
   {
    "from": "2026-12-07",
@@ -397,14 +397,17 @@
        "label": "08.15 bis 09.45",
        "cells": [
         {
-         "s": "Bewegungserziehung I",
-         "l": "Corinna Höpfl-Seebauer"
+         "s": "KG Gynäkologie",
+         "l": "Kurzarbeit"
         },
         {
          "s": "Physiologie",
          "l": "Dr. Scheingraber"
         },
-        null,
+        {
+         "s": "KG Geriatrie",
+         "l": "Markus Klein"
+        },
         {
          "s": "Anatomie",
          "l": "Timo Tauer"
@@ -421,19 +424,25 @@
        "label": "10.00 bis 11.30",
        "cells": [
         {
-         "s": "KG Gynäkologie",
-         "l": "Kurzarbeit"
+         "s": "Bewegungserziehung I",
+         "l": "Corinna Höpfl-Seebauer"
         },
         {
          "s": "Physiologie",
          "l": "Dr. Scheingraber"
         },
-        null,
+        {
+         "s": "KG Pädiatrie OK",
+         "l": "Peter Bosl"
+        },
         {
          "s": "Anatomie",
          "l": "Timo Tauer"
         },
-        null
+        {
+         "s": "KG Chir OK",
+         "l": "Petra Kienberger"
+        }
        ],
        "t0": "10:00",
        "t1": "11:30"
@@ -449,7 +458,10 @@
          "s": "KG Orthopädie",
          "l": "Georg Hüsch"
         },
-        null,
+        {
+         "s": "KG Chir OK",
+         "l": "Petra Kienberger"
+        },
         {
          "s": "KG Neurologie",
          "l": "Kai Dombrofsky"
@@ -466,14 +478,17 @@
        "label": "14.15 bis 15.45",
        "cells": [
         {
-         "s": "KG Pädiatrie OK",
-         "l": "Peter Bosl"
+         "s": "Anatomie",
+         "l": "Timo Tauer"
         },
         {
-         "s": "KG Chirurgie",
-         "l": "Simone Bräu"
+         "s": "KG Innere Medizin",
+         "l": "Petra Kienberger"
         },
-        null,
+        {
+         "s": "KG Innere Medizin",
+         "l": "Petra Kienberger"
+        },
         {
          "s": "KG Neurologie",
          "l": "Kai Dombrofsky"
@@ -602,13 +617,22 @@
       {
        "label": "08.15 bis 09.45",
        "cells": [
-        null,
+        {
+         "s": "Bewegungserziehung I",
+         "l": "Exkursion"
+        },
         {
          "s": "Physik + Biomechanik",
          "l": "Kurzarbeit"
         },
-        null,
-        null,
+        {
+         "s": "Trainings- und Bewegungslehre",
+         "l": "Stefan Jarosch"
+        },
+        {
+         "s": "KG Chirurgie",
+         "l": "Simone Bräu"
+        },
         {
          "s": "Exkursion",
          "l": "Alois Kiefl"
@@ -621,15 +645,21 @@
        "label": "10.00 bis 11.30",
        "cells": [
         {
-         "s": "Bewegungserziehung I",
-         "l": "Corinna Höpfl-Seebauer"
+         "s": "Anatomie",
+         "l": "Timo Tauer"
         },
         {
          "s": "Physik + Biomechanik",
          "l": "Ludwig Wenzl"
         },
-        null,
-        null,
+        {
+         "s": "KG Innere Medizin",
+         "l": "Petra Kienberger"
+        },
+        {
+         "s": "KG Techniken",
+         "l": "Lisa Borowiak"
+        },
         {
          "s": "Exkursion",
          "l": "Alois Kiefl"
@@ -641,13 +671,22 @@
       {
        "label": "12.30 bis 14.00",
        "cells": [
-        null,
-        null,
+        {
+         "s": "Allgemeine Krankheitslehre",
+         "l": "Timo Tauer"
+        },
+        {
+         "s": "Befund",
+         "l": "Peter Bosl"
+        },
         {
          "s": "H²O",
          "l": "Simone Baier"
         },
-        null,
+        {
+         "s": "Physiologie",
+         "l": "Dr. Scheingraber"
+        },
         {
          "s": "Exkursion",
          "l": "Alois Kiefl"
@@ -659,13 +698,22 @@
       {
        "label": "14.15 bis 15.45",
        "cells": [
-        null,
-        null,
+        {
+         "s": "Massage I",
+         "l": "Simone Baier"
+        },
+        {
+         "s": "KG Orthopädie",
+         "l": "Georg Hüsch"
+        },
         {
          "s": "H²O",
          "l": "Simone Baier"
         },
-        null,
+        {
+         "s": "Physiologie",
+         "l": "Dr. Scheingraber"
+        },
         {
          "s": "Exkursion",
          "l": "Alois Kiefl"
