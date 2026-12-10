@@ -1,5 +1,5 @@
 // NoodGotes service worker – keeps the app usable offline and updates it when online.
-const V = 'noodgotes-02e48c4664';
+const V = 'noodgotes-92394d5420';
 const CORE = ["./", "index.html", "manifest.webmanifest", "lib/pdf.min.js", "lib/pdf.worker.min.js", "lib/pdf-lib.min.js", "fonts/fonts.css", "fonts/figtree-latin-400-normal.woff2", "fonts/figtree-latin-500-normal.woff2", "fonts/figtree-latin-600-normal.woff2", "fonts/figtree-latin-700-normal.woff2", "fonts/figtree-latin-800-normal.woff2", "fonts/caveat-latin-500-normal.woff2", "fonts/caveat-latin-600-normal.woff2", "fonts/caveat-latin-700-normal.woff2", "fonts/source-serif-4-latin-400-normal.woff2", "fonts/source-serif-4-latin-600-normal.woff2", "fonts/source-serif-4-latin-700-normal.woff2", "fonts/nunito-latin-400-normal.woff2", "fonts/nunito-latin-700-normal.woff2", "fonts/oswald-latin-400-normal.woff2", "fonts/oswald-latin-700-normal.woff2", "fonts/jetbrains-mono-latin-400-normal.woff2", "fonts/jetbrains-mono-latin-700-normal.woff2", "fonts/merriweather-latin-400-normal.woff2", "fonts/merriweather-latin-700-normal.woff2", "fonts/playfair-display-latin-400-normal.woff2", "fonts/playfair-display-latin-700-normal.woff2", "fonts/patrick-hand-latin-400-normal.woff2", "fonts/kalam-latin-400-normal.woff2", "fonts/kalam-latin-700-normal.woff2", "fonts/indie-flower-latin-400-normal.woff2", "fonts/shadows-into-light-latin-400-normal.woff2", "fonts/gochi-hand-latin-400-normal.woff2", "fonts/permanent-marker-latin-400-normal.woff2", "fonts/comic-neue-latin-400-normal.woff2", "fonts/comic-neue-latin-700-normal.woff2", "fonts/amatic-sc-latin-400-normal.woff2", "fonts/amatic-sc-latin-700-normal.woff2", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('noodgotes-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -27,4 +27,12 @@ self.addEventListener('fetch', e => {
     if (res && res.ok) { const copy = res.clone(); caches.open(V).then(c => c.put(req, copy)); }
     return res;
   })));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  if (!e.notification.data || e.notification.data.nood !== 'lernplan') return;
+  e.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(cs => {
+    for (const c of cs) { if ('focus' in c) { c.postMessage({nood: 'lernplan'}); return c.focus(); } }
+    return self.clients.openWindow('./#lernplan');
+  }));
 });

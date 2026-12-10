@@ -468,6 +468,102 @@ html.eco *,html.eco *::before,html.eco *::after{animation-duration:.001s!importa
 .bsv{border-radius:12px;background:#fff;border:1px solid var(--line);max-height:min(56vh,520px);overflow:auto;cursor:zoom-in;display:flex;justify-content:center}.bsv img{max-width:100%;max-height:min(56vh,520px);object-fit:contain;display:block}.bsv.zoom{cursor:zoom-out;display:block}.bsv.zoom img{max-width:none;max-height:none;width:200%}
 .bsload{border:1.5px dashed var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}.bsload b{font-size:16px}.bsload p,.bsnone{margin:0;color:var(--mut);line-height:1.5}.bsre{margin-top:6px}.mrow.dim span{opacity:.5}
 .imgopts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.imgopt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--chrome);text-align:left;color:var(--ink);line-height:1.35}.imgopt b{font-size:15.5px}.imgopt small{font-size:13px;color:var(--mut)}.imgopt[aria-pressed=true]{border-color:var(--acc);background:var(--accs);box-shadow:0 0 0 1px var(--acc)}.imgill{width:100%;height:92px;border-radius:10px;background:var(--well);display:grid;place-items:center;margin-bottom:4px}.imgill i{display:block;background:#fff;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.18);position:relative;width:52px;height:72px}.imgill.item i::after{content:'';position:absolute;left:11px;top:16px;width:30px;height:22px;border-radius:3px;background:linear-gradient(135deg,#7fb2ff,#3e6fe0);outline:1.5px dashed var(--acc);outline-offset:3px}.imgill.page i{background:linear-gradient(160deg,#9cc3ff,#3e6fe0 70%,#24408f)}.imgill.pdfsep,.imgill.pdfone{display:flex;align-items:center;justify-content:center;gap:9px}.imgill.pdfsep i{width:36px;height:50px}.imgill.pdfone i{width:42px;height:58px;margin-left:-34px}.imgill.pdfone i:first-child{margin-left:0;transform:rotate(-7deg)}.imgill.pdfone i:last-child{transform:rotate(6deg)}.imgill.pdfsep i::before,.imgill.pdfone i::before{content:'PDF';position:absolute;left:4px;top:5px;font:800 8px/1 system-ui,sans-serif;color:#fff;background:#e5383b;padding:2px 3px;border-radius:2px}.imgill.pdfsep i::after,.imgill.pdfone i::after{content:'';position:absolute;left:5px;right:5px;top:18px;height:16px;background:repeating-linear-gradient(#d7d9de 0 2px,transparent 2px 6px)}.pdfname{margin-top:14px}.pdflist{margin-top:12px;font-size:13.5px;color:var(--mut);display:grid;gap:3px;max-height:160px;overflow:auto}.pdflist div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pdflist div:not(.more)::before{content:'• '}@media (max-width:520px){.imgopts{grid-template-columns:1fr}}
+/* Lernplan */
+.ex{position:fixed;inset:0;z-index:55;background:var(--desk);display:flex;flex-direction:column;animation:tdIn .34s cubic-bezier(.2,.8,.2,1)}
+.ex~.menu,.todo~.menu,.sp~.menu{z-index:59}
+.ex-hd .ex-vseg button{padding:0 14px}.ex-hd .ex-add{height:40px;padding:0 14px}
+.ex:not(.wide) .ex-hd h2{display:none}.ex:not(.wide) .ex-vseg{order:5;flex:1 1 100%;display:flex}.ex:not(.wide) .ex-vseg button{flex:1;padding:0 6px}.ex:not(.wide) .ex-add span{display:none}.ex:not(.wide) .ex-add{width:42px;padding:0}
+.ex-body{padding-top:22px}
+.ex-wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:18px}.ex-wrap.wide{max-width:1180px}
+.ex-dayhd h3{margin:0;font:800 clamp(22px,2.6vw,28px)/1.15 Figtree,sans-serif;letter-spacing:-.015em}.ex-dayhd p{margin:4px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+.ex-hot{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:14px 18px;border-radius:16px;background:color-mix(in srgb,var(--ec) 13%,var(--chrome));border:1.5px solid color-mix(in srgb,var(--ec) 65%,transparent)}.ex-hot b{font-size:17px}.ex-hot span{color:var(--mut)}
+.ex-cds{display:flex;flex-wrap:wrap;gap:8px}
+.ex-cdc{display:flex;align-items:center;gap:11px;padding:8px 15px 8px 12px;border-radius:15px;background:var(--chrome);border:1px solid var(--line);text-align:left;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .15s}.ex-cdc:hover{transform:translateY(-1px)}
+.ex-cdc>b{font:800 24px/1 Figtree,sans-serif;color:var(--ec);min-width:30px;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.ex-cdc>b:not(:only-child){font-size:24px}
+.ex-cdc span{display:flex;flex-direction:column;line-height:1.2}.ex-cdc strong{font-size:14.5px}.ex-cdc small{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.ex-tasks{display:flex;flex-direction:column;gap:8px}
+.ex-task{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:6px 14px;padding:12px 14px 12px 18px;border-radius:16px;background:var(--chrome);border:1px solid var(--line);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:opacity .2s}
+.ex-task::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--ec)}
+.ex-task.ro{grid-template-columns:auto minmax(0,1fr) auto}
+.ex-cb{width:32px;height:32px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ec) 75%,var(--line));display:grid;place-items:center;color:transparent;flex:none;transition:background .18s,color .18s,transform .18s}
+.ex-cb:hover{background:color-mix(in srgb,var(--ec) 12%,transparent);color:color-mix(in srgb,var(--ec) 70%,transparent)}
+.ex-cb[aria-checked=true]{background:var(--ec);border-color:var(--ec);color:#fff;animation:exPop .32s cubic-bezier(.2,.8,.2,1)}@keyframes exPop{50%{transform:scale(1.18)}}
+.ex-tdot{width:12px;height:12px;border-radius:50%;background:var(--ec);margin:0 4px}
+.ex-tt{display:flex;flex-direction:column;min-width:0}.ex-tt b{font-size:16px;line-height:1.3}.ex-tt span{font-size:13.5px;color:var(--mut);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex-task.done .ex-tt b{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--mut)}.ex-task.done{background:color-mix(in srgb,var(--chrome) 70%,transparent)}
+.ex-min{font-size:13px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ex-go{height:36px;padding:0 14px;font-size:14px}
+@media (max-width:620px){.ex-task{grid-template-columns:auto minmax(0,1fr) auto;padding:10px 10px 10px 15px;gap:4px 10px}.ex-min{grid-column:2;grid-row:2;font-size:12.5px}.ex-go{grid-row:1/3;grid-column:3}.ex-tt span{white-space:normal}}
+.ex-note{padding:16px 18px;border-radius:16px;background:var(--chrome);border:1.5px dashed var(--line);color:var(--mut)}.ex-note b{color:var(--ink)}
+.ex-ahead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;color:var(--mut);font-size:14.5px}
+.ex-next{display:flex;flex-direction:column}.ex-next h4,.ex-sug h4,.ex-det h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);display:flex;align-items:center;gap:8px}
+.ex-nrow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 6px;border-top:1px solid var(--line);text-align:left;border-radius:0;font-size:14.5px}.ex-nrow:hover{background:var(--hov)}.ex-nrow b{font-variant-numeric:tabular-nums}.ex-nrow>span:nth-child(2){color:var(--mut)}
+.ex-dots{display:inline-flex;gap:4px}.ex-dots i{width:9px;height:9px;border-radius:50%;background:var(--ec)}
+.ex-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:8vh 16px;max-width:460px;margin:0 auto}.ex-empty b{font-size:20px}.ex-empty p{margin:0 0 6px;color:var(--mut)}.ex-eico{color:var(--acc);display:grid;width:76px;height:76px;place-items:center;border-radius:22px;background:var(--accs)}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.ex-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 18px 14px 21px;border-radius:18px;background:var(--chrome);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden;animation:spIn .35s cubic-bezier(.2,.8,.2,1) both}
+.ex-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--ec)}
+.ex-ch{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.ex-cn{display:flex;flex-direction:column;gap:2px;min-width:0}.ex-card h4{margin:0;font:800 20px/1.2 Figtree,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere}
+.ex-kind{font-size:13px;font-weight:700;color:var(--mut)}.ex-kind.exm{color:light-dark(#c2255c,#ff8cb4)}
+.ex-cd{text-align:right;line-height:1;flex:none}.ex-cd b{display:block;font:800 36px/1 Figtree,sans-serif;color:var(--ec);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.ex-cd span{display:block;font-size:12px;color:var(--mut);font-weight:700;margin-top:3px;text-transform:uppercase;letter-spacing:.05em}
+.ex-when{font-size:14px;font-weight:600}.ex-mat{font-size:13px;color:var(--mut);margin-top:-6px}
+.ex-prog{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}.ex-bar{height:8px;border-radius:4px;background:var(--well);overflow:hidden}.ex-bar i{display:block;height:100%;border-radius:4px;background:var(--ec);transition:width .4s}
+.ex-prac{font-size:13px;color:var(--mut)}
+.ex-st{display:flex;gap:9px;align-items:flex-start;font-size:14px;font-weight:600;line-height:1.4}.ex-st i{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none;background:var(--mut)}
+.ex-st.ok i{background:#22a55b}.ex-st.wait i{background:#f5a623}.ex-st.warn{color:var(--dan)}.ex-st.warn i{background:var(--dan)}
+.ex-acts{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:auto;padding-top:2px}.ex-acts .btn{height:38px;font-size:14px}
+.ex-sug{padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--acc) 7%,var(--chrome));border:1px solid color-mix(in srgb,var(--acc) 25%,var(--line))}.ex-sug h4{color:var(--acc)}
+.ex-sgr{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.ex-sgr:first-of-type{border-top:0}.ex-sgr>i{width:10px;height:10px;border-radius:50%;background:var(--ec);flex:none}
+.ex-sgt{flex:1;display:flex;flex-direction:column;min-width:0}.ex-sgt span{font-size:13px;color:var(--mut)}.ex-sgr .btn{height:36px;font-size:14px}
+.ex-past{border-top:1px solid var(--line);padding-top:12px}.ex-past summary{cursor:pointer;font-weight:700;color:var(--mut);padding:4px 0}
+.ex-prow{display:flex;align-items:center;gap:12px;padding:6px 0}.ex-prow>i{width:9px;height:9px;border-radius:50%;background:var(--ec)}.ex-prow span{flex:1}.ex-prow small{color:var(--mut);font-variant-numeric:tabular-nums}
+.ex-calnav{display:flex;align-items:center;gap:6px}.ex-calnav b{font-size:20px;min-width:180px;text-align:center}.ex-calnav .fwd svg{transform:scaleX(-1)}
+.ex-calbox{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}.ex:not(.wide) .ex-calbox{grid-template-columns:minmax(0,1fr)}
+.ex-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.ex-cwh{font-size:12.5px;font-weight:700;color:var(--mut);text-align:center;padding:2px 0 4px}
+.ex-day{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-height:92px;padding:6px 6px 7px;border-radius:12px;background:var(--chrome);border:1px solid var(--line);text-align:left;overflow:hidden}
+.ex-day:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}.ex-day.out{opacity:.45}.ex-day.past{background:transparent}
+.ex-day.rest{background:repeating-linear-gradient(135deg,var(--chrome) 0 6px,var(--well) 6px 8px)}
+.ex-day.today .ex-dn{background:var(--acc);color:light-dark(#fff,#0d1020)}.ex-day.sel{box-shadow:0 0 0 2px var(--acc);border-color:var(--acc)}
+.ex-dn{align-self:flex-start;font-size:13px;font-weight:700;min-width:24px;height:24px;border-radius:12px;display:grid;place-items:center;padding:0 5px;font-variant-numeric:tabular-nums}
+.ex-pill{font-size:11.5px;font-weight:700;color:#fff;background:var(--ec);border-radius:6px;padding:1px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-load{display:flex;flex-direction:column;gap:2px;margin-top:auto}.ex-load small{font-size:11px;color:var(--mut);line-height:1.2;font-variant-numeric:tabular-nums}
+.ex:not(.wide) .ex-day{min-height:62px;padding:4px}.ex:not(.wide) .ex-pill{font-size:0;height:6px;padding:0}.ex:not(.wide) .ex-load small{display:none}
+.ex-det{background:var(--chrome);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;position:sticky;top:0}.ex-det .ex-task{box-shadow:none;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px}.ex-det .ex-min{grid-column:2;grid-row:2}.ex-det .ex-go{grid-row:1/3;grid-column:3}.ex-det .ex-tt span{white-space:normal}.ex-det .ex-task.ro .ex-min{grid-column:2}
+.ex-mut{color:var(--mut)}.ex-small{font-size:13px;margin:0}
+/* exam dialog */
+.ex-dlg{width:min(760px,100%)}
+.ex-form{display:flex;flex-direction:column}.ex-frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}@media (max-width:560px){.ex-frow{grid-template-columns:minmax(0,1fr)}}
+.ex-form select.inp{appearance:auto}
+.ex-pq{height:40px;margin-bottom:6px}
+.ex-pick{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--bg)}
+.ex-pr{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 10px;border-radius:9px;cursor:pointer;font-size:15px}.ex-pr:hover{background:var(--hov)}
+.ex-pr input[type=checkbox]{margin:0}.ex-pr.inh{opacity:.7;cursor:default}.ex-pi{display:grid}.ex-pn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ex-pr small{color:var(--mut);font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ex-pe{padding:14px 10px;margin:0}
+.ex-markw .seg{flex-wrap:wrap}.ex-form .fld>small{font-size:12.5px}
+.ex-sum{padding:12px 14px;border-radius:12px;background:var(--well);font-size:14.5px;min-height:44px}.ex-sum span{color:var(--mut)}
+.ex-err{color:var(--dan)!important;font-weight:600;font-size:14px;min-height:0;margin:8px 0 0!important}.ex-err:empty{display:none}
+.ex-dlg .acts .btn.dan{margin-right:auto}.ex-dlg .acts .td-sp{display:none}
+.ex-inl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ex-inl small{flex:1;min-width:200px}.ex-num{width:96px!important}.ex-time{width:130px!important}
+.ex-chk{display:flex;align-items:flex-start;gap:12px;padding:10px 0;cursor:pointer}.ex-chk input{margin:2px 0 0!important;flex:none}.ex-chk span{display:flex;flex-direction:column;gap:2px}.ex-chk small{color:var(--mut);font-size:13.5px}
+.ex-ind{padding:0 0 8px 32px;color:var(--mut);font-size:14.5px}
+/* banner in the library */
+.exban{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px;border-radius:20px;background:var(--chrome);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 24px -18px rgba(0,0,0,.35);margin-bottom:-8px;animation:spIn .35s cubic-bezier(.2,.8,.2,1) both}
+.exb-main{flex:1 1 360px;display:flex;align-items:center;gap:14px;padding:6px 10px 6px 6px;border-radius:14px;text-align:left;min-width:0}.exb-main:hover{background:var(--hov)}
+.exb-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--accs);color:var(--acc);flex:none}
+.exb-tx{display:flex;flex-direction:column;min-width:0;flex:1}.exb-tx b{font-size:16px;line-height:1.3}.exb-tx span{font-size:13.5px;color:var(--mut);line-height:1.35}
+.exb-ring{--p:0;width:30px;height:30px;border-radius:50%;flex:none;background:conic-gradient(#22a55b calc(var(--p)*1%),var(--well) 0);-webkit-mask:radial-gradient(circle,transparent 9px,#000 10px);mask:radial-gradient(circle,transparent 9px,#000 10px)}
+.exb-go{color:var(--mut);display:grid;transform:scaleX(-1);flex:none}
+.exb-cds{display:flex;flex-wrap:wrap;gap:6px;padding-right:4px}
+.exb-cd{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px 0 10px;border-radius:17px;background:var(--well);font-size:13.5px;white-space:nowrap}.exb-cd:hover{background:var(--hov)}
+.exb-cd i{width:9px;height:9px;border-radius:50%;background:var(--ec)}.exb-cd span{max-width:150px;overflow:hidden;text-overflow:ellipsis}.exb-cd b{color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}.exb-cd.sug{color:var(--acc);font-weight:700;background:var(--accs)}
+/* learning session bar in the notebook */
+#exses{top:12px;bottom:auto;left:50%;transform:translateX(-50%);gap:6px;padding:4px 4px 4px 12px;max-width:calc(100% - 24px);z-index:7}
+#exses .exs-dot{width:10px;height:10px;border-radius:50%;background:var(--ec);flex:none}
+#exses .exs-t{display:flex;flex-direction:column;line-height:1.2;min-width:0;padding-right:6px}#exses .exs-t b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#exses .exs-t small{font-size:12px;color:var(--mut);font-weight:500;white-space:nowrap}
+#exses .exs-ok{height:34px;padding:0 12px;font-size:14px;gap:6px;border-radius:9px}#exses .ib{width:34px;height:34px}
+#exses .exs-fin{display:inline-flex;align-items:center;gap:6px;color:#1f8a4c;font-size:13.5px;padding:0 6px;white-space:nowrap}
+@media (max-width:620px){#exses .exs-t small{display:none}#exses .exs-fin span{display:none}}
 </style>
 </head>
 <body>
@@ -482,7 +578,7 @@ html.eco *,html.eco *::before,html.eco *::after{animation-duration:.001s!importa
       <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="q" type="search" placeholder="Suchen (Strg+F)" aria-label="Notizbücher durchsuchen – Titel und Inhalt"></label>
       <select id="sort" class="selx" aria-label="Sortieren"><option value="updated">Zuletzt bearbeitet</option><option value="title">Name</option><option value="created">Erstellt</option><option value="manual">Eigene Reihenfolge</option></select>
       <button id="install" class="btn" hidden></button>
-      <button id="planBtn" class="btn"></button><button id="todoBtn" class="btn"></button><button id="newBtn" class="btn pri"></button>
+      <button id="exBtn" class="btn"></button><button id="planBtn" class="btn"></button><button id="todoBtn" class="btn"></button><button id="newBtn" class="btn pri"></button>
       <button id="libMore" class="ib" aria-label="Mehr" title="Sicherung und mehr"></button>
     </div>
   </header>
@@ -588,7 +684,7 @@ function closeMenu(){if(menuEl){menuEl.remove();menuEl=null;document.removeEvent
 function outsideMenu(e){if(menuEl&&!menuEl.contains(e.target))closeMenu();}
 function menu(anchor,items){closeMenu();const m=mk('div',{class:'menu',role:'menu'});for(const it of items){if(!it)continue;if(it==='-'){m.append(mk('hr'));continue;}if(it.header){m.append(mk('div',{class:'mh',text:it.header}));continue;}const b=mk('button',{role:'menuitem',class:it.danger?'dan':null,onclick:()=>{closeMenu();it.fn();}});if(it.icon)b.insertAdjacentHTML('beforeend',icon(it.icon,20));b.append(mk('span',{text:it.label,style:it.style||null}));if(it.check!==undefined)b.append(mk('span',{class:'ck',html:it.check?icon('check',18):''}));m.append(b);}
 document.body.append(m);menuEl=m;const isEl=anchor&&anchor.getBoundingClientRect;const r=isEl?anchor.getBoundingClientRect():{left:anchor.clientX,right:anchor.clientX,top:anchor.clientY,bottom:anchor.clientY};let x=isEl?r.right-m.offsetWidth:r.left,y=r.bottom+6;if(x<8)x=r.left;x=clamp(x,8,innerWidth-m.offsetWidth-8);if(y+m.offsetHeight>innerHeight-8)y=Math.max(8,r.top-m.offsetHeight-6);m.style.left=x+'px';m.style.top=y+'px';const f=m.querySelector('button');if(f)f.focus({preventScroll:true});setTimeout(()=>document.addEventListener('pointerdown',outsideMenu,true),0);}
-const modalOpen=()=>!!document.querySelector('.scrim,.learn,.todo,.pgv');
+const modalOpen=()=>!!document.querySelector('.scrim,.learn,.todo,.pgv,.sp,.ex');
 function dialog({title,body,ok='OK',cancel='Abbrechen',danger=false,focus,wide=false,enterOk=true}){return new Promise(res=>{const prev=document.activeElement;let done=false;const close=v=>{if(done)return;done=true;scrim.remove();document.removeEventListener('keydown',key,true);if(prev&&prev.focus)prev.focus({preventScroll:true});res(v);};
 const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close(false);}else if(enterOk&&e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='color'){e.preventDefault();close(true);}};
 const okB=mk('button',{class:'btn '+(danger?'dan':'pri'),onclick:()=>close(true)},ok);
@@ -808,7 +904,7 @@ function coverEl(n){const cls=n.size==='a4l'?' l':n.size==='sq'?' q':'',cs=csOf(
 if(cs==='page'){const im=mk('img',{alt:''});const w=mk('div',{class:'pdfcv'+cls},im,n.pdf?mk('b',{text:'PDF'}):null,rib);const set=d=>{if(typeof d==='string'&&/^data:image\/(jpeg|png);base64,/.test(d)){im.src=d;w.classList.add('has');}};
 if(n.id&&THUMB.has(n.id))set(THUMB.get(n.id));else if(n.id)Store.get('th_'+n.id).then(d=>{if(d&&d.d){THUMB.set(n.id,d.d);set(d.d);}else pageThumb(n).then(set);}).catch(()=>{});return w;}
 return mk('div',{class:'cover'+cls+' cs-'+cs,style:'--c:'+n.cover},cs==='leather'?mk('div',{class:'stitch'}):null,cs==='band'?mk('div',{class:'band'}):null,mk('div',{class:'label',text:n.title}),rib);}
-function renderLib(){renderLib0();ftsAfter();lselAfter();}
+function renderLib(){renderLib0();exBanner();ftsAfter();lselAfter();}
 function renderLib0(){$('#tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===S.tab)));const cr=$('#crumb');cr.textContent='';if(S.tab==='decks'){renderDecks();return;}if(S.tab==='rel'){renderRel();return;}if(S.tab==='mebis'){mbRender();return;}
 const fo=S.folder&&S.lib.folders.find(f=>f.id===S.folder);if(!fo)S.folder=null;if(fo&&S.tab==='all'&&!S.q)libCrumb(cr,fo);
 shelf.textContent='';if(!S.libLoaded){for(let i=0;i<5;i++)shelf.append(mk('div',{class:'card'},mk('div',{class:'cvbox'},mk('div',{class:'skel',style:'height:100%'}))));return;}
@@ -877,21 +973,21 @@ for(const e of n.pages){if(++i%25===0)t.set(`Sicherung · „${n.title}“ · Se
 out.pages[pg.id]={w:pg.w,h:pg.h,paper:pg.paper,bg:pg.bg||null,it:pg.items.map(it=>it._e||(it._e=encItem(it)))};if(pg.bg){add(pg.bg.src);add(pg.bg.img);}for(const it of pg.items)if(it.k==='i')add(it.src);}
 if(n.pdf){const th=THUMB.get(n.id)||((await Store.get('th_'+n.id).catch(()=>null))||{}).d;if(typeof th==='string')out.thumbs[n.id]=th;}}
 let k=0;for(const x of srcs){t.set(`Sicherung · Datei ${++k} von ${srcs.size}`);try{out.bins[x]=await toB64(await loadBin(x));}catch(e){console.warn('bin',x,e);}}
-out.decks=await backupDecks();out.todo=await tdLoad();t.set('Sicherung wird gespeichert…');const blob=new Blob([JSON.stringify(out)],{type:'application/json'});t.close();await saveFile(`NoodGotes-Sicherung-${new Date().toISOString().slice(0,10)}.json`,blob);}catch(e){console.warn(e);t.close();toast('Die Sicherung ist fehlgeschlagen.',4200);}}
+out.decks=await backupDecks();out.todo=await tdLoad();out.exams=await exLoad();t.set('Sicherung wird gespeichert…');const blob=new Blob([JSON.stringify(out)],{type:'application/json'});t.close();await saveFile(`NoodGotes-Sicherung-${new Date().toISOString().slice(0,10)}.json`,blob);}catch(e){console.warn(e);t.close();toast('Die Sicherung ist fehlgeschlagen.',4200);}}
 async function importBackup(file){const t=toast('Sicherung wird eingelesen…',0);try{let d;try{d=JSON.parse(await file.text());}catch(e){throw new Error('Diese Datei ist keine lesbare Sicherung.');}if(!d||d.app!=='NoodGotes'||d.kind!=='backup'||!Array.isArray(d.notebooks))throw new Error('Das ist keine NoodGotes-Sicherung.');
 const bins=d.bins&&typeof d.bins==='object'?d.bins:{},dp=d.pages&&typeof d.pages==='object'?d.pages:{},L=normLib({notebooks:d.notebooks,folders:d.folders}),fmap=new Map();for(const f of L.folders){let ex=S.lib.folders.find(x=>x.name===f.name);if(!ex){ex={id:uid(),name:f.name,created:f.created||Date.now()};S.lib.folders.push(ex);}fmap.set(f.id,ex.id);}for(const f of L.folders){const ex=fOf(fmap.get(f.id));if(ex&&ex.p===undefined)ex.p=f.p?fmap.get(f.p)||null:null;}
 const pdfMap=new Map(),imgMap=new Map(),bytesOf=x=>typeof bins[x]==='string'?fromB64(bins[x]):null;
 const imgSrc=async x=>{if(typeof x!=='string')return null;if(x.startsWith('data:'))return imgUrl(x)?x:null;if(imgMap.has(x))return imgMap.get(x);const b=bytesOf(x);let r=null;if(b){const type=mimeOf(b)||'image/jpeg';r=Store.mode==='cloud'?await storeBin(b,type):`data:${type};base64,${bins[x]}`;}imgMap.set(x,r);return r;};
 const pdfSrc=async x=>{if(pdfMap.has(x))return pdfMap.get(x);const b=bytesOf(x);let parts=[];if(b){if(Store.mode!=='cloud'||b.byteLength<=MAXUP)parts=[{s:await storeBin(b,'application/pdf'),a:0,c:1e6}];else{let doc=null;parts=await splitUpload(b,null,async()=>doc||(doc=await(await pdfjs()).getDocument({data:new Uint8Array(b.slice(0)),isEvalSupported:false}).promise),t);}}pdfMap.set(x,parts);return parts;};
-let cnt=0;for(const n of L.notebooks){t.set(`Importiere „${n.title}“ (${++cnt} von ${L.notebooks.length})…`);const id=uid(),km=new Map(),nk=k=>{if(!km.has(k))km.set(k,uid());return km.get(k);};const pdfs=[],srcs=[];
+let cnt=0;const exMap=new Map();for(const n of L.notebooks){t.set(`Importiere „${n.title}“ (${++cnt} von ${L.notebooks.length})…`);const id=uid(),km=new Map(),nk=k=>{if(!km.has(k))km.set(k,uid());return km.get(k);};const pdfs=[],srcs=[];
 for(const q of n.pdfs){if(q.img){const x=await imgSrc(q.img);if(x){pdfs.push({k:nk(q.k),img:x,a:q.a,c:1});srcs.push(x);}continue;}for(const r of await pdfSrc(q.s)){if(r.a>=q.c)continue;pdfs.push(r.img?{k:nk(q.k),img:r.img,a:q.a+r.a,c:1}:{k:nk(q.k),s:r.s,a:q.a+r.a,c:Math.min(r.c,q.c-r.a)});srcs.push(r.s||r.img);}}
 const pages=[];let pi=0;for(const e of n.pages){if(++pi%25===0)t.set(`Importiere „${n.title}“ · Seite ${pi} von ${n.pages.length}`);const r=pdfPart(n,e[0]),pd=dp[e[0]],nid=r?`${nk(r.q.k)}-p${r.i}`:uid();if(!pd&&r){pages.push([nid,e[1],e[2]]);continue;}
 let bg=null;if(pd&&pd.bg){if(typeof pd.bg.img==='string'){const x=await imgSrc(pd.bg.img);if(x)bg={img:x};}else if(typeof pd.bg.src==='string'&&Number.isInteger(pd.bg.n)){const pr=(await pdfSrc(pd.bg.src)).find(z=>pd.bg.n>=z.a&&pd.bg.n<z.a+z.c);if(pr)bg=pr.img?{img:pr.img}:{src:pr.s,n:pd.bg.n-pr.a};}}
 const items=[];for(const o of pd&&Array.isArray(pd.it)?pd.it:[]){let q=o;if(o&&o.k==='i'){const x=await imgSrc(o.src);if(!x)continue;q={...o,src:x};if(x.startsWith('a:'))srcs.push(x);}const it=decItem(q);if(it)items.push(it);}
 const pg={id:nid,w:clamp(+((pd&&pd.w)||e[1]),100,4000),h:clamp(+((pd&&pd.h)||e[2]),100,6000),paper:normPaper(pd?pd.paper:n.paper),bg,items,_parts:1};writePage(pg);pages.push([nid,pg.w,pg.h,pg._parts]);}
 const first=pdfs[0];const nb=Object.assign({},n,{id,rel:remapRel(n.rel,n.pages,pages),folder:n.folder?fmap.get(n.folder)||null:null,pages,pdfs,srcs:[...new Set(srcs)],pdf:n.pdf&&first?(first.s||first.img):null,v:2,last:0});
-const th=d.thumbs&&d.thumbs[n.id];if(nb.pdf&&typeof th==='string'&&/^data:image\/(jpeg|png);base64,/.test(th)){THUMB.set(id,th);Store.put('th_'+id,{d:th});}S.lib.notebooks.unshift(nb);}
-const nDk=await restoreDecks(d.decks);{const td=tdNorm(d.todo);if(td){await tdLoad();for(const b of td.boards){b.id=uid();TD.d.boards.push(b);}tdSave(true);}}saveLib(true);renderLib();t.close();toast((L.notebooks.length===1?'1 Notizbuch':`${L.notebooks.length} Notizbücher`)+(nDk?` und ${nDk===1?'1 Lernset':nDk+' Lernsets'}`:'')+' importiert');}catch(e){console.warn(e);t.close();toast(e&&e.message?e.message:'Der Import ist fehlgeschlagen.',4200);}}
+exMap.set(n.id,{id,o:n.pages,p:pages});const th=d.thumbs&&d.thumbs[n.id];if(nb.pdf&&typeof th==='string'&&/^data:image\/(jpeg|png);base64,/.test(th)){THUMB.set(id,th);Store.put('th_'+id,{d:th});}S.lib.notebooks.unshift(nb);}
+const nDk=await restoreDecks(d.decks);let nEx=0;try{nEx=await exRestore(d.exams,exMap,fmap);}catch(e){console.warn('exams',e);}{const td=tdNorm(d.todo);if(td){await tdLoad();for(const b of td.boards){b.id=uid();TD.d.boards.push(b);}tdSave(true);}}saveLib(true);renderLib();t.close();toast((L.notebooks.length===1?'1 Notizbuch':`${L.notebooks.length} Notizbücher`)+(nDk?` und ${nDk===1?'1 Lernset':nDk+' Lernsets'}`:'')+(nEx?` sowie ${nEx===1?'1 Prüfung':nEx+' Prüfungen'}`:'')+' importiert');}catch(e){console.warn(e);t.close();toast(e&&e.message?e.message:'Der Import ist fehlgeschlagen.',4200);}}
 async function saveFile(filename,data){const dl=await cu('downloads');if(!dl&&STANDALONE){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=mk('a',{href:u,download:filename});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),120000);return;}if(!dl){toast('Herunterladen ist in dieser Ansicht nicht möglich. Öffne NoodGotes direkt in Claude.',4200);return;}try{await dl.save({filename,data});}catch(e){if(e&&e.code==='declined')return;toast(e&&e.code==='host_unavailable'?'Diese App kann keine Dateien speichern. Öffne NoodGotes im Browser oder am Computer.':'Download nicht möglich.',4200);}}
 function pdfPaper(L,page,pg){const k=.75,W=pg.w*k,H=pg.h*k,t=pg.paper.t,pc=okColor(pg.paper.c)&&pg.paper.c.length===7?pg.paper.c:'#ffffff',dk=isDark(pc);const col=c=>{const n=parseInt(c.slice(1),16);return L.rgb((n>>16)/255,(n>>8&255)/255,(n&255)/255);};page.drawRectangle({x:0,y:0,width:W,height:H,color:col(pc)});
 const blue=dk?[col('#ffffff'),.16]:[col('#4678c8'),.32],red=dk?[col('#ff8282'),.42]:[col('#e14646'),.5];const ln=(x1,y1,x2,y2,c,w=1)=>page.drawLine({start:{x:x1*k,y:H-y1*k},end:{x:x2*k,y:H-y2*k},thickness:w*k,color:c[0],opacity:c[1]});
@@ -978,9 +1074,9 @@ function zoomAt(z,cx,cy){if(ZG.on)zoomCommit();hiSoon(400);z=clamp(z,.25,4);if(M
 if(s){const sr=s.el.getBoundingClientRect();px=(cx-sr.left)/S.zoom;py=(cy-sr.top)/S.zoom;}S.zoom=z;layout();updCursor();if(s){stage.scrollTop=s.el.offsetTop+py*z-ay;stage.scrollLeft=s.el.offsetLeft+px*z-ax;}clearTimeout(zT);zT=setTimeout(()=>{for(const x of slots)x.dirty=true;sched();if(S.sel)drawSelCv();},140);posSelBar();}
 function fitZoom(){const mw=Math.max(...slots.map(s=>s.w),400);const z=clamp((stage.clientWidth-48)/mw,.25,1.4);S.zoom=z;layout();updCursor();for(const x of slots)x.dirty=true;sched();}
 function slotAt(x,y){const e=document.elementFromPoint(x,y);const el=e&&e.closest&&e.closest('.slot');return el?slotByEl.get(el):null;}
-function curSlot(){const mid=stage.scrollTop+stage.clientHeight*.38;let c=null;for(const s of slots){if(S.relF&&relHidden(s))continue;if(!c||s.el.offsetTop<=mid)c=s;else break;}return c||slots[0];}
-function updInd(){const c=curSlot();if(!c)return;if(S.relF){const v=slots.filter(s=>!relHidden(s));$('#pgind').textContent=`${v.indexOf(c)+1} von ${v.length} · Seite ${c.i+1}`;}else $('#pgind').textContent=`Seite ${c.i+1} von ${slots.length}`;if(S.relId!==c.id+'|'+relOf(S.nb,c.id)+'|'+S.relF){S.relId=c.id+'|'+relOf(S.nb,c.id)+'|'+S.relF;relBar();}if(S.curId!==c.id){S.curId=c.id;markThumb();}}
-function scrollToSlot(s,smooth){if(!s)return;if(relHidden(s))relApply(0,true);const top=s.el.offsetTop-20,far=Math.abs(top-stage.scrollTop)>stage.clientHeight*2.5;stage.scrollTo({top,behavior:smooth&&!far&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});}
+function curSlot(){const mid=stage.scrollTop+stage.clientHeight*.38;let c=null;for(const s of slots){if((S.relF||S.ses)&&relHidden(s))continue;if(!c||s.el.offsetTop<=mid)c=s;else break;}return c||slots[0];}
+function updInd(){const c=curSlot();if(!c)return;if(S.relF||S.ses){const v=slots.filter(s=>!relHidden(s));$('#pgind').textContent=`${v.indexOf(c)+1} von ${v.length} · Seite ${c.i+1}`;}else $('#pgind').textContent=`Seite ${c.i+1} von ${slots.length}`;if(S.relId!==c.id+'|'+relOf(S.nb,c.id)+'|'+S.relF){S.relId=c.id+'|'+relOf(S.nb,c.id)+'|'+S.relF;relBar();}if(S.curId!==c.id){S.curId=c.id;markThumb();}}
+function scrollToSlot(s,smooth){if(!s)return;if(relHidden(s)){S.ses=null;relApply(0,true);}const top=s.el.offsetTop-20,far=Math.abs(top-stage.scrollTop)>stage.clientHeight*2.5;stage.scrollTo({top,behavior:smooth&&!far&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});}
 function visCenter(s){const sr=s.el.getBoundingClientRect(),vr=stage.getBoundingClientRect();const t=Math.max(sr.top,vr.top),b=Math.min(sr.bottom,vr.bottom),l=Math.max(sr.left,vr.left),r=Math.min(sr.right,vr.right);return{x:clamp(((l+r)/2-sr.left)/S.zoom,0,s.w),y:clamp(((t+b)/2-sr.top)/S.zoom,0,s.h)};}
 let indRaf=0,scT=0;stage.addEventListener('scroll',()=>{{const t=performance.now(),y=stage.scrollTop,dt=t-(S.sT||0);if(dt>0&&dt<200){const v=Math.abs(y-(S.sY||0))/dt;S.sv=(S.sv||0)*.6+v*.4;}else S.sv=0;S.sT=t;S.sY=y;S.fast=S.sv>1.6;}S.scrolling=true;clearTimeout(scT);scT=setTimeout(()=>{S.scrolling=false;S.fast=false;S.sv=0;for(const x of slots)if(x.vis&&(x.lo||x.bgLo))x.dirty=true;sched();pumpRQ();preSoon();hiSoon();},140);if(!indRaf)indRaf=requestAnimationFrame(()=>{indRaf=0;updInd();posSelBar();updScrub();upLo();});},{passive:true});
 /* sharp detail at high zoom: the visible part of a PDF page is rendered again at full screen resolution */
@@ -1037,7 +1133,7 @@ function undo(){if(S.edit)commitText();clearSel();const op=S.undo.pop();if(!op)r
 function redo(){if(S.edit)commitText();clearSel();const op=S.redo.pop();if(!op)return;applyOp(op,'after');S.undo.push(op);updUndo();}
 
 /* ---------- pages ---------- */
-function pagesOp(before,pgs){if(S.relF){S.relF=0;toast('Wieder alle Seiten sichtbar.',1800);}pushOp({k:'pages',before,after:S.nb.pages.map(e=>e.slice()),pg:new Map(pgs.map(p=>[p.id,p]))});}
+function pagesOp(before,pgs){if(S.relF||S.ses){S.relF=0;S.ses=null;toast('Wieder alle Seiten sichtbar.',1800);}pushOp({k:'pages',before,after:S.nb.pages.map(e=>e.slice()),pg:new Map(pgs.map(p=>[p.id,p]))});}
 function addPage(at,paper,orient,quiet){if(S.edit&&!quiet)commitText();if(!quiet)clearSel();const before=S.nb.pages.map(e=>e.slice());const ref=slots[Math.max(0,at-1)];const rp=ref&&ref.page;const id=uid();let w=ref?ref.w:SIZES[S.nb.size][0],hh=ref?ref.h:SIZES[S.nb.size][1];if(orient){const a=Math.min(w,hh),b=Math.max(w,hh);if(orient==='l'){w=b;hh=a;}else{w=a;hh=b;}}
 const pg={id,w,h:hh,paper:{...(paper||(rp&&!rp.bg?rp.paper:S.nb.paper))},bg:null,items:[],_parts:1};S.nb.pages.splice(at,0,[id,w,hh]);writePage(pg);pagesOp(before,[pg]);buildSlots();touchNb();if(!quiet)requestAnimationFrame(()=>scrollToSlot(slots[at],true));}
 async function delPage(s){if(slots.length<2){toast('Ein Notizbuch braucht mindestens eine Seite.');return;}clearSel();if(S.edit)commitText();const before=S.nb.pages.map(e=>e.slice());const e=S.nb.pages.find(x=>x[0]===s.id);const pg=s.page||await loadPage(S.nb,e);
@@ -3312,7 +3408,7 @@ function findCount(scanned){const b=FIND.bar;if(!b)return;const n=FIND.hits.leng
 c.classList.toggle('none',!FIND.busy&&!!fNorm(FIND.q)&&!n);for(const x of b.querySelectorAll('.fnav'))x.disabled=!n;}
 function findPaintSlot(s){for(const x of s.el.querySelectorAll('.fhl'))x.remove();if(!FIND.on)return;FIND.hits.forEach((h,k)=>{if(h.pid!==s.id)return;for(const r of h.rects)s.el.append(mk('div',{class:'fhl'+(k===FIND.cur?' cur':''),style:`left:${r.x0/s.w*100}%;top:${r.y0/s.h*100}%;width:${(r.x1-r.x0)/s.w*100}%;height:${(r.y1-r.y0)/s.h*100}%`}));});}
 function findPaint(){for(const s of slots)findPaintSlot(s);}
-function findGo(i,soft){const n=FIND.hits.length;if(!n)return;FIND.cur=((i%n)+n)%n;const h=FIND.hits[FIND.cur],s=slots.find(x=>x.id===h.pid);if(s&&relHidden(s))relApply(0,true);findPaint();findCount();if(!s)return;const z=S.zoom;
+function findGo(i,soft){const n=FIND.hits.length;if(!n)return;FIND.cur=((i%n)+n)%n;const h=FIND.hits[FIND.cur],s=slots.find(x=>x.id===h.pid);if(s&&relHidden(s)){S.ses=null;relApply(0,true);}findPaint();findCount();if(!s)return;const z=S.zoom;
 const top=s.el.offsetTop+h.y*z-stage.clientHeight*.32,left=s.el.offsetLeft+h.x*z-stage.clientWidth*.3;const vt=stage.scrollTop,vb=vt+stage.clientHeight,yy=s.el.offsetTop+h.y*z;
 if(!(soft&&yy>vt+60&&yy<vb-80))stage.scrollTo({top:Math.max(0,top),left:stage.scrollWidth>stage.clientWidth?Math.max(0,left):stage.scrollLeft,behavior:Math.abs(top-vt)>stage.clientHeight*2.5?'auto':'smooth'});}
 function openFind(q){if(S.view!=='ed')return;if(!FIND.bar){const inp=mk('input',{type:'text',class:'finp',autocomplete:'off',placeholder:'Im Notizbuch suchen','aria-label':'Im Notizbuch suchen',enterkeyhint:'search'});
@@ -3363,8 +3459,8 @@ function relPaintSlot(s){const v=relOf(S.nb,s.id);let b=s.el.querySelector(':sco
 if(s.th){s.th.el.classList.toggle('rel1',!!(v&1));s.th.el.classList.toggle('rel2',!!(v&2));}}
 function relPaintAll(){if(S.view!=='ed'||!S.nb)return;for(const s of slots)relPaintSlot(s);relBar();}
 function relHidden(s){return s.el.classList.contains('relx');}
-function relApply(f,quiet){const nb=S.nb;if(!nb)return;if(f&&!relCount(nb,f)){toast('Keine Seiten mit dieser Markierung.',2200);f=0;}S.relF=f||0;const c=curSlot();for(const s of slots){const hide=!!S.relF&&!(relOf(nb,s.id)&S.relF);s.el.classList.toggle('relx',hide);if(s.th)s.th.el.classList.toggle('relx',hide);}
-layout();relBar();updInd();if(!quiet){if(S.relF){const t=c&&!relHidden(c)?c:slots.find(s=>!relHidden(s));if(t)requestAnimationFrame(()=>scrollToSlot(t));}else if(c)requestAnimationFrame(()=>scrollToSlot(c));}if(FIND.on)findPaint();}
+function relApply(f,quiet){const nb=S.nb;if(!nb)return;if(f&&!relCount(nb,f)){toast('Keine Seiten mit dieser Markierung.',2200);f=0;}S.relF=f||0;const c=curSlot();for(const s of slots){const hide=relHideOf(nb,s);s.el.classList.toggle('relx',hide);if(s.th)s.th.el.classList.toggle('relx',hide);}
+layout();relBar();updInd();exSesBar();if(!quiet){if(S.relF||S.ses){const t=c&&!relHidden(c)?c:slots.find(s=>!relHidden(s));if(t)requestAnimationFrame(()=>scrollToSlot(t));}else if(c)requestAnimationFrame(()=>scrollToSlot(c));}if(FIND.on)findPaint();}
 function relBar(){let b=document.getElementById('relc');if(!b){const w=$('#zoomc')&&$('#zoomc').parentNode;if(!w)return;b=mk('div',{id:'relc',class:'float',role:'group','aria-label':'Prüfungsrelevanz'});w.append(b);}
 const nb=S.nb,c=curSlot();if(!nb||!c){b.hidden=true;return;}b.hidden=false;const v=relOf(nb,c.id);
 const chip=([bit,lab,long,col])=>mk('button',{type:'button',class:'relt','aria-pressed':String(!!(v&bit)),style:'--rc:'+col,title:`${long} – diese Seite markieren`,onclick:()=>{const cc=curSlot();if(cc)relToggle([cc.id],bit);}},mk('i'),lab);
@@ -3382,7 +3478,350 @@ nbs=nbs.filter(n=>relCount(n,f)>0);if(!nbs.length){shelf.append(mk('div',{class:
 nbs.sort((a,b)=>b.updated-a.updated);for(const n of nbs){const ne=relCount(n,1),nk=relCount(n,2),fo=n.folder&&fOf(n.folder);
 shelf.append(mk('div',{class:'card'},mk('button',{class:'cvbox','aria-label':'Markierte Seiten öffnen: '+n.title,onclick:()=>{openNb(n);requestAnimationFrame(()=>requestAnimationFrame(()=>relApply(f)));}},coverEl(n)),
 mk('div',{class:'meta'},mk('div',{class:'mt'},mk('div',{class:'t',text:n.title}),mk('div',{class:'s relcnt'},...(ne?[mk('span',{style:'--rc:'+REL[0][3],text:ne+' Examen'})]:[]),...(nk?[mk('span',{style:'--rc:'+REL[1][3],text:nk+' Klausur'})]:[]),fo?mk('small',{text:fo.name}):null)))));}}
-function relSync(){if(!S.nb)return;for(const s of slots){const hide=!!S.relF&&!(relOf(S.nb,s.id)&S.relF);s.el.classList.toggle('relx',hide);if(s.th)s.th.el.classList.toggle('relx',hide);relPaintSlot(s);}relBar();}
+function relSync(){if(!S.nb)return;for(const s of slots){const hide=relHideOf(S.nb,s);s.el.classList.toggle('relx',hide);if(s.th)s.th.el.classList.toggle('relx',hide);relPaintSlot(s);}relBar();exSesBar();}
+
+/* ---------- Lernplan: Prüfungen, Lernplan, Erinnerungen ---------- */
+const EXK=[['klausur','Klausur','w',0],['test','Test / Testat','w',0],['muendl','Mündliche Prüfung','m',0],['prakt','Praktische Prüfung','p',0],['exs','Examen schriftlich','w',1],['exm','Examen mündlich','m',1],['exp','Examen praktisch','p',1]];
+const EXD=864e5,EXOFF=[1,3,7,21,60],EXWD=['Mo','Di','Mi','Do','Fr','Sa','So'],EXTY=['rev','new','fin','prac'];
+const exKind=k=>EXK.find(x=>x[0]===k)||EXK[0];
+const exDn=d=>Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/EXD);
+const exDnIso=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?Math.round(Date.UTC(+m[1],m[2]-1,+m[3])/EXD):null;};
+const exDate=n=>{const u=new Date(n*EXD);return new Date(u.getUTCFullYear(),u.getUTCMonth(),u.getUTCDate());};
+const exIso=n=>{const u=new Date(n*EXD);return `${u.getUTCFullYear()}-${String(u.getUTCMonth()+1).padStart(2,'0')}-${String(u.getUTCDate()).padStart(2,'0')}`;};
+const exWd=n=>(new Date(n*EXD).getUTCDay()+6)%7;
+const exNow=()=>exDn(new Date());
+const exDM=n=>{const u=new Date(n*EXD);return `${String(u.getUTCDate()).padStart(2,'0')}.${String(u.getUTCMonth()+1).padStart(2,'0')}.`;};
+const exDay=n=>`${EXWD[exWd(n)]} ${exDM(n)}`;
+const exLong=n=>exDate(n).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+const exRel=(n,t0)=>{const d=n-t0;return d===0?'heute':d===1?'morgen':d===2?'übermorgen':d<0?`vor ${-d} ${d===-1?'Tag':'Tagen'}`:`in ${d} Tagen`;};
+/* last day for new slides: fixed from the day the exam was entered, so the plan does not drift later every day */
+const exDl=(ed,from)=>{const sp=ed-from;return ed-(sp>=16?9:sp>=9?5:sp>=4?2:1);};
+const exNbOf=k=>k.slice(0,k.indexOf('|')),exPidOf=k=>k.slice(k.indexOf('|')+1);
+/* Planner – pure, no DOM.
+   I = {t0, cap(n)->new slides that fit on day n, exams:[{id, ed, keys:['nb|pid',…] in learning order, prog:{p:{key:[days]},pr:[days]}, prac}],
+        today: today's fixed tasks (then today stays as it is and planning starts tomorrow) or null, doneToday: tasks already ticked off today}
+   Returns {days: Map(day -> tasks[]), info: Map(examId -> facts)}. New slides are placed as late as possible (with a 20 % buffer),
+   exams with the earliest deadline get their days first; reviews follow 1, 3, 7, 21 and 60 days after learning; the day before the exam
+   is reserved for one last pass over everything. */
+function exPlanCore(I){const t0=I.t0,fixed=I.today,first=fixed?t0+1:t0,days=new Map(),info=new Map(),used=new Map();
+const add=(n,t)=>{let a=days.get(n);if(!a)days.set(n,a=[]);a.push(t);};
+const group=(n,ty,ex,keys)=>{const by=new Map();for(const k of keys){const nb=exNbOf(k);let a=by.get(nb);if(!a)by.set(nb,a=[]);a.push(exPidOf(k));}for(const[nb,pids]of by)add(n,{ty,ex,nb,pids});};
+const tNew=new Set(),tRev=new Set(),tPrac=new Map();
+if(fixed)for(const t of fixed){if(t.done)continue;if(t.ty==='prac'){tPrac.set(t.ex,(tPrac.get(t.ex)||0)+1);continue;}for(const p of t.pids)(t.ty==='new'?tNew:tRev).add(t.ex+'|'+t.nb+'|'+p);}
+if(!fixed&&I.doneToday)for(const t of I.doneToday)if(t.ty==='new')used.set(t0,(used.get(t0)||0)+t.pids.length);
+const ups=I.exams.filter(e=>e.ed!=null&&e.ed>=t0).map(e=>Object.assign({},e,{dl:exDl(e.ed,Math.min(t0,e.from!=null?e.from:t0))})).sort((a,b)=>a.dl-b.dl||a.ed-b.ed);
+for(const e of ups){const pr=e.prog||{p:{},pr:[]},P=pr.p||{};
+const pas=k=>{let a=(P[k]||[]).slice();const kk=e.id+'|'+k;if(tNew.has(kk)&&!a.length)a=[t0];else if(tRev.has(kk)){if(!a.length)a=[t0];else if(a[a.length-1]!==t0)a.push(t0);}return a;};
+const rem=[],learned=[];for(const k of e.keys){const a=pas(k);if(a.length)learned.push([k,a]);else rem.push(k);}
+const behind=e.dl<first,lastNew=behind?e.ed-1:Math.min(e.dl,e.ed-1),alloc=new Map();let left=rem.length,tight=false,unpl=0,rate=0;
+const capDays=[];for(let d=first;d<=lastNew;d++)if(I.cap(d)>0)capDays.push(d);
+if(left){const fill=coef=>{for(let d=lastNew;d>=first&&left>0;d--){const c=Math.floor(I.cap(d)*coef)-(used.get(d)||0);if(c<=0)continue;const k=Math.min(c,left);alloc.set(d,(alloc.get(d)||0)+k);used.set(d,(used.get(d)||0)+k);left-=k;}};
+if(behind){for(let d=first;d<=lastNew&&left>0;d++){const c=I.cap(d)-(used.get(d)||0);if(c<=0)continue;const k=Math.min(c,left);alloc.set(d,(alloc.get(d)||0)+k);used.set(d,(used.get(d)||0)+k);left-=k;}}
+else{fill(.6);if(left)fill(.8);if(left)fill(1);}
+if(left){tight=true;const ds=capDays.length?capDays:(()=>{const a=[];for(let d=first;d<=lastNew;d++)a.push(d);return a;})();
+if(ds.length){while(left>0){let bd=ds[0],bv=Infinity;for(const d of ds){const v=(used.get(d)||0)-I.cap(d);if(v<bv){bv=v;bd=d;}}alloc.set(bd,(alloc.get(bd)||0)+1);used.set(bd,(used.get(bd)||0)+1);left--;}}else{unpl=left;left=0;}}
+rate=Math.ceil((rem.length-unpl)/Math.max(1,capDays.length||1));}
+const order=[...alloc.keys()].sort((a,b)=>a-b);let pi=0;const planned=[];
+for(const d of order){const n=alloc.get(d),ks=rem.slice(pi,pi+n);pi+=n;if(!ks.length)continue;group(d,'new',e.id,ks);for(const k of ks)planned.push([k,[d]]);}
+const fin=e.ed-1,revs=new Map(),odc=Math.max(12,I.cap(first)||0);let od=0;
+const sched=(k,a)=>{const L=a[0];let last=a[a.length-1];for(let j=a.length-1;j<EXOFF.length;j++){let due=Math.max(L+EXOFF[j],last+1);if(due<first)due=Math.min(first+Math.floor(od++/odc),Math.max(first,fin-1));if(due>=fin)break;let r=revs.get(due);if(!r)revs.set(due,r=[]);r.push(k);last=due;}};
+for(const[k,a]of learned)sched(k,a);for(const[k,a]of planned)sched(k,a);
+for(const[d,ks]of revs)group(d,'rev',e.id,ks);
+if(fin>=first){const fk=[...learned,...planned].filter(([k,a])=>a[0]<fin).map(x=>x[0]);if(fk.length)group(fin,'fin',e.id,fk);}
+const prDone=(pr.pr||[]).length,prLeft=(e.prac|0)-prDone-(tPrac.get(e.id)||0);
+if(prLeft>0&&fin>=first){const st=Math.max(first,e.ed-Math.max(14,2*(e.prac|0))),span=fin-st+1,n=Math.min(prLeft,span*2);for(let i=0;i<n;i++)add(fin-Math.floor(i*span/n),{ty:'prac',ex:e.id,nb:null,pids:[]});}
+let latest=null;if(rem.length){let need=rem.length;for(let d=lastNew;d>=first;d--){need-=I.cap(d);if(need<=0){latest=d;break;}}}
+info.set(e.id,{total:e.keys.length,learned:e.keys.filter(k=>(P[k]||[]).length).length,rem:rem.length,start:order.length?order[0]:null,latest,tight,behind:behind&&rem.length>0,unpl,rate,lastNew,prDone,prac:e.prac|0});}
+for(const a of days.values())a.sort((x,y)=>EXTY.indexOf(x.ty)-EXTY.indexOf(y.ty));
+return{days,info};}
+/* rough start estimate for one exam on its own (used while typing in the dialog) */
+function exStartEst(ed,n,cap,t0){if(!n||ed==null||ed<=t0)return null;const dl=exDl(ed,t0);let a=n,b=n,rec=null,lat=null;
+for(let d=Math.min(dl,ed-1);d>=t0;d--){if(a>0){a-=Math.floor(cap(d)*.6);if(a<=0)rec=d;}if(b>0){b-=cap(d);if(b<=0)lat=d;}if(a<=0&&b<=0)break;}return{rec,lat,tight:b>0};}
+/* calendar file (.ics) – folds long lines at 75 bytes as the standard asks */
+function exFold(line){const enc=new TextEncoder();if(enc.encode(line).length<=75)return line;const out=[];let cur='',n=0;for(const ch of line){const b=enc.encode(ch).length;if(n+b>75){out.push(cur);cur=' ';n=1;}cur+=ch;n+=b;}out.push(cur);return out.join('\r\n');}
+const exEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+IC.sliders='<path d="M4 7h8.5M16.5 7H20M4 17h3.5M11.5 17H20"/><circle cx="14.5" cy="7" r="2.2"/><circle cx="9.5" cy="17" r="2.2"/>';
+const EX={d:null,ui:null,tick:0,day:0,loading:null};
+const exDef=()=>({v:1,exams:[],prog:{},set:{per:15,rest:-1,tt:true,nt:false,ntAt:'07:30',lt:'16:30'},today:null,sent:{},dis:[]});
+const exHM=s=>/^\d{2}:\d{2}$/.test(s||'');
+function exNorm(d){const o=exDef();if(!d||typeof d!=='object')return o;
+if(Array.isArray(d.exams))o.exams=d.exams.filter(e=>e&&okId(e.id)&&exDnIso(e.date)!=null).slice(0,300).map(e=>({id:e.id,sub:String(e.sub||'Prüfung').slice(0,80),kind:EXK.some(k=>k[0]===e.kind)?e.kind:'klausur',date:e.date,time:exHM(e.time)?e.time:'',
+nbs:(Array.isArray(e.nbs)?e.nbs:[]).filter(okId).slice(0,500),fos:(Array.isArray(e.fos)?e.fos:[]).filter(okId).slice(0,200),mark:[0,1,2].includes(e.mark)?e.mark:0,prac:clamp(e.prac|0,0,40),note:String(e.note||'').slice(0,200),from:Number.isInteger(e.from)?e.from:null,created:+e.created||Date.now()}));
+const ids=new Set(o.exams.map(e=>e.id));
+if(d.prog&&typeof d.prog==='object')for(const id in d.prog){if(!ids.has(id))continue;const p=d.prog[id]||{},q={p:{},pr:[]};if(p.p&&typeof p.p==='object')for(const k in p.p){const a=p.p[k];if(Array.isArray(a)){const b=a.filter(Number.isInteger).slice(0,12);if(b.length)q.p[k]=b;}}if(Array.isArray(p.pr))q.pr=p.pr.filter(Number.isInteger).slice(0,80);o.prog[id]=q;}
+if(d.set&&typeof d.set==='object'){const s=d.set;o.set.per=clamp(s.per|0||15,3,80);o.set.rest=Number.isInteger(s.rest)&&s.rest>=-1&&s.rest<7?s.rest:-1;o.set.tt=s.tt!==false;o.set.nt=!!s.nt;if(exHM(s.ntAt))o.set.ntAt=s.ntAt;if(exHM(s.lt))o.set.lt=s.lt;}
+if(d.today&&Number.isInteger(d.today.d)&&Array.isArray(d.today.tasks))o.today={d:d.today.d,sig:String(d.today.sig||''),tasks:d.today.tasks.filter(t=>t&&okId(t.id)&&EXTY.includes(t.ty)&&ids.has(t.ex)).map(t=>{const r={id:t.id,ty:t.ty,ex:t.ex,nb:typeof t.nb==='string'?t.nb:null,pids:Array.isArray(t.pids)?t.pids.map(String).slice(0,3000):[],done:!!t.done};if(t.extra)r.extra=true;if(Array.isArray(t.nw))r.nw=t.nw.map(String);return r;})};
+if(d.sent&&typeof d.sent==='object')for(const k in d.sent)if(d.sent[k]&&k.length<120)o.sent[k]=1;
+if(Array.isArray(d.dis))o.dis=d.dis.filter(x=>typeof x==='string'&&x.length<200).slice(-100);return o;}
+function exLoad(){if(EX.d)return Promise.resolve(EX.d);if(!EX.loading)EX.loading=(async()=>{let d=null;try{d=await Store.get('exams');}catch(e){}if(!EX.d){EX.d=exNorm(d);exPrune();}return EX.d;})();return EX.loading;}
+function exSave(){if(EX.d)try{Store.put('exams',EX.d);}catch(e){console.warn('exams',e);}}
+function exPrune(){const D=EX.d,t0=exNow();for(const k of Object.keys(D.sent)){const a=/^d:(\d+)$/.exec(k),b=/^e:([^:]+):/.exec(k);if((a&&+a[1]<t0-14)||(b&&!D.exams.some(e=>e.id===b[1])))delete D.sent[k];}}
+const exById=id=>EX.d&&EX.d.exams.find(e=>e.id===id);
+const exNbById=id=>id?S.lib.notebooks.find(n=>n.id===id):null;
+const exName=e=>`${e.sub} · ${exKind(e.kind)[1]}`;
+const exCol=e=>spCol(e.sub);
+const exTimeTxt=e=>e.time?e.time.replace(':','.')+' Uhr':'';
+const exPl=(n,a,b)=>`${n} ${n===1?a:b}`;
+const exUps=()=>{const t0=exNow();return EX.d.exams.filter(e=>exDnIso(e.date)>=t0).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'99').localeCompare(b.time||'99'));};
+const exPast=()=>{const t0=exNow();return EX.d.exams.filter(e=>exDnIso(e.date)<t0).sort((a,b)=>b.date.localeCompare(a.date));};
+function exSort(ts){const ed=t=>{const e=exById(t.ex);return e?e.date+(e.time||''):'';};return ts.slice().sort((a,b)=>EXTY.indexOf(a.ty)-EXTY.indexOf(b.ty)||ed(a).localeCompare(ed(b)));}
+/* material: notebooks (directly or through folders), optionally only marked slides */
+function exFolderSet(ids){const fs=new Set(ids);let g=true;while(g){g=false;for(const f of S.lib.folders)if(f.p&&fs.has(f.p)&&!fs.has(f.id)){fs.add(f.id);g=true;}}return fs;}
+function exNbs(e){const set=new Set(e.nbs);if(e.fos.length){const fs=exFolderSet(e.fos);for(const n of S.lib.notebooks)if(n.folder&&fs.has(n.folder))set.add(n.id);}return S.lib.notebooks.filter(n=>set.has(n.id)).sort((a,b)=>a.title.localeCompare(b.title,'de',{numeric:true}));}
+function exPages(e){const out=[];for(const n of exNbs(e))for(const p of n.pages){if(e.mark&&!(((n.rel&&n.rel[p[0]])|0)&e.mark))continue;out.push(n.id+'|'+p[0]);}return out;}
+/* how much fits on a day: fewer new slides on long school days, more on free days */
+function exFactor(n){const st=EX.d.set,wd=exWd(n);if(st.rest===wd)return 0;let f=wd>=5?1.3:1;
+if(st.tt&&SP.d){const iso=exIso(n),w=SP.d.weeks.find(w=>w.from&&w.to&&iso>=w.from&&iso<=w.to),c=w&&w.courses.find(c=>c.id===spKurs());
+if(c){const di=c.days.indexOf(SP_FULL[wd]);if(di<0)f=1.3;else{let k=0;for(const b of spBlocks(c,di))k+=b.i1-b.i0+1;f=k===0?1.3:k>=5?.6:k>=4?.75:k>=3?.9:1.1;}}}return f;}
+function exCapFn(){const per=EX.d.set.per,exd=new Set(EX.d.exams.map(e=>exDnIso(e.date))),m=new Map();return n=>{let v=m.get(n);if(v==null){let f=exFactor(n);if(exd.has(n))f*=.5;v=Math.max(0,Math.round(per*f));m.set(n,v);}return v;};}
+function exInput(fixed){const D=EX.d,t0=exNow();return{t0,cap:exCapFn(),exams:D.exams.map(e=>({id:e.id,ed:exDnIso(e.date),from:e.from,keys:exPages(e),prog:D.prog[e.id]||{p:{},pr:[]},prac:e.prac})),
+today:fixed?fixed.tasks:null,doneToday:!fixed&&D.today&&D.today.d===t0?D.today.tasks.filter(t=>t.done):null};}
+function exSig(){const D=EX.d;return JSON.stringify([D.exams.map(e=>[e.id,e.date,e.from,e.mark,e.prac,e.nbs.join(),e.fos.join(),exPages(e).length]),D.set.per,D.set.rest,D.set.tt]);}
+/* today's list stays fixed for the day (ticking things off never reshuffles it); it is rebuilt when the day or the exams change */
+function exSnap(){const D=EX.d,t0=exNow(),sig=exSig();const T=D.today;if(T&&T.d===t0&&T.sig===sig)return T;
+const done=T&&T.d===t0?T.tasks.filter(t=>t.done&&exById(t.ex)):[];const P=exPlanCore(exInput(null));
+const fresh=(P.days.get(t0)||[]).filter(t=>!(t.ty==='fin'&&done.some(x=>x.ty==='fin'&&x.ex===t.ex&&x.nb===t.nb))).map(t=>Object.assign({id:uid(),done:false},t));
+D.today={d:t0,sig,tasks:[...done,...fresh]};exSave();return D.today;}
+function exPlan(){return exPlanCore(exInput(exSnap()));}
+function exMark(t,on){const D=EX.d,t0=D.today?D.today.d:exNow(),pr=D.prog[t.ex]||(D.prog[t.ex]={p:{},pr:[]});
+if(t.ty==='prac'){if(on)pr.pr.push(t0);else{const i=pr.pr.lastIndexOf(t0);if(i>=0)pr.pr.splice(i,1);}}
+else{if(on)t.nw=[];for(const pid of t.pids){const k=t.nb+'|'+pid,a=pr.p[k];
+if(on){if(!a||!a.length){pr.p[k]=[t0];if(t.ty!=='new')t.nw.push(pid);}else if(t.ty!=='new'&&a[a.length-1]!==t0)a.push(t0);}
+else if(a){if(t.ty==='new'||(t.nw&&t.nw.includes(pid))){if(a.length===1&&a[0]===t0)delete pr.p[k];}else if(a.length>1&&a[a.length-1]===t0)a.pop();}}if(!on)delete t.nw;}
+t.done=!!on;exSave();}
+function exAhead(){const T=exSnap(),P=exPlan(),d=[...P.days.keys()].filter(x=>x>T.d&&P.days.get(x).some(t=>t.ty==='new')).sort((a,b)=>a-b)[0];if(d==null)return 0;
+const add=P.days.get(d).filter(t=>t.ty==='new').map(t=>Object.assign({id:uid(),done:false,extra:true},t));T.tasks.push(...add);exSave();return add.reduce((a,t)=>a+t.pids.length,0);}
+function exTaskTitle(t){const n=t.pids.length;if(t.ty==='new')return `${exPl(n,'neue Folie','neue Folien')} lernen`;if(t.ty==='rev')return `${exPl(n,'Folie','Folien')} wiederholen`;if(t.ty==='fin')return n===1?'Abschluss: die Folie nochmal durchgehen':`Abschluss: alle ${n} Folien durchgehen`;
+const e=exById(t.ex),m=e?exKind(e.kind)[2]:'p';return m==='m'?'Laut erklären und abfragen lassen':m==='p'?'Praktisch üben':'Übungsaufgaben machen';}
+function exMins(t){const n=t.pids.length;return t.ty==='new'?3*n:t.ty==='rev'?n:t.ty==='fin'?Math.max(10,Math.round(n*.5)):30;}
+function exFmtMin(m){m=Math.max(5,Math.round(m/5)*5);if(m<60)return m+' Min.';const h=Math.floor(m/60),r=m%60;return h+' Std.'+(r?' '+r+' Min.':'');}
+function exRange(nb,pids){if(!nb)return '';const ix=new Map(nb.pages.map((e,i)=>[e[0],i]));const idx=pids.map(p=>ix.get(p)).filter(i=>i!=null).sort((a,b)=>a-b);if(!idx.length)return '';
+const r=[];let a=idx[0],b=a;for(const i of idx.slice(1)){if(i===b+1)b=i;else{r.push([a,b]);a=b=i;}}r.push([a,b]);if(r.length>3)return exPl(idx.length,'Seite','Seiten');return 'S. '+r.map(([x,y])=>x===y?String(x+1):`${x+1}–${y+1}`).join(', ');}
+function exSum(ts){let n=0,r=0,f=0,p=0;for(const t of ts){if(t.ty==='new')n+=t.pids.length;else if(t.ty==='rev')r+=t.pids.length;else if(t.ty==='fin')f++;else p++;}const a=[];if(n)a.push(exPl(n,'neue Folie','neue Folien'));if(r)a.push(exPl(r,'Wiederholung','Wiederholungen'));if(f)a.push('Abschluss-Durchgang');if(p)a.push(p===1?'1× Üben':p+'× Üben');return a.join(', ');}
+function exStatus(e,inf,t0,T){const ed=exDnIso(e.date),d=ed-t0;if(d<0)return{c:'done',t:'Vorbei'};if(d===0)return{c:'ok',t:`Heute${e.time?' um '+exTimeTxt(e):''} – viel Erfolg!`};
+if(!inf.total&&!e.prac)return{c:'wait',t:'Noch kein Lernstoff gewählt – über „Bearbeiten“ Notizbücher hinzufügen.'};
+const tn=T.tasks.filter(t=>t.ex===e.id&&t.ty==='new'),tOpen=tn.filter(t=>!t.done).reduce((a,t)=>a+t.pids.length,0);
+if(inf.unpl)return{c:'warn',t:`${exPl(inf.unpl,'Folie passt','Folien passen')} nicht mehr in den Plan – nimm dir heute mehr vor.`};
+if(inf.tight||inf.behind)return{c:'warn',t:`Wird knapp – ca. ${inf.rate} neue Folien pro Tag nötig.`};
+if(!inf.rem&&!tOpen)return{c:'ok',t:inf.total?'Alles gelernt – jetzt wird nur noch wiederholt.':'Übungseinheiten sind eingeplant.'};
+if(tn.length)return{c:'ok',t:tOpen?`Läuft – heute ${exPl(tOpen,'neue Folie','neue Folien')}.`:'Läuft – für heute ist der neue Stoff geschafft.'};
+if(inf.start!=null&&inf.start>t0)return{c:'wait',t:`Lernstart: ${exDay(inf.start)} (${exRel(inf.start,t0)})`+(inf.latest!=null&&inf.latest>inf.start?` · spätestens ${exDay(inf.latest)}`:'')};
+return{c:'ok',t:'Im Plan.'};}
+function exMatTxt(e){const fo=e.fos.map(id=>S.lib.folders.find(f=>f.id===id)).filter(Boolean).map(f=>f.name),nb=e.nbs.map(exNbById).filter(Boolean).map(n=>n.title),all=[...fo,...nb];
+if(!all.length)return '';return(all.length>2?all.slice(0,2).join(', ')+` +${all.length-2}`:all.join(', '))+(e.mark?` · nur ${e.mark===1?'Examen':'Klausur'}-markierte Folien`:'');}
+function exSubjects(){const s=new Set();if(SP.d)for(const w of SP.d.weeks){const c=w.courses.find(c=>c.id===spKurs());if(c)for(const sl of c.slots)for(const x of sl.cells||[])if(x&&x.s)s.add(x.s);}if(EX.d)for(const e of EX.d.exams)s.add(e.sub);return[...s].sort((a,b)=>a.localeCompare(b,'de'));}
+const exSame=(a,b)=>{a=String(a).toLowerCase().trim();b=String(b).toLowerCase().trim();return!!a&&!!b&&(a===b||a.includes(b)||b.includes(a));};
+/* exams the school timetable already lists for my course */
+function exSuggest(){if(!EX.d||!SP.d)return[];const t0=exNow(),k=spKurs(),out=[],seen=new Set();
+for(const w of SP.d.weeks){const c=w.courses.find(c=>c.id===k);if(!c)continue;c.days.forEach((dn,di)=>{const dt=spDayDate(w,dn);if(!dt)return;const n=exDn(dt);if(n<t0)return;
+for(const b of spBlocks(c,di)){const lab=spExam(b.x);if(!lab)continue;const key=exIso(n)+'|'+b.x.s;if(seen.has(key))continue;seen.add(key);if(EX.d.dis.includes(key)||EX.d.exams.some(e=>e.date===exIso(n)&&exSame(e.sub,b.x.s)))continue;
+const txt=(b.x.s+' '+(b.x.l||'')).toLowerCase();out.push({key,n,date:exIso(n),time:b.t0||'',sub:b.x.s,label:/prüfung|klausur|test/i.test(b.x.l||'')?b.x.l:lab,kind:/prakt/.test(txt)?'prakt':/mündl|muendl/.test(txt)?'muendl':/testat|\btest\b/.test(txt)?'test':'klausur'});}});}
+return out.sort((a,b)=>a.n-b.n);}
+/* ---------- Lernplan window ---------- */
+async function exOpen(view){closeMenu();if(document.querySelector('.ex')){if(view&&EX.ui)EX.ui.go(view);return;}await exLoad();if(!S.libLoaded){toast('Einen Moment – die Bibliothek lädt noch.',2200);return;}
+const ov=mk('div',{class:'ex',role:'dialog','aria-modal':'true','aria-label':'Lernplan'}),hd=mk('header',{class:'sp-hd ex-hd'}),body=mk('div',{class:'sp-body ex-body'});ov.append(hd,body);document.body.append(ov);
+let v=view||(exUps().length?'heute':'pruef'),calM=null,sel=null,wide=true;
+const close=()=>{if(EX.ui!==api)return;EX.ui=null;removeEventListener('keydown',key,true);ro.disconnect();SP.ls.delete(render);ov.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(14px) scale(.985)'}],{duration:180,easing:'ease-in'}).onfinish=()=>ov.remove();if(S.view==='lib')renderLib();};
+const key=e=>{if(e.key!=='Escape'||document.querySelector('.scrim')||menuEl)return;e.preventDefault();e.stopPropagation();close();};addEventListener('keydown',key,true);
+const go=x=>{v=x;render();body.scrollTop=0;};
+const edit=(e,sg)=>exEdit(e,sg).then(r=>{if(r)render();});
+const header=()=>{const vs=seg([['heute','Heute'],['pruef','Prüfungen'],['kal','Kalender']],v,go);vs.classList.add('ex-vseg');
+hd.replaceChildren(mk('span',{class:'sp-ico',html:icon('cap',24)}),mk('h2',{text:'Lernplan'}),vs,mk('span',{class:'td-sp'}),
+mk('button',{type:'button',class:'btn pri ex-add',title:'Prüfung eintragen',onclick:()=>edit(null),html:icon('plus',18)+'<span>Prüfung</span>'}),
+mk('button',{type:'button',class:'ib',title:'In Kalender exportieren (.ics)','aria-label':'In Kalender exportieren',html:icon('cal',21),onclick:exExportDlg}),
+mk('button',{type:'button',class:'ib',title:'Einstellungen','aria-label':'Lernplan-Einstellungen',html:icon('sliders',21),onclick:()=>exSetDlg().then(r=>{if(r)render();})}),
+mk('button',{type:'button',class:'ib','aria-label':'Schließen',title:'Schließen (Esc)',html:icon('x',22),onclick:close}));};
+const emptyEl=()=>mk('div',{class:'ex-empty'},mk('span',{class:'ex-eico',html:icon('cap',40)}),mk('b',{text:'Trag deine erste Prüfung ein'}),
+mk('p',{text:'Wähle Datum und Lernstoff. NoodGotes rechnet aus, wann du anfangen solltest, und verteilt die Folien mit Wiederholungen auf die Tage davor.'}),
+mk('button',{type:'button',class:'btn pri',onclick:()=>edit(null),html:icon('plus',18)+'<span>Prüfung eintragen</span>'}));
+const taskEl=(t,inter)=>{const e=exById(t.ex);if(!e)return null;const nb=exNbById(t.nb),title=exTaskTitle(t),sub=[exName(e),nb&&nb.title,nb&&exRange(nb,t.pids)].filter(Boolean).join(' · ');
+const cb=inter?mk('button',{type:'button',class:'ex-cb',role:'checkbox','aria-checked':String(!!t.done),'aria-label':title+' – erledigt',title:t.done?'Doch nicht erledigt':'Abhaken',onclick:()=>{exMark(t,!t.done);render();}},mk('span',{html:icon('check',17)})):mk('span',{class:'ex-tdot'});
+const op=inter&&nb&&t.pids.length?mk('button',{type:'button',class:'btn ex-go',onclick:()=>{close();exGoTask(t);}},t.done?'Ansehen':'Öffnen'):null;
+return mk('div',{class:'ex-task'+(t.done?' done':'')+(inter?'':' ro'),style:'--ec:'+exCol(e)},cb,mk('div',{class:'ex-tt'},mk('b',{text:title}),mk('span',{text:sub})),mk('span',{class:'ex-min',text:'ca. '+exFmtMin(exMins(t))}),op);};
+const vToday=(t0,T,P)=>{const w=mk('div',{class:'ex-wrap'}),ups=exUps(),tasks=exSort(T.tasks),open=tasks.filter(t=>!t.done),mins=open.reduce((a,t)=>a+exMins(t),0);
+w.append(mk('div',{class:'ex-dayhd'},mk('h3',{text:exLong(t0)}),mk('p',{text:tasks.length?(open.length?`${tasks.length-open.length} von ${tasks.length} erledigt · noch ca. ${exFmtMin(mins)}`:`Alle ${tasks.length} Aufgaben erledigt`):ups.length?'Heute steht nichts an.':'Noch keine Prüfungen eingetragen.'})));
+for(const e of ups.filter(e=>exDnIso(e.date)===t0))w.append(mk('div',{class:'ex-hot',style:'--ec:'+exCol(e)},mk('b',{text:'Heute: '+exName(e)}),mk('span',{text:(e.time?`um ${exTimeTxt(e)} · `:'')+'viel Erfolg!'})));
+if(ups.length)w.append(mk('div',{class:'ex-cds'},...ups.slice(0,6).map(e=>{const ed=exDnIso(e.date),d=ed-t0;return mk('button',{type:'button',class:'ex-cdc',style:'--ec:'+exCol(e),title:exName(e)+' – '+exLong(ed),onclick:()=>go('pruef')},
+mk('b',{text:d===0?'Heute':d===1?'Morgen':String(d)}),mk('span',{},mk('strong',{text:e.sub}),mk('small',{text:(d>1?'Tage · ':'')+exDay(ed)})));})));
+if(tasks.length){const l=mk('div',{class:'ex-tasks'});for(const t of tasks){const el=taskEl(t,true);if(el)l.append(el);}w.append(l);}
+else if(ups.length){const nx=[...P.days.keys()].filter(d=>d>t0).sort((a,b)=>a-b)[0];w.append(mk('div',{class:'ex-note'},mk('b',{text:'Heute ist frei.'}),mk('span',{text:nx!=null?` Als Nächstes ${exRel(nx,t0)} (${exDay(nx)}): ${exSum(P.days.get(nx))}.`:' Bis zur Prüfung ist alles verteilt.'})));}
+else w.append(emptyEl());
+const nd=[...P.days.keys()].filter(d=>d>t0&&P.days.get(d).some(t=>t.ty==='new')).sort((a,b)=>a-b)[0];
+if(nd!=null&&!open.some(t=>t.ty==='new'))w.append(mk('div',{class:'ex-ahead'},mk('span',{text:open.length?'Mehr Zeit übrig?':tasks.length?'Alles erledigt – stark!':'Lust, schon anzufangen?'}),
+mk('button',{type:'button',class:'btn',onclick:()=>{const n=exAhead();if(n){toast(`${exPl(n,'Folie','Folien')} vorgezogen – der Plan rückt nach.`,2600);render();}}},`Folien von ${exDay(nd)} vorziehen`)));
+const nds=[...P.days.keys()].filter(d=>d>t0).sort((a,b)=>a-b).slice(0,5);
+if(nds.length){const sec=mk('section',{class:'ex-next'},mk('h4',{text:'Demnächst'}));for(const d of nds){const ts=P.days.get(d),exs=[...new Set(ts.map(t=>t.ex))].map(exById).filter(Boolean);
+sec.append(mk('button',{type:'button',class:'ex-nrow',onclick:()=>{sel=d;calM=null;go('kal');}},mk('b',{text:d===t0+1?'Morgen':exDay(d)}),mk('span',{text:exSum(ts)}),mk('span',{class:'ex-dots'},...exs.map(e=>mk('i',{style:'--ec:'+exCol(e),title:e.sub})))));}w.append(sec);}
+return w;};
+const examCard=(e,t0,T,P)=>{const ed=exDnIso(e.date),d=ed-t0,inf=P.info.get(e.id)||{total:0,learned:0,rem:0,prDone:0},k=exKind(e.kind),st=exStatus(e,inf,t0,T),pct=inf.total?Math.round(inf.learned/inf.total*100):0,mat=exMatTxt(e);
+return mk('article',{class:'ex-card',style:'--ec:'+exCol(e)},
+mk('div',{class:'ex-ch'},mk('div',{class:'ex-cn'},mk('h4',{text:e.sub}),mk('span',{class:'ex-kind'+(k[3]?' exm':''),text:k[1]})),mk('div',{class:'ex-cd'},mk('b',{text:d===0?'Heute':d===1?'Morgen':String(d)}),d>1?mk('span',{text:'Tage'}):null)),
+mk('div',{class:'ex-when',text:exLong(ed)+' '+exDate(ed).getFullYear()+(e.time?` · ${exTimeTxt(e)}`:'')+(e.note?` · ${e.note}`:'')}),
+mat?mk('div',{class:'ex-mat',text:mat}):null,
+inf.total?mk('div',{class:'ex-prog'},mk('div',{class:'ex-bar',role:'progressbar','aria-label':'Gelernt','aria-valuenow':String(pct),'aria-valuemin':'0','aria-valuemax':'100'},mk('i',{style:`width:${pct}%`})),mk('span',{text:`${inf.learned} von ${inf.total} Folien gelernt`})):null,
+e.prac?mk('div',{class:'ex-prac',text:`Übungseinheiten: ${Math.min(inf.prDone,e.prac)} von ${e.prac} geschafft`}):null,
+mk('div',{class:'ex-st '+st.c},mk('i'),mk('span',{text:st.t})),
+mk('div',{class:'ex-acts'},mk('button',{type:'button',class:'btn',onclick:()=>edit(e)},'Bearbeiten'),mk('button',{type:'button',class:'ib',title:'Löschen','aria-label':'Prüfung löschen',html:icon('trash',19),onclick:()=>exDelete(e).then(r=>{if(r)render();})})));};
+const vExams=(t0,T,P)=>{const w=mk('div',{class:'ex-wrap wide'}),sg=exSuggest();
+if(sg.length)w.append(mk('section',{class:'ex-sug'},mk('h4',{},mk('span',{html:icon('cal',18)}),mk('span',{text:'Im Stundenplan gefunden'})),...sg.map(s=>mk('div',{class:'ex-sgr',style:'--ec:'+spCol(s.sub)},mk('i'),
+mk('div',{class:'ex-sgt'},mk('b',{text:`${s.sub} · ${s.label}`}),mk('span',{text:`${exDay(s.n)}${s.time?' um '+s.time.replace(':','.')+' Uhr':''} · ${exRel(s.n,t0)}`})),
+mk('button',{type:'button',class:'btn pri',onclick:()=>edit(null,s)},'Übernehmen'),mk('button',{type:'button',class:'ib',title:'Ausblenden','aria-label':'Vorschlag ausblenden',html:icon('x',18),onclick:()=>{EX.d.dis.push(s.key);exSave();render();}})))));
+const ups=exUps(),past=exPast();if(!ups.length)w.append(emptyEl());else{const g=mk('div',{class:'ex-grid'});for(const e of ups)g.append(examCard(e,t0,T,P));w.append(g);}
+if(past.length){const det=mk('details',{class:'ex-past'},mk('summary',{text:`Vergangene Prüfungen (${past.length})`}));for(const e of past){const ed=exDnIso(e.date);
+det.append(mk('div',{class:'ex-prow',style:'--ec:'+exCol(e)},mk('i'),mk('span',{text:exName(e)}),mk('small',{text:exDay(ed)+exDate(ed).getFullYear()}),mk('button',{type:'button',class:'ib',title:'Löschen','aria-label':'Prüfung löschen',html:icon('trash',18),onclick:()=>exDelete(e).then(r=>{if(r)render();})})));}w.append(det);}
+return w;};
+const vCal=(t0,T,P)=>{if(sel==null)sel=t0;if(calM==null){const b=exDate(sel);calM=b.getFullYear()*12+b.getMonth();}const y=Math.floor(calM/12),m=calM%12,fd=exDn(new Date(y,m,1)),ld=exDn(new Date(y,m+1,0)),st=fd-exWd(fd),en=ld+(6-exWd(ld));
+const byDay=new Map();for(const e of EX.d.exams){const n=exDnIso(e.date);let a=byDay.get(n);if(!a)byDay.set(n,a=[]);a.push(e);}
+const tasksOf=d=>d===t0?T.tasks:d>t0?(P.days.get(d)||[]):[];
+const nav=mk('div',{class:'ex-calnav'},mk('button',{type:'button',class:'ib','aria-label':'Vorheriger Monat',html:icon('back',20),onclick:()=>{calM--;render();}}),mk('b',{text:new Date(y,m,1).toLocaleDateString('de-DE',{month:'long',year:'numeric'})}),
+mk('button',{type:'button',class:'ib fwd','aria-label':'Nächster Monat',html:icon('back',20),onclick:()=>{calM++;render();}}),mk('span',{class:'td-sp'}),mk('button',{type:'button',class:'btn',onclick:()=>{sel=t0;calM=null;render();}},'Heute'));
+const g=mk('div',{class:'ex-cal'});for(const h of EXWD)g.append(mk('div',{class:'ex-cwh',text:h}));
+for(let d=st;d<=en;d++){const es=byDay.get(d)||[],ts=d>=t0?tasksOf(d):[],inM=d>=fd&&d<=ld,nN=ts.filter(t=>t.ty==='new').reduce((a,t)=>a+t.pids.length,0),nR=ts.filter(t=>t.ty==='rev').reduce((a,t)=>a+t.pids.length,0),nO=ts.filter(t=>t.ty==='fin'||t.ty==='prac').length;
+const exs=[...new Set(ts.map(t=>t.ex))].map(exById).filter(Boolean),lab=[nN?nN+' neu':'',nR?nR+' Wdh.':'',!nN&&!nR&&nO?(ts.some(t=>t.ty==='fin')?'Abschluss':'Üben'):''].filter(Boolean).join(' · ');
+g.append(mk('button',{type:'button',class:'ex-day'+(inM?'':' out')+(d===t0?' today':'')+(d===sel?' sel':'')+(d<t0?' past':'')+(exFactor(d)===0?' rest':''),'aria-label':exLong(d)+(es.length?', '+es.map(exName).join(', '):'')+(lab?', '+lab:''),'aria-pressed':String(d===sel),onclick:()=>{sel=d;render();}},
+mk('span',{class:'ex-dn',text:String(exDate(d).getDate())}),...es.map(e=>mk('span',{class:'ex-pill',style:'--ec:'+exCol(e),text:e.sub})),
+ts.length?mk('span',{class:'ex-load'},mk('span',{class:'ex-dots'},...exs.slice(0,4).map(e=>mk('i',{style:'--ec:'+exCol(e)}))),mk('small',{text:lab})):null));}
+const det=mk('section',{class:'ex-det'},mk('h4',{text:exLong(sel)+(sel===t0?' · heute':'')}));
+for(const e of byDay.get(sel)||[])det.append(mk('div',{class:'ex-hot',style:'--ec:'+exCol(e)},mk('b',{text:exName(e)}),mk('span',{text:e.time?'um '+exTimeTxt(e):'ganztägig'})));
+const ts=exSort(sel>=t0?tasksOf(sel):[]);if(ts.length){const l=mk('div',{class:'ex-tasks'});for(const t of ts){const el=taskEl(t,sel===t0);if(el)l.append(el);}det.append(l);
+det.append(mk('p',{class:'ex-mut ex-small',text:sel===t0?'':`Zusammen ca. ${exFmtMin(ts.reduce((a,t)=>a+exMins(t),0))}. Abhaken kannst du am jeweiligen Tag.`}));}
+else if(!(byDay.get(sel)||[]).length)det.append(mk('p',{class:'ex-mut',text:sel<t0?'Dieser Tag ist vorbei.':exFactor(sel)===0?'Lernfreier Tag.':'Nichts geplant.'}));
+const w=mk('div',{class:'ex-wrap wide'});w.append(nav,mk('div',{class:'ex-calbox'},g,det));return w;};
+const render=()=>{if(!ov.isConnected)return;wide=ov.clientWidth>=760;ov.classList.toggle('wide',wide);const t0=exNow(),T=exSnap(),P=exPlan();header();const top=body.scrollTop;
+body.replaceChildren(v==='heute'?vToday(t0,T,P):v==='pruef'?vExams(t0,T,P):vCal(t0,T,P));body.scrollTop=top;};
+const api={render,go,close};EX.ui=api;const ro=new ResizeObserver(()=>{const w=ov.clientWidth>=760;if(w!==wide)render();});ro.observe(ov);SP.ls.add(render);render();spInit();}
+/* ---------- add / edit an exam ---------- */
+function exEdit(e0,sug){return new Promise(res=>{const D=EX.d,isNew=!e0,t0=exNow();
+const e=e0?JSON.parse(JSON.stringify(e0)):{id:uid(),sub:sug?sug.sub:'',kind:sug?sug.kind:'klausur',date:sug?sug.date:'',time:sug?sug.time:'',nbs:[],fos:[],mark:0,prac:0,note:'',from:null,created:Date.now()};
+if(isNew)e.prac=({w:0,m:3,p:6})[exKind(e.kind)[2]];let pracT=!isNew,markT=!isNew,done=false;const prev=document.activeElement;
+const fin=v=>{if(done)return;done=true;scrim.remove();document.removeEventListener('keydown',key,true);if(prev&&prev.focus)prev.focus({preventScroll:true});res(v);};
+const key=ev=>{if(document.querySelectorAll('.scrim').length>1)return;if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();fin(null);}else if(ev.key==='Enter'&&ev.target.tagName==='INPUT'&&ev.target.type!=='search'&&ev.target.type!=='checkbox'){ev.preventDefault();save();}};
+const dlId='exsubs-'+uid(),subI=mk('input',{class:'inp',value:e.sub,maxlength:'80',placeholder:'z. B. Anatomie',list:dlId,autocomplete:'off','aria-label':'Fach'});
+const kindS=mk('select',{class:'inp','aria-label':'Art der Prüfung'},...EXK.map(k=>mk('option',{value:k[0]},k[1])));kindS.value=e.kind;
+const dateI=mk('input',{class:'inp',type:'date',value:e.date,'aria-label':'Datum'}),timeI=mk('input',{class:'inp',type:'time',value:e.time,'aria-label':'Uhrzeit'});
+const pracI=mk('input',{class:'inp',type:'number',min:'0',max:'40',step:'1',value:String(e.prac),'aria-label':'Übungseinheiten'}),noteI=mk('input',{class:'inp',value:e.note,maxlength:'200',placeholder:'z. B. Raum, Prüfer, Themen','aria-label':'Notiz'});
+const q=mk('input',{class:'inp ex-pq',type:'search',placeholder:'Notizbuch oder Ordner suchen …','aria-label':'Lernstoff suchen'}),pick=mk('div',{class:'ex-pick',role:'group','aria-label':'Lernstoff'}),markW=mk('div',{class:'ex-markw'}),sum=mk('div',{class:'ex-sum',role:'status'}),err=mk('p',{class:'ex-err',role:'alert'});
+const fPath=f=>{const a=[];let x=f,g=0;while(x&&g++<20){a.unshift(x.name);x=x.p?S.lib.folders.find(y=>y.id===x.p):null;}return a.join(' / ');};
+const counts=()=>{let all=0,k=0,x=0;for(const n of exNbs(e)){all+=n.pages.length;k+=relCount(n,2);x+=relCount(n,1);}return{all,k,x};};
+const drawPick=()=>{const qq=q.value.trim().toLowerCase(),fs=exFolderSet(e.fos),st=pick.scrollTop;pick.replaceChildren();
+const fol=S.lib.folders.map(f=>({f,path:fPath(f)})).filter(x=>!qq||x.path.toLowerCase().includes(qq)).sort((a,b)=>a.path.localeCompare(b.path,'de',{numeric:true}));
+const has=n=>e.nbs.includes(n.id)||!!(n.folder&&fs.has(n.folder));
+const nbs=S.lib.notebooks.filter(n=>!qq||n.title.toLowerCase().includes(qq)).sort((a,b)=>(+has(b))-(+has(a))||a.title.localeCompare(b.title,'de',{numeric:true}));
+for(const{f,path}of fol){const on=e.fos.includes(f.id),inh=!on&&fs.has(f.id),sub=exFolderSet([f.id]),nC=S.lib.notebooks.filter(n=>n.folder&&sub.has(n.folder)).length;
+const cb=mk('input',{type:'checkbox',checked:on||inh,disabled:inh});cb.onchange=()=>{e.fos=cb.checked?[...e.fos,f.id]:e.fos.filter(x=>x!==f.id);drawPick();drawMark();drawSum();};
+pick.append(mk('label',{class:'ex-pr'+(inh?' inh':'')},cb,mk('span',{class:'ex-pi',style:'color:'+(f.c||'#5d7bff'),html:icon('folder',19)}),mk('span',{class:'ex-pn',text:path}),mk('small',{text:inh?'über Ordner':exPl(nC,'Notizbuch','Notizbücher')})));}
+for(const n of nbs){const inh=!!(n.folder&&fs.has(n.folder)),on=e.nbs.includes(n.id),k=relCount(n,2),x=relCount(n,1);
+const cb=mk('input',{type:'checkbox',checked:on||inh,disabled:inh});cb.onchange=()=>{e.nbs=cb.checked?[...e.nbs,n.id]:e.nbs.filter(y=>y!==n.id);drawPick();drawMark();drawSum();};
+pick.append(mk('label',{class:'ex-pr'+(inh?' inh':'')},cb,mk('span',{class:'ex-pi',style:'color:'+(okColor(n.cover)?n.cover:'var(--acc)'),html:icon(n.pdf?'pdf':'cover',19)}),mk('span',{class:'ex-pn',text:n.title}),mk('small',{text:inh?'über Ordner':[`${n.pages.length} S.`,k?`${k} Klausur`:'',x?`${x} Examen`:''].filter(Boolean).join(' · ')})));}
+if(!fol.length&&!nbs.length)pick.append(mk('p',{class:'ex-mut ex-pe',text:qq?'Nichts gefunden.':'Noch keine Notizbücher – importiere zuerst deine Skripte als PDF.'}));pick.scrollTop=st;};
+const drawMark=()=>{const c=counts();if(!markT){const want=exKind(e.kind)[3]?1:2;e.mark=(want===1?c.x:c.k)>0?want:0;}
+markW.replaceChildren(seg([[2,`Klausur-markierte (${c.k})`],[1,`Examen-markierte (${c.x})`],[0,`Alle Seiten (${c.all})`]],e.mark,v=>{e.mark=v;markT=true;drawSum();}));};
+const drawSum=()=>{const n=exPages(e).length,ed=exDnIso(dateI.value);err.textContent='';
+if(!n){sum.replaceChildren(mk('span',{text:e.nbs.length||e.fos.length?'Mit dieser Auswahl sind es 0 Folien – wähle „Alle Seiten“ oder markiere Folien im Notizbuch.':'Noch kein Lernstoff gewählt. Du kannst ihn auch später ergänzen.'}));return;}
+let t='';if(ed==null)t=' · Datum fehlt noch';else if(ed>t0){const est=exStartEst(ed,n,exCapFn(),t0);t=est&&est.rec!=null?` · Lernstart etwa ${exDay(est.rec)} (${exRel(est.rec,t0)})`:` · das wird knapp: ca. ${Math.ceil(n/Math.max(1,Math.min(exDl(ed,t0),ed-1)-t0+1))} Folien pro Tag`;}
+sum.replaceChildren(mk('b',{text:exPl(n,'Folie','Folien')}),mk('span',{text:t}));};
+kindS.onchange=()=>{e.kind=kindS.value;if(!pracT){e.prac=({w:0,m:3,p:6})[exKind(e.kind)[2]];pracI.value=String(e.prac);}drawMark();drawSum();};
+pracI.oninput=()=>{pracT=true;};dateI.oninput=drawSum;dateI.onchange=drawSum;q.oninput=drawPick;
+const save=()=>{const sub=subI.value.trim(),date=dateI.value;if(!sub){err.textContent='Bitte gib das Fach ein.';subI.focus();return;}if(exDnIso(date)==null){err.textContent='Bitte wähle ein Datum.';dateI.focus();return;}
+const dateCh=!e0||e0.date!==date;Object.assign(e,{sub,date,kind:kindS.value,time:exHM(timeI.value)?timeI.value:'',prac:clamp(parseInt(pracI.value,10)||0,0,40),note:noteI.value.trim().slice(0,200)});
+e.nbs=e.nbs.filter(id=>S.lib.notebooks.some(n=>n.id===id));e.fos=e.fos.filter(id=>S.lib.folders.some(f=>f.id===id));if(dateCh||e.from==null)e.from=Math.min(t0,exDnIso(date));
+const i=D.exams.findIndex(x=>x.id===e.id);if(i>=0)D.exams[i]=e;else D.exams.push(e);if(!D.prog[e.id])D.prog[e.id]={p:{},pr:[]};if(dateCh)for(const k of Object.keys(D.sent))if(k.startsWith('e:'+e.id+':'))delete D.sent[k];
+exSave();if(S.view==='lib')renderLib();toast(isNew?`„${exName(e)}“ eingetragen`:'Gespeichert',2000);fin(e);};
+const row=(...a)=>mk('div',{class:'ex-frow'},...a);
+const form=mk('div',{class:'ex-form'},row(fld('Fach',subI),fld('Art',kindS)),row(fld('Datum',dateI),fld('Uhrzeit (optional)',timeI)),
+mk('div',{class:'fld'},mk('span',{text:'Lernstoff'}),q,pick),
+mk('div',{class:'fld'},mk('span',{text:'Welche Seiten?'}),markW,mk('small',{class:'ex-mut',text:'Folien, die du später als Klausur oder Examen markierst, kommen automatisch dazu.'})),
+row(fld('Übungseinheiten (je 30 Min.)',pracI),fld('Notiz (optional)',noteI)),sum,err,mk('datalist',{id:dlId},...exSubjects().map(s=>mk('option',{value:s}))));
+const acts=mk('div',{class:'acts'},isNew?null:mk('button',{type:'button',class:'btn dan',onclick:async()=>{if(await exDelete(e0))fin(null);}},'Löschen'),mk('span',{class:'td-sp'}),
+mk('button',{type:'button',class:'btn',onclick:()=>fin(null)},'Abbrechen'),mk('button',{type:'button',class:'btn pri',onclick:save},isNew?'Eintragen':'Speichern'));
+const ttl=isNew?'Prüfung eintragen':'Prüfung bearbeiten',box=mk('div',{class:'dlg wide ex-dlg',role:'dialog','aria-modal':'true','aria-label':ttl},mk('h2',{text:ttl}),form,acts);
+const scrim=mk('div',{class:'scrim'},box);document.body.append(scrim);document.addEventListener('keydown',key,true);drawPick();drawMark();drawSum();setTimeout(()=>(!e.sub?subI:dateI.value?subI:dateI).focus(),40);});}
+async function exDelete(e){if(!await dialog({title:`„${exName(e)}“ löschen?`,body:mk('p',{text:'Die Prüfung und dein Lernfortschritt dafür werden gelöscht. Deine Notizbücher bleiben unverändert.'}),ok:'Löschen',danger:true}))return false;
+const D=EX.d;D.exams=D.exams.filter(x=>x.id!==e.id);delete D.prog[e.id];if(D.today)D.today.tasks=D.today.tasks.filter(t=>t.ex!==e.id);exSave();if(S.view==='lib')renderLib();toast('Prüfung gelöscht',1800);return true;}
+/* ---------- settings ---------- */
+async function exSetDlg(){await exLoad();const st=EX.d.set,canN=STANDALONE&&typeof Notification!=='undefined';
+const per=mk('input',{class:'inp ex-num',type:'number',min:'3',max:'80',value:String(st.per),'aria-label':'Höchstens neue Folien pro Tag'});
+const rest=mk('select',{class:'inp','aria-label':'Lernfreier Tag'},mk('option',{value:'-1'},'Keiner'),...SP_FULL.map((d,i)=>mk('option',{value:String(i)},d)));rest.value=String(st.rest);
+const tt=mk('input',{type:'checkbox',checked:st.tt}),nt=mk('input',{type:'checkbox',checked:st.nt&&canN&&Notification.permission==='granted',disabled:!canN}),ntAt=mk('input',{class:'inp ex-time',type:'time',value:st.ntAt,'aria-label':'Uhrzeit für den Hinweis'});
+const info=mk('p',{class:'ex-mut ex-small'});const nState=()=>{info.textContent=!canN?'Windows-Hinweise gehen nur in der installierten App. Hier hilft dir der Kalender-Export (Knopf oben neben den Einstellungen).':Notification.permission==='denied'?'Hinweise sind für NoodGotes blockiert. Du kannst sie in den Website-Einstellungen des Browsers wieder erlauben.':'Hinweise kommen, solange NoodGotes geöffnet ist. Tipp: Edge und Chrome können die installierte App beim Anmelden an Windows automatisch starten (edge://apps bzw. chrome://apps).';};nState();
+nt.onchange=async()=>{if(nt.checked&&canN&&Notification.permission!=='granted'){let r='denied';try{r=await Notification.requestPermission();}catch(e){}if(r!=='granted')nt.checked=false;nState();}};
+const body=mk('div',{class:'ex-form'},fld('Höchstens neue Folien pro Tag',mk('div',{class:'ex-inl'},per,mk('small',{class:'ex-mut',text:'Pro Folie rechnet NoodGotes etwa 3 Minuten. Wiederholungen kommen dazu, gehen aber schneller.'}))),
+fld('Lernfreier Tag',rest),mk('label',{class:'ex-chk'},tt,mk('span',{},mk('b',{text:'Stundenplan berücksichtigen'}),mk('small',{text:'An langen Schultagen plant NoodGotes weniger ein, an freien Tagen mehr.'}))),
+mk('label',{class:'ex-chk'},nt,mk('span',{},mk('b',{text:'Windows-Hinweise'}),mk('small',{text:'Morgens eine Übersicht für den Tag, außerdem eine Woche und einen Tag vor jeder Prüfung.'}))),
+mk('div',{class:'ex-inl ex-ind'},mk('span',{text:'Täglich ab'}),ntAt,mk('span',{text:'Uhr'})),info);
+if(!await dialog({title:'Lernplan-Einstellungen',body,ok:'Speichern'}))return false;
+st.per=clamp(parseInt(per.value,10)||15,3,80);st.rest=clamp(parseInt(rest.value,10)|0,-1,6);st.tt=tt.checked;st.nt=nt.checked&&canN&&Notification.permission==='granted';if(exHM(ntAt.value))st.ntAt=ntAt.value;
+exSave();if(S.view==='lib')renderLib();if(st.nt)exNotify();return true;}
+/* ---------- calendar file ---------- */
+function exIcs(o){const t0=exNow(),ymd=n=>exIso(n).replace(/-/g,''),stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
+const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NoodGotes//Lernplan//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:NoodGotes Lernplan'];
+const al=(tr,tx)=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+exEsc(tx),'TRIGGER:'+tr,'END:VALARM'];
+for(const e of exUps()){const ed=exDnIso(e.date);L.push('BEGIN:VEVENT','UID:pruefung-'+e.id+'@noodgotes','DTSTAMP:'+stamp,'SUMMARY:'+exEsc(exName(e)));
+if(e.time)L.push('DTSTART:'+ymd(ed)+'T'+e.time.replace(':','')+'00','DURATION:PT90M');else L.push('DTSTART;VALUE=DATE:'+ymd(ed),'DTEND;VALUE=DATE:'+ymd(ed+1));
+L.push('DESCRIPTION:'+exEsc([exKind(e.kind)[1],e.note,'Aus dem NoodGotes-Lernplan'].filter(Boolean).join('\n')),'CATEGORIES:Prüfung');
+if(ed-7>=t0)L.push(...al(e.time?'-P7D':'-P6DT15H','In einer Woche: '+exName(e)));if(ed-1>=t0)L.push(...al(e.time?'-P1D':'-PT15H','Morgen: '+exName(e)));L.push('END:VEVENT');}
+if(o.study){const T=exSnap(),P=exPlan(),m=new Map(P.days);m.set(t0,T.tasks.filter(t=>!t.done));
+for(const d of[...m.keys()].filter(d=>d>=t0).sort((a,b)=>a-b)){const ts=exSort(m.get(d)).filter(t=>exById(t.ex));if(!ts.length)continue;const exs=[...new Set(ts.map(t=>t.ex))].map(exById),mins=Math.min(240,Math.max(15,Math.round(ts.reduce((a,t)=>a+exMins(t),0)/5)*5));
+const desc=ts.map(t=>{const nb=exNbById(t.nb),r=nb?exRange(nb,t.pids):'';return `• ${exTaskTitle(t)} – ${exById(t.ex).sub}${nb?` (${nb.title}${r?', '+r:''})`:''}`;}).join('\n');
+L.push('BEGIN:VEVENT','UID:lernen-'+ymd(d)+'@noodgotes','DTSTAMP:'+stamp,'SUMMARY:'+exEsc('Lernen: '+exs.map(e=>e.sub).join(', ')),'DTSTART:'+ymd(d)+'T'+o.lt.replace(':','')+'00','DURATION:PT'+mins+'M','DESCRIPTION:'+exEsc(exSum(ts)+'\n\n'+desc),'CATEGORIES:Lernen');
+if(o.alarm)L.push(...al('-PT5M','Lernzeit: '+exSum(ts)));L.push('END:VEVENT');}}
+L.push('END:VCALENDAR');return L.map(exFold).join('\r\n')+'\r\n';}
+async function exExportDlg(){await exLoad();const ups=exUps();if(!ups.length){toast('Trag zuerst eine Prüfung ein.',2200);return;}const st=EX.d.set;
+const study=mk('input',{type:'checkbox',checked:true}),alarm=mk('input',{type:'checkbox',checked:true}),lt=mk('input',{class:'inp ex-time',type:'time',value:st.lt,'aria-label':'Lernzeit'});
+study.onchange=()=>{lt.disabled=alarm.disabled=!study.checked;};
+const body=mk('div',{class:'ex-form'},mk('p',{text:`Die Datei enthält ${ups.length===1?'deine Prüfung':'deine '+ups.length+' Prüfungen'} mit Erinnerung eine Woche und einen Tag vorher.`}),
+mk('label',{class:'ex-chk'},study,mk('span',{},mk('b',{text:'Lerntermine mit eintragen'}),mk('small',{text:'Ein Termin pro Lerntag mit allem, was an dem Tag dran ist.'}))),
+mk('div',{class:'ex-inl ex-ind'},mk('span',{text:'Lernzeit'}),lt,mk('span',{text:'Uhr'})),
+mk('label',{class:'ex-chk'},alarm,mk('span',{},mk('b',{text:'Erinnerung zur Lernzeit'}),mk('small',{text:'Dein Kalender meldet sich 5 Minuten vorher.'}))),
+mk('p',{class:'ex-mut ex-small',text:'Danach die Datei öffnen – dein Kalender (z. B. Outlook) übernimmt die Termine. Google Kalender: Einstellungen → Importieren & exportieren. Die Lerntermine sind eine Momentaufnahme; wenn sich viel ändert, exportiere einfach neu.'}));
+if(!await dialog({title:'In Kalender exportieren',body,ok:'Datei speichern'}))return;if(exHM(lt.value)&&lt.value!==st.lt){st.lt=lt.value;exSave();}
+await saveFile('NoodGotes-Lernplan.ics',new Blob([exIcs({study:study.checked,alarm:alarm.checked,lt:st.lt})],{type:'text/calendar'}));}
+/* ---------- reminders (Windows notifications while NoodGotes is open) ---------- */
+async function exShow(m){const o={body:m.body,tag:m.tag,data:{nood:'lernplan'}};if(STANDALONE)o.icon='icons/icon-192.png';
+try{if(navigator.serviceWorker&&navigator.serviceWorker.controller){const r=await navigator.serviceWorker.ready;if(r&&r.showNotification){await r.showNotification(m.title,o);return;}}}catch(e){}
+try{const n=new Notification(m.title,o);n.onclick=()=>{try{window.focus();}catch(e){}n.close();if(S.view==='ed')closeNb();exOpen('heute');};}catch(e){}}
+async function exNotify(){const D=EX.d;if(!D||!D.set.nt||typeof Notification==='undefined'||Notification.permission!=='granted'||!S.libLoaded)return;const now=new Date(),t0=exNow(),at=spMin(D.set.ntAt);if(at!=null&&now.getHours()*60+now.getMinutes()<at)return;
+const msgs=[];for(const e of exUps()){const ed=exDnIso(e.date),d=ed-t0;for(const k of[7,1,0]){const id=`e:${e.id}:${k}`;if(d!==k||D.sent[id])continue;D.sent[id]=1;const inf=exPlan().info.get(e.id)||{};
+msgs.push({tag:'ex-'+e.id,title:(k===0?'Heute: ':k===1?'Morgen: ':'In einer Woche: ')+exName(e),body:k===0?(e.time?`Um ${exTimeTxt(e)} – viel Erfolg!`:'Viel Erfolg!'):k===1?`${e.time?'Um '+exTimeTxt(e)+'. ':''}Heute noch einmal alles durchgehen.`:`${exDay(ed)}${e.time?' um '+exTimeTxt(e):''}${inf.total?` · ${inf.learned} von ${inf.total} Folien gelernt`:''}`});}}
+if(!D.sent['d:'+t0]){D.sent['d:'+t0]=1;const open=exSnap().tasks.filter(t=>!t.done);if(open.length){const nx=exUps().find(e=>exDnIso(e.date)>t0);msgs.push({tag:'ex-heute',title:'Heute lernen',body:`${exSum(open)} – ca. ${exFmtMin(open.reduce((a,t)=>a+exMins(t),0))}`+(nx?` · ${exName(nx)} ${exRel(exDnIso(nx.date),t0)}`:'')});}}
+if(!msgs.length)return;exSave();for(const m of msgs)await exShow(m);}
+function exTick(){if(!EX.d)return;const t0=exNow();if(EX.day!==t0){EX.day=t0;if(S.view==='lib')renderLib();if(EX.ui)EX.ui.render();exSesBar();}exNotify();}
+async function exInit(){await exLoad();EX.day=exNow();if(S.view==='lib')renderLib();clearInterval(EX.tick);EX.tick=setInterval(exTick,30000);setTimeout(exTick,4000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')exTick();});
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.nood==='lernplan'){if(S.view==='ed')closeNb();exOpen('heute');}});
+if(location.hash==='#lernplan'){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}let n=0;const go=()=>{if(S.libLoaded)exOpen('heute');else if(n++<60)setTimeout(go,250);};go();}}
+/* ---------- banner on the library start page ---------- */
+function exBanner(){const old=document.getElementById('exban');if(old)old.remove();if(!EX.d||S.view!=='lib'||S.tab!=='all'||S.folder||(S.q||'').trim()||!S.libLoaded)return;
+const ups=exUps(),sg=exSuggest();if(!ups.length&&!sg.length)return;const t0=exNow();let title,sub,pct=null;
+if(ups.length){const T=exSnap(),ts=T.tasks,open=ts.filter(t=>!t.done),now=ups.filter(e=>exDnIso(e.date)===t0);
+if(now.length){title='Heute: '+exName(now[0])+(now[0].time?' um '+exTimeTxt(now[0]):'');sub='Viel Erfolg!';}
+else if(open.length){title='Heute lernen: '+exSum(open);sub=`noch ca. ${exFmtMin(open.reduce((a,t)=>a+exMins(t),0))}`+(ts.length>open.length?` · ${ts.length-open.length} von ${ts.length} erledigt`:'');pct=(ts.length-open.length)/ts.length;}
+else if(ts.length){title='Für heute alles erledigt';sub='Stark! Morgen geht’s weiter.';pct=1;}
+else{const P=exPlan(),nx=[...P.days.keys()].filter(d=>d>t0).sort((a,b)=>a-b)[0];title='Heute ist lernfrei';sub=nx!=null?`Als Nächstes ${exRel(nx,t0)}: ${exSum(P.days.get(nx))}`:'Bis zur Prüfung ist alles verteilt.';}}
+else{title=sg.length===1?'Prüfung im Stundenplan gefunden':`${sg.length} Prüfungen im Stundenplan gefunden`;sub=`${sg[0].sub} · ${exDay(sg[0].n)} – tippe, um sie in den Lernplan zu übernehmen`;}
+const el=mk('section',{id:'exban',class:'exban'},mk('button',{type:'button',class:'exb-main',onclick:()=>exOpen(ups.length?'heute':'pruef')},mk('span',{class:'exb-ico',html:icon('cap',24)}),mk('span',{class:'exb-tx'},mk('b',{text:title}),mk('span',{text:sub})),
+pct!=null?mk('span',{class:'exb-ring',style:`--p:${Math.round(pct*100)}`,'aria-label':Math.round(pct*100)+' % erledigt'}):null,mk('span',{class:'exb-go',html:icon('back',18)})),
+ups.length?mk('div',{class:'exb-cds'},...ups.slice(0,3).map(e=>{const d=exDnIso(e.date)-t0;return mk('button',{type:'button',class:'exb-cd',style:'--ec:'+exCol(e),title:exName(e)+' – '+exLong(exDnIso(e.date)),onclick:()=>exOpen('pruef')},mk('i'),mk('span',{text:e.sub}),mk('b',{text:d===0?'heute':d===1?'morgen':`in ${d} Tagen`}));}),
+sg.length?mk('button',{type:'button',class:'exb-cd sug',onclick:()=>exOpen('pruef')},mk('span',{text:`+${sg.length} im Stundenplan`})):null):null);
+shelf.prepend(el);}
+/* ---------- learning session inside a notebook: only the pages of one task ---------- */
+function relHideOf(nb,s){return(!!S.relF&&!(relOf(nb,s.id)&S.relF))||!!(S.ses&&nb&&S.ses.nb===nb.id&&!S.ses.ids.has(s.id));}
+function exGoTask(t){const nb=exNbById(t.nb);if(!nb){toast('Dieses Notizbuch gibt es nicht mehr.',2600);return;}const has=new Set(nb.pages.map(e=>e[0])),ids=new Set(t.pids.filter(p=>has.has(p)));if(!ids.size){toast('Diese Seiten gibt es nicht mehr.',2600);return;}
+const ses={nb:nb.id,ids,task:t.id},top=()=>{const f=slots.find(s=>!relHidden(s));if(f)requestAnimationFrame(()=>scrollToSlot(f));};if(S.view==='ed'&&S.nb===nb){S.ses=ses;relApply(S.relF||0,true);top();return;}if(S.view==='ed')closeNb();S.ses=ses;openNb(nb);requestAnimationFrame(()=>{if(S.ses!==ses)return;relApply(0,true);top();});}
+function exSesBar(){let b=document.getElementById('exses');const ses=S.ses;if(!ses||S.view!=='ed'||!S.nb||S.nb.id!==ses.nb){if(b)b.remove();return;}
+const T=EX.d&&EX.d.today,t=T&&T.tasks.find(x=>x.id===ses.task),e=t&&exById(t.ex);if(!b){const z=$('#zoomc'),w=z&&z.parentNode;if(!w)return;b=mk('div',{id:'exses',class:'float',role:'group','aria-label':'Lernsitzung'});w.append(b);}
+const n=slots.filter(s=>!relHidden(s)).length,rest=t&&t.done?exSort(T.tasks).filter(x=>!x.done&&exById(x.ex)):[],next=rest.find(x=>x.nb&&x.pids.length);b.style.setProperty('--ec',e?exCol(e):'var(--acc)');
+b.replaceChildren(...[mk('i',{class:'exs-dot'}),mk('span',{class:'exs-t'},mk('b',{text:t?exTaskTitle(t):'Lernplan'}),mk('small',{text:(e?e.sub+' · ':'')+exPl(n,'Seite','Seiten')+' sichtbar'})),
+t&&!t.done?mk('button',{type:'button',class:'btn pri exs-ok',onclick:()=>{exMark(t,true);toast(t.ty==='new'?'Gelernt – stark!':'Erledigt!',1800);exSesBar();}},mk('span',{html:icon('check',16)}),mk('span',{text:'Erledigt'})):null,
+t&&t.done?(next?mk('button',{type:'button',class:'btn pri exs-ok',title:exTaskTitle(next),onclick:()=>exGoTask(next)},mk('span',{text:'Nächste Aufgabe'})):mk('span',{class:'exs-fin',html:icon('check',16)+`<span>${rest.length?'Noch offen: '+exSum(rest):'Alles für heute geschafft'}</span>`})):null,
+mk('button',{type:'button',class:'ib',title:'Zum Lernplan','aria-label':'Zum Lernplan',html:icon('cap',19),onclick:()=>{closeNb();exOpen('heute');}}),
+mk('button',{type:'button',class:'ib',title:'Wieder alle Seiten zeigen','aria-label':'Lernsitzung beenden',html:icon('x',18),onclick:exSesEnd})].filter(Boolean));}
+function exSesEnd(){S.ses=null;if(S.view==='ed'&&S.nb)relApply(S.relF||0,true);exSesBar();}
+/* backup: bring exams back with the new notebook and page ids */
+async function exRestore(src,nbMap,fmap){if(!src)return 0;const d=exNorm(src);if(!d.exams.length)return 0;await exLoad();const D=EX.d,was=D.exams.length;let n=0;
+for(const e of d.exams){if(D.exams.some(x=>x.sub===e.sub&&x.date===e.date&&x.kind===e.kind))continue;const ne=Object.assign({},e,{id:uid(),nbs:e.nbs.map(i=>nbMap.get(i)&&nbMap.get(i).id).filter(Boolean),fos:e.fos.map(i=>fmap.get(i)).filter(Boolean)});
+const op=d.prog[e.id],np={p:{},pr:op?op.pr.slice():[]};if(op)for(const k in op.p){const m=nbMap.get(exNbOf(k));if(!m)continue;const ix=m.o.findIndex(x=>x[0]===exPidOf(k));if(ix<0||!m.p[ix])continue;np.p[m.id+'|'+m.p[ix][0]]=op.p[k].slice();}
+D.prog[ne.id]=np;D.exams.push(ne);n++;}if(n){if(!was)D.set=d.set;exSave();}return n;}
 
 /* laser */
 function laserStart(g,p){g.ctx=liveFor(g.s);LZ={s:g.s,pts:[{x:p.x,y:p.y,t:performance.now()}],on:true};requestAnimationFrame(laserTick);}
@@ -3443,10 +3882,10 @@ $('#zoomc').append(mk('button',{class:'ib','aria-label':'Verkleinern',html:icon(
 $('#back').addEventListener('click',closeNb);$('#pgind').addEventListener('click',jumpDialog);const ti=$('#edTitle');ti.addEventListener('change',()=>{if(!S.nb)return;S.nb.title=ti.value.trim().slice(0,120)||'Ohne Titel';ti.value=S.nb.title;touchNb();});ti.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape')ti.blur();});}
 
 /* ---------- open / close ---------- */
-function openNb(n){closeMenu();S.relF=0;if(FIND.on&&S.nb!==n)closeFind();if(S.nb!==n)FIND.cache.clear();S.view='ed';S.nb=n;S.undo=[];S.redo=[];S.sel=null;S.edit=null;S.curId=null;slots=[];$('#lib').hidden=true;$('#ed').hidden=false;$('#edTitle').value=n.title;
+function openNb(n){closeMenu();S.relF=0;if(S.ses&&S.ses.nb!==n.id)S.ses=null;if(FIND.on&&S.nb!==n)closeFind();if(S.nb!==n)FIND.cache.clear();S.view='ed';S.nb=n;S.undo=[];S.redo=[];S.sel=null;S.edit=null;S.curId=null;slots=[];$('#lib').hidden=true;$('#ed').hidden=false;$('#edTitle').value=n.title;
 const th=SET.thumbs==null?innerWidth>=1100:!!SET.thumbs;thumbsEl.hidden=!th;$('#bThumbs').classList.toggle('on',th);buildSlots();fitZoom();setTool(S.tool==='image'?'pen':S.tool);updUndo();
 const last=clamp(n.last||0,0,slots.length-1);requestAnimationFrame(()=>{stage.scrollTop=last?slots[last].el.offsetTop-20:0;stage.scrollLeft=0;updInd();});stage.focus({preventScroll:true});refRestore();}
-function closeNb(){closeFind();HI.clear();const nb0=S.nb;if(S.edit)commitText();clearSel();const c=curSlot();if(S.nb&&c&&S.nb.last!==c.i){S.nb.last=c.i;saveLib();}flushAll();S.view='lib';S.nb=null;for(const s of slots)io.unobserve(s.el);slots=[];pagesEl.textContent='';thumbsEl.textContent='';cur.hidden=true;$('#ed').hidden=true;$('#lib').hidden=false;renderLib();if(nb0&&csOf(nb0)==='page')setTimeout(()=>pageThumb(nb0,true).then(d=>{if(d&&S.view==='lib')renderLib();}),400);}
+function closeNb(){S.ses=null;exSesBar();closeFind();HI.clear();const nb0=S.nb;if(S.edit)commitText();clearSel();const c=curSlot();if(S.nb&&c&&S.nb.last!==c.i){S.nb.last=c.i;saveLib();}flushAll();S.view='lib';S.nb=null;for(const s of slots)io.unobserve(s.el);slots=[];pagesEl.textContent='';thumbsEl.textContent='';cur.hidden=true;$('#ed').hidden=true;$('#lib').hidden=false;renderLib();if(nb0&&csOf(nb0)==='page')setTimeout(()=>pageThumb(nb0,true).then(d=>{if(d&&S.view==='lib')renderLib();}),400);}
 
 /* ---------- keyboard ---------- */
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuEl){closeMenu();return;}if(S.view!=='ed'||modalOpen())return;const tg=e.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.tagName==='SELECT'||tg.isContentEditable))return;const k=e.key.toLowerCase(),m=e.ctrlKey||e.metaKey;
@@ -3504,7 +3943,7 @@ function migrateNames(){let ch=false;for(const n of S.lib.notebooks)if(n.title==
 function onLibSnap(snap){if(snap.metadata&&snap.metadata.hasPendingWrites)return;if(!snap.exists){if(!(snap.metadata&&snap.metadata.fromCache)&&!S.libLoaded)seed();return;}const d=snap.data();
 if(!S.libLoaded){S.lib=normLib(structuredClone(d));lastRev=d.rev;S.libLoaded=true;migrateNames();if(S.view==='lib')renderLib();return;}if(d.rev===lastRev||libDirty())return;lastRev=d.rev;const L=normLib(structuredClone(d));
 if(S.nb){const i=L.notebooks.findIndex(n=>n.id===S.nb.id);if(i>=0)L.notebooks[i]=S.nb;}S.lib=L;if(S.view==='lib')renderLib();}
-async function boot(){ecoInit();$('#newBtn').innerHTML=icon('plus',18)+'<span>Neu</span>';$('#todoBtn').innerHTML=icon('todo',18)+'<span>To-do</span>';$('#todoBtn').onclick=openTodo;$('#planBtn').innerHTML=icon('cal',18)+'<span>Stundenplan</span>';$('#planBtn').onclick=openPlan;{const nv=document.querySelector('.lnav');if(nv&&!document.getElementById('spNow'))nv.append(mk('button',{type:'button',id:'spNow',class:'sp-chip',hidden:true,onclick:openPlan}));}lselInit();buildEditorChrome();stage.dataset.tool=S.tool;$('#sort').value=S.sort;renderLib();
+async function boot(){ecoInit();$('#newBtn').innerHTML=icon('plus',18)+'<span>Neu</span>';$('#todoBtn').innerHTML=icon('todo',18)+'<span>To-do</span>';$('#todoBtn').onclick=openTodo;$('#planBtn').innerHTML=icon('cal',18)+'<span>Stundenplan</span>';$('#planBtn').onclick=openPlan;$('#exBtn').innerHTML=icon('cap',18)+'<span>Lernplan</span>';$('#exBtn').onclick=()=>exOpen();{const nv=document.querySelector('.lnav');if(nv&&!document.getElementById('spNow'))nv.append(mk('button',{type:'button',id:'spNow',class:'sp-chip',hidden:true,onclick:openPlan}));}lselInit();buildEditorChrome();stage.dataset.tool=S.tool;$('#sort').value=S.sort;renderLib();
 $('#newBtn').addEventListener('click',e=>menu(e.currentTarget,[{label:'Notizbuch',icon:'cover',fn:newNbDialog},{label:'PDF importieren…',icon:'pdf',fn:()=>$('#fPdf').click()},{label:'Dokument scannen',icon:'camera',fn:()=>openScanner('new')},{label:'Ordner',icon:'folder',fn:newFolder},{label:'Lernset',icon:'cards',fn:newDeckDialog}]));
 $('#libMore').innerHTML=icon('more');$('#libMore').addEventListener('click',e=>menu(e.currentTarget,[{label:'Sicherung exportieren',icon:'export',fn:exportBackup},{label:'Sicherung importieren…',icon:'install',fn:()=>$('#fBak').click()},'-',{label:'mebis-Anbindung…',icon:'cap',fn:mbDialog},{label:'Energiesparen…',icon:'leaf',fn:ecoDialog}]));
 $('#fBak').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)importBackup(f);});
@@ -3513,7 +3952,7 @@ $('#q').addEventListener('input',e=>{S.q=e.target.value;renderLib();});libDnD();
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tab=b.dataset.tab;if(S.tab==='fav'||S.tab==='rel')S.folder=null;renderLib();});
 Store.onStatus(b=>{const v=b?'Speichert…':Store.mode==='memory'?'Nicht gespeichert':'Gespeichert',el=$('#svd');if(el.textContent!==v)el.textContent=v;});
 if(document.fonts&&document.fonts.load)Promise.all(['500 20px Figtree','600 20px Caveat','400 20px "Source Serif 4"','600 20px "Source Serif 4"'].map(f=>document.fonts.load(f).catch(()=>null))).then(()=>{if(fmet.M)fmet.M.clear();for(const pg of S.pages.values())for(const it of pg.items)if(it.k==='t'){delete it._lay;delete it._bb;}for(const s of slots){s.dirty=true;if(s.th)s.th.dirty=true;}sched();thumbSoon();});
-await Store.init();setModeText();$('#svd').textContent=Store.mode==='memory'?'Nicht gespeichert':'Gespeichert';setupDesktop();spInit();mbTab();if(mbOn()&&mbAvail())mbLoad().then(()=>{mbTab();if(MBX.d.token&&!MBX.d.bad&&navigator.onLine!==false&&Date.now()-(MBX.d.at||0)>(ECO.on?12:2)*3600e3)mbRefresh(true);});setInterval(()=>{if(!document.hidden)spChip();},60000);addEventListener('online',()=>spRefresh());document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;spChip();if(Date.now()-SP.at>(ECO.on?3*3600e3:20*60000))spRefresh();});setInterval(()=>{if(document.visibilityState==='visible'&&!(ECO.on&&Date.now()-SP.at<3*3600e3))spRefresh();},60*60000);
+await Store.init();setModeText();$('#svd').textContent=Store.mode==='memory'?'Nicht gespeichert':'Gespeichert';setupDesktop();spInit();exInit();mbTab();if(mbOn()&&mbAvail())mbLoad().then(()=>{mbTab();if(MBX.d.token&&!MBX.d.bad&&navigator.onLine!==false&&Date.now()-(MBX.d.at||0)>(ECO.on?12:2)*3600e3)mbRefresh(true);});setInterval(()=>{if(!document.hidden)spChip();},60000);addEventListener('online',()=>spRefresh());document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;spChip();if(Date.now()-SP.at>(ECO.on?3*3600e3:20*60000))spRefresh();});setInterval(()=>{if(document.visibilityState==='visible'&&!(ECO.on&&Date.now()-SP.at<3*3600e3))spRefresh();},60*60000);
 if(Store.mode==='cloud'){const t=setTimeout(()=>{if(!S.libLoaded)shelf.replaceChildren(mk('div',{class:'empty',text:'Dein Speicher antwortet noch nicht. Prüfe die Verbindung – NoodGotes versucht es weiter.'}));},10000);
 Store.col.doc('lib').onSnapshot(snap=>{if(!(snap.metadata&&snap.metadata.fromCache))clearTimeout(t);onLibSnap(snap);},err=>{clearTimeout(t);console.warn(err);if(!S.libLoaded)shelf.replaceChildren(mk('div',{class:'empty',text:'Deine Notizbücher konnten gerade nicht geladen werden. Lade die Seite später neu.'}));});}
 else{let d=null;try{d=await Store.get('lib');}catch(e){}if(d){S.lib=normLib(d);lastRev=d.rev;S.libLoaded=true;migrateNames();renderLib();}else seed();}}
