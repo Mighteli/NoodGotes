@@ -564,6 +564,23 @@ html.eco *,html.eco *::before,html.eco *::after{animation-duration:.001s!importa
 #exses .exs-ok{height:34px;padding:0 12px;font-size:14px;gap:6px;border-radius:9px}#exses .ib{width:34px;height:34px}
 #exses .exs-fin{display:inline-flex;align-items:center;gap:6px;color:#1f8a4c;font-size:13.5px;padding:0 6px;white-space:nowrap}
 @media (max-width:620px){#exses .exs-t small{display:none}#exses .exs-fin span{display:none}}
+/* calendar link */
+.ex-calb{position:relative}.ex-calb.on::after,.ex-calb.bad::after{content:'';position:absolute;right:7px;top:7px;width:8px;height:8px;border-radius:50%;background:#22a55b;box-shadow:0 0 0 2px var(--chrome)}.ex-calb.bad::after{background:var(--dan)}
+.gc-form{gap:14px}
+.gc-box{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--bg)}
+.gc-hd{display:flex;gap:12px;align-items:flex-start}.gc-hd>div{display:flex;flex-direction:column;gap:2px}.gc-hd b{font-size:16.5px}.gc-hd small{color:var(--mut);font-size:13.5px;line-height:1.4}
+.gc-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accs);color:var(--acc);flex:none}
+.gc-note{margin:0;padding:10px 12px;border-radius:10px;background:var(--well);font-size:14px}
+.gc-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.gc-step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}.gc-step>div{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.gc-step b{font-size:15px}.gc-step small{color:var(--mut);font-size:13.5px;line-height:1.45}.gc-step .btn{height:36px;font-size:14px}
+.gc-n{width:28px;height:28px;border-radius:50%;background:var(--acc);color:light-dark(#fff,#0d1020);display:grid;place-items:center;font-weight:800;font-size:14px}
+.gc-url{display:flex;gap:8px;width:100%}.gc-url .inp{flex:1;min-width:0;height:40px;font-size:14px}.gc-url .btn{height:40px}
+.gc-st{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14.5px;line-height:1.4}.gc-st i{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none;background:#22a55b}.gc-st.err{color:var(--dan)}.gc-st.err i{background:var(--dan)}.gc-st.busy i{background:#f5a623;animation:gcP 1s ease-in-out infinite}@keyframes gcP{50%{opacity:.3}}
+.gc-acts{display:flex;gap:8px;flex-wrap:wrap}.gc-acts .btn{height:38px;font-size:14px}
+.gc-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14.5px}.gc-la{display:flex;align-items:center;gap:8px;margin-left:8px;cursor:pointer}.gc-la input{margin:0}
+.gc-file{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line);color:var(--mut);font-size:14.5px}.gc-file .btn{height:38px;font-size:14px}
+.gc-phone{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:12px;background:var(--well);font-size:14px;line-height:1.45}.gc-phone ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}.gc-phone small{font-size:13px}
+.gc-sel{height:30px!important;padding:0 10px;font-size:13.5px!important;vertical-align:middle;background:var(--chrome)}
 </style>
 </head>
 <body>
@@ -3542,19 +3559,19 @@ function exFold(line){const enc=new TextEncoder();if(enc.encode(line).length<=75
 const exEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
 IC.sliders='<path d="M4 7h8.5M16.5 7H20M4 17h3.5M11.5 17H20"/><circle cx="14.5" cy="7" r="2.2"/><circle cx="9.5" cy="17" r="2.2"/>';
 const EX={d:null,ui:null,tick:0,day:0,loading:null};
-const exDef=()=>({v:1,exams:[],prog:{},set:{per:15,rest:-1,tt:true,nt:false,ntAt:'07:30',lt:'16:30'},today:null,sent:{},dis:[]});
+const exDef=()=>({v:1,exams:[],prog:{},set:{per:15,rest:-1,tt:true,nt:false,ntAt:'07:30',lt:'16:30',la:true},today:null,sent:{},dis:[]});
 const exHM=s=>/^\d{2}:\d{2}$/.test(s||'');
 function exNorm(d){const o=exDef();if(!d||typeof d!=='object')return o;
 if(Array.isArray(d.exams))o.exams=d.exams.filter(e=>e&&okId(e.id)&&exDnIso(e.date)!=null).slice(0,300).map(e=>({id:e.id,sub:String(e.sub||'Prüfung').slice(0,80),kind:EXK.some(k=>k[0]===e.kind)?e.kind:'klausur',date:e.date,time:exHM(e.time)?e.time:'',
 nbs:(Array.isArray(e.nbs)?e.nbs:[]).filter(okId).slice(0,500),fos:(Array.isArray(e.fos)?e.fos:[]).filter(okId).slice(0,200),mark:[0,1,2].includes(e.mark)?e.mark:0,prac:clamp(e.prac|0,0,40),note:String(e.note||'').slice(0,200),from:Number.isInteger(e.from)?e.from:null,created:+e.created||Date.now()}));
 const ids=new Set(o.exams.map(e=>e.id));
 if(d.prog&&typeof d.prog==='object')for(const id in d.prog){if(!ids.has(id))continue;const p=d.prog[id]||{},q={p:{},pr:[]};if(p.p&&typeof p.p==='object')for(const k in p.p){const a=p.p[k];if(Array.isArray(a)){const b=a.filter(Number.isInteger).slice(0,12);if(b.length)q.p[k]=b;}}if(Array.isArray(p.pr))q.pr=p.pr.filter(Number.isInteger).slice(0,80);o.prog[id]=q;}
-if(d.set&&typeof d.set==='object'){const s=d.set;o.set.per=clamp(s.per|0||15,3,80);o.set.rest=Number.isInteger(s.rest)&&s.rest>=-1&&s.rest<7?s.rest:-1;o.set.tt=s.tt!==false;o.set.nt=!!s.nt;if(exHM(s.ntAt))o.set.ntAt=s.ntAt;if(exHM(s.lt))o.set.lt=s.lt;}
+if(d.set&&typeof d.set==='object'){const s=d.set;o.set.per=clamp(s.per|0||15,3,80);o.set.rest=Number.isInteger(s.rest)&&s.rest>=-1&&s.rest<7?s.rest:-1;o.set.tt=s.tt!==false;o.set.nt=!!s.nt;if(exHM(s.ntAt))o.set.ntAt=s.ntAt;if(exHM(s.lt))o.set.lt=s.lt;o.set.la=s.la!==false;}
 if(d.today&&Number.isInteger(d.today.d)&&Array.isArray(d.today.tasks))o.today={d:d.today.d,sig:String(d.today.sig||''),tasks:d.today.tasks.filter(t=>t&&okId(t.id)&&EXTY.includes(t.ty)&&ids.has(t.ex)).map(t=>{const r={id:t.id,ty:t.ty,ex:t.ex,nb:typeof t.nb==='string'?t.nb:null,pids:Array.isArray(t.pids)?t.pids.map(String).slice(0,3000):[],done:!!t.done};if(t.extra)r.extra=true;if(Array.isArray(t.nw))r.nw=t.nw.map(String);return r;})};
 if(d.sent&&typeof d.sent==='object')for(const k in d.sent)if(d.sent[k]&&k.length<120)o.sent[k]=1;
 if(Array.isArray(d.dis))o.dis=d.dis.filter(x=>typeof x==='string'&&x.length<200).slice(-100);return o;}
 function exLoad(){if(EX.d)return Promise.resolve(EX.d);if(!EX.loading)EX.loading=(async()=>{let d=null;try{d=await Store.get('exams');}catch(e){}if(!EX.d){EX.d=exNorm(d);exPrune();}return EX.d;})();return EX.loading;}
-function exSave(){if(EX.d)try{Store.put('exams',EX.d);}catch(e){console.warn('exams',e);}}
+function exSave(){if(EX.d)try{Store.put('exams',EX.d);}catch(e){console.warn('exams',e);}gcQueue();}
 function exPrune(){const D=EX.d,t0=exNow();for(const k of Object.keys(D.sent)){const a=/^d:(\d+)$/.exec(k),b=/^e:([^:]+):/.exec(k);if((a&&+a[1]<t0-14)||(b&&!D.exams.some(e=>e.id===b[1])))delete D.sent[k];}}
 const exById=id=>EX.d&&EX.d.exams.find(e=>e.id===id);
 const exNbById=id=>id?S.lib.notebooks.find(n=>n.id===id):null;
@@ -3628,7 +3645,7 @@ const edit=(e,sg)=>exEdit(e,sg).then(r=>{if(r)render();});
 const header=()=>{const vs=seg([['heute','Heute'],['pruef','Prüfungen'],['kal','Kalender']],v,go);vs.classList.add('ex-vseg');
 hd.replaceChildren(mk('span',{class:'sp-ico',html:icon('cap',24)}),mk('h2',{text:'Lernplan'}),vs,mk('span',{class:'td-sp'}),
 mk('button',{type:'button',class:'btn pri ex-add',title:'Prüfung eintragen',onclick:()=>edit(null),html:icon('plus',18)+'<span>Prüfung</span>'}),
-mk('button',{type:'button',class:'ib',title:'In Kalender exportieren (.ics)','aria-label':'In Kalender exportieren',html:icon('cal',21),onclick:exExportDlg}),
+mk('button',{type:'button',class:'ib ex-calb'+(gcOn()?(GC.c.err&&GC.c.err!=='offline'?' bad':' on'):''),title:gcOn()?'Kalender: mit Google verbunden':'Kalender verbinden oder exportieren','aria-label':'Kalender',html:icon('cal',21),onclick:()=>exCalDlg().then(()=>{if(EX.ui)EX.ui.render();})}),
 mk('button',{type:'button',class:'ib',title:'Einstellungen','aria-label':'Lernplan-Einstellungen',html:icon('sliders',21),onclick:()=>exSetDlg().then(r=>{if(r)render();})}),
 mk('button',{type:'button',class:'ib','aria-label':'Schließen',title:'Schließen (Esc)',html:icon('x',22),onclick:close}));};
 const emptyEl=()=>mk('div',{class:'ex-empty'},mk('span',{class:'ex-eico',html:icon('cap',40)}),mk('b',{text:'Trag deine erste Prüfung ein'}),
@@ -3752,30 +3769,148 @@ mk('div',{class:'ex-inl ex-ind'},mk('span',{text:'Täglich ab'}),ntAt,mk('span',
 if(!await dialog({title:'Lernplan-Einstellungen',body,ok:'Speichern'}))return false;
 st.per=clamp(parseInt(per.value,10)||15,3,80);st.rest=clamp(parseInt(rest.value,10)|0,-1,6);st.tt=tt.checked;st.nt=nt.checked&&canN&&Notification.permission==='granted';if(exHM(ntAt.value))st.ntAt=ntAt.value;
 exSave();if(S.view==='lib')renderLib();if(st.nt)exNotify();return true;}
-/* ---------- calendar file ---------- */
-function exIcs(o){const t0=exNow(),ymd=n=>exIso(n).replace(/-/g,''),stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
-const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NoodGotes//Lernplan//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:NoodGotes Lernplan'];
-const al=(tr,tx)=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+exEsc(tx),'TRIGGER:'+tr,'END:VALARM'];
-for(const e of exUps()){const ed=exDnIso(e.date);L.push('BEGIN:VEVENT','UID:pruefung-'+e.id+'@noodgotes','DTSTAMP:'+stamp,'SUMMARY:'+exEsc(exName(e)));
-if(e.time)L.push('DTSTART:'+ymd(ed)+'T'+e.time.replace(':','')+'00','DURATION:PT90M');else L.push('DTSTART;VALUE=DATE:'+ymd(ed),'DTEND;VALUE=DATE:'+ymd(ed+1));
-L.push('DESCRIPTION:'+exEsc([exKind(e.kind)[1],e.note,'Aus dem NoodGotes-Lernplan'].filter(Boolean).join('\n')),'CATEGORIES:Prüfung');
-if(ed-7>=t0)L.push(...al(e.time?'-P7D':'-P6DT15H','In einer Woche: '+exName(e)));if(ed-1>=t0)L.push(...al(e.time?'-P1D':'-PT15H','Morgen: '+exName(e)));L.push('END:VEVENT');}
+/* ---------- calendar: one event list for the file export and the Google link ---------- */
+function exAt(n,hm,add){const d=exDate(n),p=String(hm||'00:00').split(':');d.setHours(+p[0]||0,(+p[1]||0)+(add||0),0,0);return d;}
+function exIsoT(d){const o=-d.getTimezoneOffset(),a=Math.abs(o),p=x=>String(x).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:00${o>=0?'+':'-'}${p(Math.floor(a/60))}:${p(a%60)}`;}
+/* reminders in minutes before the start; all-day events start at midnight, so 900 = 9:00 the day before */
+function exEvents(o){const t0=exNow(),out=[];
+for(const e of exUps()){const ed=exDnIso(e.date),rem=[];if(ed-7>=t0)rem.push(e.time?10080:9540);if(ed-1>=t0)rem.push(e.time?1440:900);
+out.push({id:'pruefung-'+e.id,day:ed,time:e.time||'',dur:90,title:exName(e),desc:[exKind(e.kind)[1],e.note,'Aus dem NoodGotes-Lernplan'].filter(Boolean).join('\n'),cat:'Prüfung',rem});}
 if(o.study){const T=exSnap(),P=exPlan(),m=new Map(P.days);m.set(t0,T.tasks.filter(t=>!t.done));
 for(const d of[...m.keys()].filter(d=>d>=t0).sort((a,b)=>a-b)){const ts=exSort(m.get(d)).filter(t=>exById(t.ex));if(!ts.length)continue;const exs=[...new Set(ts.map(t=>t.ex))].map(exById),mins=Math.min(240,Math.max(15,Math.round(ts.reduce((a,t)=>a+exMins(t),0)/5)*5));
 const desc=ts.map(t=>{const nb=exNbById(t.nb),r=nb?exRange(nb,t.pids):'';return `• ${exTaskTitle(t)} – ${exById(t.ex).sub}${nb?` (${nb.title}${r?', '+r:''})`:''}`;}).join('\n');
-L.push('BEGIN:VEVENT','UID:lernen-'+ymd(d)+'@noodgotes','DTSTAMP:'+stamp,'SUMMARY:'+exEsc('Lernen: '+exs.map(e=>e.sub).join(', ')),'DTSTART:'+ymd(d)+'T'+o.lt.replace(':','')+'00','DURATION:PT'+mins+'M','DESCRIPTION:'+exEsc(exSum(ts)+'\n\n'+desc),'CATEGORIES:Lernen');
-if(o.alarm)L.push(...al('-PT5M','Lernzeit: '+exSum(ts)));L.push('END:VEVENT');}}
+out.push({id:'lernen-'+exIso(d),day:d,time:o.lt,dur:mins,title:'Lernen: '+exs.map(e=>e.sub).join(', '),desc:exSum(ts)+'\n\n'+desc,cat:'Lernen',rem:o.alarm?[5]:[]});}}
+return out;}
+function exDur(m){const d=Math.floor(m/1440),h=Math.floor(m%1440/60),n=m%60;return '-P'+(d?d+'D':'')+(h||n||!d?'T'+(h?h+'H':'')+(n||(!h&&!d)?n+'M':''):'');}
+function exIcs(o){const ymd=n=>exIso(n).replace(/-/g,''),stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
+const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NoodGotes//Lernplan//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:NoodGotes Lernplan'];
+for(const x of exEvents(o)){L.push('BEGIN:VEVENT','UID:'+x.id+'@noodgotes','DTSTAMP:'+stamp,'SUMMARY:'+exEsc(x.title));
+if(x.time)L.push('DTSTART:'+ymd(x.day)+'T'+x.time.replace(':','')+'00','DURATION:PT'+x.dur+'M');else L.push('DTSTART;VALUE=DATE:'+ymd(x.day),'DTEND;VALUE=DATE:'+ymd(x.day+1));
+L.push('DESCRIPTION:'+exEsc(x.desc),'CATEGORIES:'+x.cat);for(const r of x.rem)L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+exEsc(x.cat==='Lernen'?'Lernzeit: '+x.title.replace(/^Lernen: /,''):(r>=9000?'In einer Woche: ':'Morgen: ')+x.title),'TRIGGER:'+exDur(r),'END:VALARM');L.push('END:VEVENT');}
 L.push('END:VCALENDAR');return L.map(exFold).join('\r\n')+'\r\n';}
-async function exExportDlg(){await exLoad();const ups=exUps();if(!ups.length){toast('Trag zuerst eine Prüfung ein.',2200);return;}const st=EX.d.set;
-const study=mk('input',{type:'checkbox',checked:true}),alarm=mk('input',{type:'checkbox',checked:true}),lt=mk('input',{class:'inp ex-time',type:'time',value:st.lt,'aria-label':'Lernzeit'});
-study.onchange=()=>{lt.disabled=alarm.disabled=!study.checked;};
+async function exFileDlg(){await exLoad();const ups=exUps();if(!ups.length){toast('Trag zuerst eine Prüfung ein.',2200);return;}const st=EX.d.set;
+const study=mk('input',{type:'checkbox',checked:true});
 const body=mk('div',{class:'ex-form'},mk('p',{text:`Die Datei enthält ${ups.length===1?'deine Prüfung':'deine '+ups.length+' Prüfungen'} mit Erinnerung eine Woche und einen Tag vorher.`}),
-mk('label',{class:'ex-chk'},study,mk('span',{},mk('b',{text:'Lerntermine mit eintragen'}),mk('small',{text:'Ein Termin pro Lerntag mit allem, was an dem Tag dran ist.'}))),
-mk('div',{class:'ex-inl ex-ind'},mk('span',{text:'Lernzeit'}),lt,mk('span',{text:'Uhr'})),
-mk('label',{class:'ex-chk'},alarm,mk('span',{},mk('b',{text:'Erinnerung zur Lernzeit'}),mk('small',{text:'Dein Kalender meldet sich 5 Minuten vorher.'}))),
-mk('p',{class:'ex-mut ex-small',text:'Danach die Datei öffnen – dein Kalender (z. B. Outlook) übernimmt die Termine. Google Kalender: Einstellungen → Importieren & exportieren. Die Lerntermine sind eine Momentaufnahme; wenn sich viel ändert, exportiere einfach neu.'}));
-if(!await dialog({title:'In Kalender exportieren',body,ok:'Datei speichern'}))return;if(exHM(lt.value)&&lt.value!==st.lt){st.lt=lt.value;exSave();}
-await saveFile('NoodGotes-Lernplan.ics',new Blob([exIcs({study:study.checked,alarm:alarm.checked,lt:st.lt})],{type:'text/calendar'}));}
+mk('label',{class:'ex-chk'},study,mk('span',{},mk('b',{text:'Lerntermine mit eintragen'}),mk('small',{text:`Ein Termin pro Lerntag um ${st.lt.replace(':','.')} Uhr mit allem, was an dem Tag dran ist.`}))),
+mk('p',{class:'ex-mut ex-small',text:'Die Datei ist eine Momentaufnahme: Änderungen kommen nur mit, wenn du neu exportierst. Automatisch geht es mit „Google Kalender verbinden“.'}));
+if(!await dialog({title:'Als Kalenderdatei speichern',body,ok:'Datei speichern'}))return;
+await saveFile('NoodGotes-Lernplan.ics',new Blob([exIcs({study:study.checked,alarm:st.la,lt:st.lt})],{type:'text/calendar'}));}
+/* Google Calendar link: a tiny Apps Script in the user's own Google account receives the plan and keeps the
+   calendar "NoodGotes Lernplan" in step. NoodGotes only knows the script's address and a random key. */
+const GC={c:null,t:0,busy:false,again:false,ls:new Set()};
+const GC_RE=/^https:\/\/script\.google\.com\/(a\/[\w.-]+\/)?macros\/s\/[\w-]{20,}\/exec$/;
+const gcKey=()=>{const a=new Uint8Array(18);crypto.getRandomValues(a);return[...a].map(x=>x.toString(16).padStart(2,'0')).join('');};
+async function gcLoad(){if(GC.c)return GC.c;let c=null;try{c=await Store.get('gcal');}catch(e){}
+GC.c={url:c&&GC_RE.test(c.url||'')?c.url:'',key:c&&/^[0-9a-f]{36}$/.test(c.key||'')?c.key:gcKey(),last:c&&c.last||'',at:c&&+c.at||0,n:c&&c.n|0,err:c&&typeof c.err==='string'?c.err:'',name:c&&c.name||''};if(!c)gcSave();return GC.c;}
+function gcSave(){if(GC.c)try{Store.put('gcal',GC.c);}catch(e){}}
+const gcOn=()=>!!(STANDALONE&&GC.c&&GC.c.url);
+function gcHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(36);}
+function gcEvents(){return exEvents({study:true,alarm:EX.d.set.la,lt:EX.d.set.lt}).map(x=>{const allDay=!x.time,a=allDay?exAt(x.day,'12:00'):exAt(x.day,x.time),r={id:x.id,title:x.title,allDay,start:exIsoT(a),end:allDay?'':exIsoT(exAt(x.day,x.time,x.dur)),desc:x.desc,rem:x.rem};r.h=gcHash(JSON.stringify([r.title,r.allDay,r.start,r.end,r.desc,r.rem]));return r;});}
+function gcQueue(){if(!gcOn()||!EX.d)return;clearTimeout(GC.t);GC.t=setTimeout(()=>gcSync(false),3500);}
+function gcPaint(){for(const f of GC.ls)try{f();}catch(e){}}
+async function gcPost(url,body){let r;try{r=await fetch(url,{method:'POST',body,redirect:'follow',cache:'no-store'});}catch(e){await fetch(url,{method:'POST',body,mode:'no-cors',cache:'no-store'});return{ok:true,blind:true};}
+const t=await r.text();try{return JSON.parse(t);}catch(e){return{ok:false,err:/<html|<!doctype/i.test(t)?'login':'antwort'};}}
+async function gcSync(force,url){await exLoad();await gcLoad();url=url||GC.c.url;if(!STANDALONE||!url)return{ok:false,err:'aus'};if(GC.busy){GC.again=true;return{ok:false,err:'busy'};}
+const ev=gcEvents(),h=gcHash(url+JSON.stringify(ev.map(x=>x.id+x.h)));if(!force&&h===GC.c.last)return{ok:true,same:true};
+if(navigator.onLine===false){GC.c.err='offline';gcPaint();return{ok:false,err:'offline'};}
+GC.busy=true;gcPaint();const t0=exNow();let res;
+try{res=await gcPost(url,JSON.stringify({key:GC.c.key,v:1,from:exIsoT(exAt(t0,'00:00')),to:exIsoT(exAt(t0+400,'00:00')),events:ev}));}catch(e){res={ok:false,err:'netz'};}
+GC.busy=false;if(res.ok){GC.c.last=h;GC.c.at=Date.now();GC.c.n=ev.length;GC.c.err='';if(res.name)GC.c.name=res.name;}else GC.c.err=res.err||'fehler';gcSave();gcPaint();
+if(GC.again){GC.again=false;gcQueue();}return res;}
+const gcErrTxt=e=>({key:'Der Schlüssel passt nicht zum Skript. Kopiere den Code neu und ersetze ihn im Skript, dann erneut bereitstellen.',login:'Google will eine Anmeldung sehen. Stell bei der Bereitstellung „Zugriff: Jeder“ ein (nicht „Jeder mit Google-Konto“).',offline:'Gerade offline – sobald du wieder online bist, gleicht NoodGotes ab.',netz:'Google war nicht erreichbar. Prüf die Adresse und deine Internetverbindung.',antwort:'Unerwartete Antwort von Google. Ist das die Web-App-URL, die auf /exec endet?',json:'Das Skript konnte die Daten nicht lesen. Kopiere den Code neu ins Skript.'})[e]||'Abgleich fehlgeschlagen. Versuch es gleich nochmal.';
+const GS_CODE=k=>`// NoodGotes → Google Kalender
+// Trägt deinen NoodGotes-Lernplan in den Kalender „NoodGotes Lernplan“ ein.
+// Das Skript ändert nur diesen einen Kalender, den es beim ersten Mal selbst anlegt.
+const KEY = '${k}';
+const NAME = 'NoodGotes Lernplan';
+
+function doPost(e) {
+  var d;
+  try { d = JSON.parse(e.postData.contents); } catch (x) { return out({ ok: false, err: 'json' }); }
+  if (!d || d.key !== KEY) return out({ ok: false, err: 'key' });
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var cal = kalender(), seen = {}, made = 0, kept = 0, gone = 0;
+    cal.getEvents(new Date(d.from), new Date(d.to)).forEach(function (ev) {
+      var id = ev.getTag('ng');
+      if (!id) return;
+      if (seen[id]) { ev.deleteEvent(); gone++; } else seen[id] = ev;
+    });
+    (d.events || []).forEach(function (x) {
+      var ev = seen[x.id];
+      delete seen[x.id];
+      if (ev && ev.getTag('h') === x.h) { kept++; return; }
+      if (ev) ev.deleteEvent();
+      ev = x.allDay
+        ? cal.createAllDayEvent(x.title, new Date(x.start), { description: x.desc || '' })
+        : cal.createEvent(x.title, new Date(x.start), new Date(x.end), { description: x.desc || '' });
+      ev.removeAllReminders();
+      (x.rem || []).slice(0, 5).forEach(function (m) { ev.addPopupReminder(m); });
+      ev.setTag('ng', x.id);
+      ev.setTag('h', x.h);
+      made++;
+    });
+    Object.keys(seen).forEach(function (id) { seen[id].deleteEvent(); gone++; });
+    return out({ ok: true, made: made, kept: kept, gone: gone, name: cal.getName() });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function doGet() {
+  return out({ ok: true, app: 'NoodGotes' });
+}
+
+function kalender() {
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty('cal');
+  var cal = id ? CalendarApp.getCalendarById(id) : null;
+  if (!cal) {
+    cal = CalendarApp.createCalendar(NAME);
+    props.setProperty('cal', cal.getId());
+  }
+  return cal;
+}
+
+function out(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+`;
+async function exCopy(txt){try{await navigator.clipboard.writeText(txt);return true;}catch(e){}try{const ta=mk('textarea',{style:'position:fixed;opacity:0;left:-9999px'});ta.value=txt;document.body.append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok;}catch(e){return false;}}
+function gcAgo(t){if(!t)return '';const m=Math.round((Date.now()-t)/6e4);return m<1?'gerade eben':m<60?`vor ${m} Min.`:new Date(t).toLocaleString('de-DE',{weekday:'short',hour:'2-digit',minute:'2-digit'})+' Uhr';}
+async function exCalDlg(){await exLoad();await gcLoad();const st=EX.d.set;
+const lt=mk('input',{class:'inp ex-time',type:'time',value:st.lt,'aria-label':'Lernzeit'}),la=mk('input',{type:'checkbox',checked:st.la});
+const apply=()=>{let ch=false;if(exHM(lt.value)&&lt.value!==st.lt){st.lt=lt.value;ch=true;}if(la.checked!==st.la){st.la=la.checked;ch=true;}if(ch)exSave();};lt.onchange=apply;la.onchange=apply;
+const gbox=mk('section',{class:'gc-box'});
+const draw=()=>{const c=GC.c;gbox.replaceChildren();
+gbox.append(mk('div',{class:'gc-hd'},mk('span',{class:'gc-ico',html:icon('cal',22)}),mk('div',{},mk('b',{text:'Mit Google Kalender verbinden'}),mk('small',{text:'Automatisch: Jede Änderung im Lernplan landet von selbst in deinem Google Kalender – und damit auch auf dem Handy.'}))));
+if(!STANDALONE){gbox.append(mk('p',{class:'gc-note',text:'Das geht nur in der installierten App (NoodGotes auf dem Laptop). Hier in Claude kannst du den Plan nur als Datei speichern.'}));return;}
+if(c.url){const ok=!c.err,busy=GC.busy;
+gbox.append(mk('div',{class:'gc-st '+(busy?'busy':ok?'ok':'err')},mk('i'),mk('span',{text:busy?'Gleiche gerade ab …':ok?`Verbunden · Kalender „${c.name||'NoodGotes Lernplan'}“ · ${exPl(c.n,'Termin','Termine')} · ${gcAgo(c.at)}`:gcErrTxt(c.err)})),
+mk('div',{class:'gc-phone'},mk('b',{text:'Aufs iPhone holen (einmalig)'}),mk('ol',{},
+mk('li',{text:'iPhone: Einstellungen → Apps → Kalender → Kalender-Accounts → Account hinzufügen → Google. Mit demselben Google-Konto anmelden und „Kalender“ einschalten.'}),
+mk('li',{},mk('span',{text:'Hier am Laptop „NoodGotes Lernplan“ fürs iPhone freigeben – sonst zeigt das iPhone nur deinen Hauptkalender: '}),mk('button',{type:'button',class:'btn gc-sel',onclick:()=>window.open('https://calendar.google.com/calendar/syncselect','_blank','noopener')},'Kalender freigeben'),mk('span',{text:' → Haken bei „NoodGotes Lernplan“ → Speichern.'})),
+mk('li',{text:'Fertig: Die Termine erscheinen in der iPhone-Kalender-App, mit Erinnerung eine Woche und einen Tag vor jeder Prüfung.'})),
+mk('small',{class:'ex-mut',text:'Android: Die Google-Kalender-App zeigt den Kalender von selbst.'})),
+mk('div',{class:'gc-acts'},mk('button',{type:'button',class:'btn',disabled:busy,onclick:async()=>{const r=gcSync(true);draw();await r;draw();}},'Jetzt abgleichen'),
+mk('button',{type:'button',class:'btn',onclick:async()=>{if(!await dialog({title:'Verbindung trennen?',body:mk('p',{text:'Die kommenden Termine werden aus dem Kalender „NoodGotes Lernplan“ entfernt. Vergangene bleiben stehen. Das Skript in Google kannst du danach löschen.'}),ok:'Trennen',danger:true}))return;
+try{await gcPost(c.url,JSON.stringify({key:c.key,v:1,from:exIsoT(exAt(exNow(),'00:00')),to:exIsoT(exAt(exNow()+400,'00:00')),events:[]}));}catch(e){}Object.assign(c,{url:'',last:'',at:0,n:0,err:'',name:'',key:gcKey()});gcSave();draw();toast('Verbindung getrennt',1800);}},'Trennen')));return;}
+const urlI=mk('input',{class:'inp',type:'url',placeholder:'https://script.google.com/macros/s/…/exec',spellcheck:'false','aria-label':'Web-App-URL'}),err=mk('p',{class:'ex-err',role:'alert'});
+const step=(n,title,...kids)=>mk('li',{class:'gc-step'},mk('span',{class:'gc-n',text:String(n)}),mk('div',{},mk('b',{text:title}),...kids));
+const conn=mk('button',{type:'button',class:'btn pri',onclick:async()=>{const u=urlI.value.trim();err.textContent='';if(!GC_RE.test(u)){err.textContent='Das ist nicht die Web-App-URL. Sie beginnt mit https://script.google.com/macros/s/ und endet auf /exec.';urlI.focus();return;}
+conn.disabled=true;conn.textContent='Verbinde …';const r=await gcSync(true,u);conn.disabled=false;conn.textContent='Verbinden';if(r.ok){c.url=u;gcSave();toast(r.blind?'Verbunden – schau gleich in deinen Google Kalender.':`Verbunden – ${exPl(r.made+r.kept,'Termin','Termine')} im Google Kalender`,3200);draw();}else err.textContent=gcErrTxt(r.err);}},'Verbinden');
+gbox.append(mk('p',{class:'ex-mut ex-small',text:'Einmal einrichten, ca. 5 Minuten. Du brauchst ein Google-Konto (z. B. deine Gmail-Adresse). Danach holst du den Kalender in einem Schritt aufs iPhone.'}),
+mk('ol',{class:'gc-steps'},
+step(1,'Code kopieren',mk('small',{text:'Ein kleines Skript für dein Google-Konto. Es enthält einen geheimen Schlüssel nur für dich.'}),mk('button',{type:'button',class:'btn',onclick:async()=>{toast(await exCopy(GS_CODE(c.key))?'Code kopiert':'Kopieren ging nicht – bitte nochmal versuchen',1800);},html:icon('copy',17)+'<span>Code kopieren</span>'})),
+step(2,'Skript anlegen',mk('small',{text:'Öffne Google Apps Script, lösche den Beispielcode, füge deinen Code mit Strg+V ein und speichere mit Strg+S.'}),mk('button',{type:'button',class:'btn',onclick:()=>window.open('https://script.new','_blank','noopener')},'Google Apps Script öffnen')),
+step(3,'Als Web-App bereitstellen',mk('small',{text:'Oben rechts „Bereitstellen“ → „Neue Bereitstellung“ → beim Zahnrad „Web-App“. Ausführen als: „Ich“, Zugriff: „Jeder“ → „Bereitstellen“. Bei „Zugriff autorisieren“ dein Konto wählen. Google warnt dann „App nicht überprüft“ – das ist normal, weil das Skript von dir selbst stammt: „Erweitert“ → „Zu … wechseln“ → „Zulassen“.'})),
+step(4,'Adresse hier einfügen',mk('small',{text:'Kopiere die Web-App-URL (endet auf /exec) und füge sie hier ein.'}),mk('div',{class:'gc-url'},urlI,conn),err)));};
+GC.ls.add(draw);draw();
+const body=mk('div',{class:'ex-form gc-form'},gbox,
+mk('div',{class:'gc-row'},mk('span',{text:'Lernzeit im Kalender'}),lt,mk('span',{text:'Uhr'}),mk('label',{class:'gc-la'},la,mk('span',{text:'Erinnerung 5 Min. vorher'}))),
+mk('div',{class:'gc-file'},mk('span',{text:'Lieber einmalig als Datei?'}),mk('button',{type:'button',class:'btn',onclick:()=>exFileDlg()},'Als Datei speichern …')));
+await dialog({title:'Kalender',body,ok:'Fertig',cancel:null,wide:true,enterOk:false});GC.ls.delete(draw);apply();}
 /* ---------- reminders (Windows notifications while NoodGotes is open) ---------- */
 async function exShow(m){const o={body:m.body,tag:m.tag,data:{nood:'lernplan'}};if(STANDALONE)o.icon='icons/icon-192.png';
 try{if(navigator.serviceWorker&&navigator.serviceWorker.controller){const r=await navigator.serviceWorker.ready;if(r&&r.showNotification){await r.showNotification(m.title,o);return;}}}catch(e){}
@@ -3785,8 +3920,8 @@ const msgs=[];for(const e of exUps()){const ed=exDnIso(e.date),d=ed-t0;for(const
 msgs.push({tag:'ex-'+e.id,title:(k===0?'Heute: ':k===1?'Morgen: ':'In einer Woche: ')+exName(e),body:k===0?(e.time?`Um ${exTimeTxt(e)} – viel Erfolg!`:'Viel Erfolg!'):k===1?`${e.time?'Um '+exTimeTxt(e)+'. ':''}Heute noch einmal alles durchgehen.`:`${exDay(ed)}${e.time?' um '+exTimeTxt(e):''}${inf.total?` · ${inf.learned} von ${inf.total} Folien gelernt`:''}`});}}
 if(!D.sent['d:'+t0]){D.sent['d:'+t0]=1;const open=exSnap().tasks.filter(t=>!t.done);if(open.length){const nx=exUps().find(e=>exDnIso(e.date)>t0);msgs.push({tag:'ex-heute',title:'Heute lernen',body:`${exSum(open)} – ca. ${exFmtMin(open.reduce((a,t)=>a+exMins(t),0))}`+(nx?` · ${exName(nx)} ${exRel(exDnIso(nx.date),t0)}`:'')});}}
 if(!msgs.length)return;exSave();for(const m of msgs)await exShow(m);}
-function exTick(){if(!EX.d)return;const t0=exNow();if(EX.day!==t0){EX.day=t0;if(S.view==='lib')renderLib();if(EX.ui)EX.ui.render();exSesBar();}exNotify();}
-async function exInit(){await exLoad();EX.day=exNow();if(S.view==='lib')renderLib();clearInterval(EX.tick);EX.tick=setInterval(exTick,30000);setTimeout(exTick,4000);
+function exTick(){if(!EX.d)return;const t0=exNow();if(EX.day!==t0){EX.day=t0;if(S.view==='lib')renderLib();if(EX.ui)EX.ui.render();exSesBar();gcQueue();}exNotify();}
+async function exInit(){await exLoad();await gcLoad();EX.day=exNow();addEventListener('online',gcQueue);gcQueue();if(S.view==='lib')renderLib();clearInterval(EX.tick);EX.tick=setInterval(exTick,30000);setTimeout(exTick,4000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')exTick();});
 if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.nood==='lernplan'){if(S.view==='ed')closeNb();exOpen('heute');}});
 if(location.hash==='#lernplan'){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}let n=0;const go=()=>{if(S.libLoaded)exOpen('heute');else if(n++<60)setTimeout(go,250);};go();}}
