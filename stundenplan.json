@@ -1,7 +1,7 @@
 {
  "v": 1,
  "src": "https://stundenplan.physiotherapieschule-cham.de/",
- "updated": "2026-12-09T02:38:12+00:00",
+ "updated": "2026-12-11T01:34:35+00:00",
  "weeks": [
   {
    "from": "2026-12-07",
@@ -409,8 +409,8 @@
          "l": "Markus Klein"
         },
         {
-         "s": "Anatomie",
-         "l": "Timo Tauer"
+         "s": "KL Innere Medizin",
+         "l": "Dr. Aukofer"
         },
         {
          "s": "Anatomie",
@@ -436,8 +436,8 @@
          "l": "Peter Bosl"
         },
         {
-         "s": "Anatomie",
-         "l": "Timo Tauer"
+         "s": "KL Innere Medizin",
+         "l": "Dr. Aukofer"
         },
         {
          "s": "KG Chir OK",
