@@ -624,7 +624,7 @@ html.eco *,html.eco *::before,html.eco *::after{animation-duration:.001s!importa
 <div id="toasts"></div>
 <input type="file" id="fPdf" accept="application/pdf,.pdf" multiple hidden>
 <input type="file" id="fImg" accept="image/*" multiple hidden>
-<input type="file" id="fBak" accept="application/json,.json" hidden>
+<input type="file" id="fBak" accept=".noodgotes,application/json,.json" hidden>
 <script>window.NOOD={standalone:true,pdfjs:'lib/',pdflib:'lib/pdf-lib.min.js'};</script>
 <script>
 {
@@ -713,25 +713,27 @@ function swRow(colors,cur,fn,names){const w=mk('div',{class:'row'});colors.forEa
 function askText(title,label,value,okText='Speichern'){const inp=mk('input',{class:'inp',value,maxlength:'120','aria-label':label});return dialog({title,body:fld(label,inp),ok:okText,focus:inp}).then(ok=>ok?inp.value.trim():null);}
 
 /* ---------- storage ---------- */
-const Store=(()=>{const DEL={};let mode='memory',col=null,idb=null;const mem=new Map(),pend=new Map(),busy=new Set(),ls=[];
+const Store=(()=>{const DEL={};let mode='memory',col=null,idb=null;const mem=new Map(),pend=new Map(),fly=new Map(),busy=new Set(),ls=[];
 const st=()=>ls.forEach(f=>f(busy.size>0||pend.size>0));
 const clone=v=>structuredClone(v);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function idbOpen(){return new Promise((res,rej)=>{let r;try{r=indexedDB.open('blattwerk',1);}catch(e){rej(e);return;}r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('blocked'));});}
-function idbDo(m,key,val){return new Promise((res,rej)=>{const tx=idb.transaction('kv',m==='get'?'readonly':'readwrite');const os=tx.objectStore('kv');const r=m==='get'?os.get(key):m==='put'?os.put(val,key):os.delete(key);r.onsuccess=()=>res(m==='get'?(r.result===undefined?null:r.result):undefined);r.onerror=()=>rej(r.error);});}
+/* a write only counts once its transaction has committed – a full disk aborts it at that point */
+function idbDo(m,key,val){return new Promise((res,rej)=>{const tx=idb.transaction('kv',m==='get'?'readonly':'readwrite');const os=tx.objectStore('kv');const r=m==='get'?os.get(key):m==='put'?os.put(val,key):os.delete(key);
+if(m==='get'){r.onsuccess=()=>res(r.result===undefined?null:r.result);r.onerror=()=>rej(r.error);}else{tx.oncomplete=()=>res();tx.onabort=tx.onerror=e=>{if(e&&e.preventDefault)e.preventDefault();rej(tx.error||r.error||new Error('write failed'));};}});}
 async function retry(fn){try{return await fn();}catch(e){if(e&&(e.code==='unavailable'||e.code==='resource_exhausted')){await sleep((e.code==='unavailable'?400:900)+Math.random()*700);return fn();}throw e;}}
 let ractive=0;const rq=[];async function rgate(){if(ractive>=6)await new Promise(r=>rq.push(r));ractive++;}function rungate(){ractive--;const n=rq.shift();if(n)n();}
 async function init(){const[db,user]=await Promise.all([cu('db'),cu('user')]);let id=null;try{id=user&&typeof user.id==='function'?await user.id():null;}catch(e){}
 if(db&&id){try{col=db.collection('data/users/'+id);mode='cloud';return mode;}catch(e){console.warn(e);}}
 try{idb=await idbOpen();await idbDo('get','__probe');mode='local';}catch(e){mode='memory';}return mode;}
-async function get(key){if(mode==='cloud'){await rgate();let s;try{s=await retry(()=>col.doc(key).get());}finally{rungate();}return s.exists?clone(s.data()):null;}if(mode==='local')return idbDo('get',key);return mem.has(key)?clone(mem.get(key)):null;}
+async function get(key){const w=pend.has(key)?pend.get(key):fly.has(key)?fly.get(key):undefined;if(w!==undefined)return w===DEL?null:clone(w);if(mode==='cloud'){await rgate();let s;try{s=await retry(()=>col.doc(key).get());}finally{rungate();}return s.exists?clone(s.data()):null;}if(mode==='local')return idbDo('get',key);return mem.has(key)?clone(mem.get(key)):null;}
 let active=0;const waitQ=[];
 async function gate(){if(active>=4)await new Promise(r=>waitQ.push(r));active++;}
 function ungate(){active--;const n=waitQ.shift();if(n)n();}
 async function write0(key,v){if(mode==='cloud'){const d=col.doc(key);return retry(()=>v===DEL?d.delete():d.set(v));}if(mode==='local')return idbDo(v===DEL?'del':'put',key,v===DEL?undefined:v);if(v===DEL)mem.delete(key);else mem.set(key,clone(v));}
 async function write(key,v){await gate();try{return await write0(key,v);}finally{ungate();}}
-let lastErr=0;function report(e,key){console.warn('save',key,e);if(Date.now()-lastErr<4000)return;lastErr=Date.now();const c=e&&e.code;toast(c==='quota_exceeded'?'Dein Speicher ist voll. Lösche alte Notizbücher, um weiterzuschreiben.':c==='invalid_argument'?'Diese Seite ist zu groß zum Speichern. Verteile den Inhalt auf mehrere Seiten.':c==='revoked'?'Der Zugriff auf deinen Speicher wurde beendet.':'Speichern fehlgeschlagen. Beim nächsten Ändern wird es erneut versucht.',4200);}
-async function pump(key){if(busy.has(key))return;busy.add(key);st();try{while(pend.has(key)){const v=pend.get(key);pend.delete(key);try{await write(key,v);}catch(e){report(e,key);}}}finally{busy.delete(key);st();}}
+let lastErr=0;function report(e,key){console.warn('save',key,e);if(Date.now()-lastErr<4000)return;lastErr=Date.now();const c=e&&(e.name==='QuotaExceededError'?'quota_exceeded':e.code);toast(c==='quota_exceeded'?'Dein Speicher ist voll. Lösche alte Notizbücher, um weiterzuschreiben.':c==='invalid_argument'?'Diese Seite ist zu groß zum Speichern. Verteile den Inhalt auf mehrere Seiten.':c==='revoked'?'Der Zugriff auf deinen Speicher wurde beendet.':'Speichern fehlgeschlagen. Beim nächsten Ändern wird es erneut versucht.',4200);}
+async function pump(key){if(busy.has(key))return;busy.add(key);st();try{while(pend.has(key)){const v=pend.get(key);pend.delete(key);fly.set(key,v);try{await write(key,v);}catch(e){report(e,key);}finally{if(fly.get(key)===v)fly.delete(key);}}}finally{busy.delete(key);st();}}
 return{init,get,put:(k,v)=>{pend.set(k,v);pump(k);},del:k=>{pend.set(k,DEL);pump(k);},putNow:async(k,v)=>{pend.delete(k);await write(k,v);},
 busy:k=>busy.has(k)||pend.has(k),dirty:()=>busy.size>0||pend.size>0,onStatus:f=>ls.push(f),get mode(){return mode;},get col(){return col;}};})();
 
@@ -746,7 +748,7 @@ let pdflibP=null;
 function pdflib(){return pdflibP||(pdflibP=loadScript(NOOD.pdflib?new URL(NOOD.pdflib,location.href).href:'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js').then(()=>{if(!window.PDFLib)throw new Error('Ein PDF-Werkzeug konnte nicht geladen werden.');return window.PDFLib;}).catch(e=>{pdflibP=null;throw e;}));}
 const MB=v=>(v/1048576).toLocaleString('de-DE',{maximumFractionDigits:v<1048576*10?1:0})+' MB';
 async function storeBin(buf,type){if(Store.mode==='cloud'){const a=await cu('assets');if(!a)throw new Error('Zum Hochladen von Dateien fehlt hier die Berechtigung.');try{const r=await a.upload(new Blob([buf],{type}),{type});return 'a:'+r.id;}catch(e){throw new Error(e&&e.code==='too_large'?'Ein Teil der Datei ist zu groß zum Hochladen.':e&&e.code==='quota_or_state'?'Der Speicherplatz für Dateien ist voll. Lösche alte PDFs, um Platz zu schaffen.':e&&e.code==='rate_limited'?'Zu viele Uploads auf einmal – versuch es gleich nochmal.':'Hochladen fehlgeschlagen.');}}
-const key='bin'+uid();await Store.putNow(key,{b:buf});return 'l:'+key;}
+const key='bin'+uid();try{await Store.putNow(key,{b:buf});}catch(e){throw new Error(e&&e.name==='QuotaExceededError'?'Der Speicher auf diesem Gerät ist voll. Lösche alte PDFs oder schaff Platz auf der Festplatte.':'Die Datei konnte nicht gespeichert werden.');}return 'l:'+key;}
 async function loadBin(src){if(src.startsWith('a:')){const id=src.slice(2);if(!okId(id))throw new Error('bad');const r=await fetch('/_blob/'+id);if(!r.ok)throw new Error('missing');return r.arrayBuffer();}if(src.startsWith('l:')){const d=await Store.get(src.slice(2));if(!d||!d.b)throw new Error('missing');return d.b;}throw new Error('bad');}
 async function dropSrc(src){if(S.lib.notebooks.some(n=>n.srcs.includes(src)||n.pdf===src))return;if(src.startsWith('a:')){const a=await cu('assets');if(a)a.delete(src.slice(2)).catch(()=>{});}else if(src.startsWith('l:'))Store.del(src.slice(2));}
 const PDFS=new Map();
@@ -984,18 +986,34 @@ function fname(t){return String(t).replace(/[\\/:*?"<>|]+/g,'').trim().slice(0,8
 function toB64(buf){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(r.error);r.readAsDataURL(new Blob([buf]));});}
 function fromB64(str){const bin=atob(str);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a.buffer;}
 function mimeOf(b){const a=new Uint8Array(b,0,Math.min(12,b.byteLength));if(a[0]===255&&a[1]===216)return 'image/jpeg';if(a[0]===137&&a[1]===80)return 'image/png';if(a[0]===71&&a[1]===73)return 'image/gif';if(a[8]===87&&a[9]===69)return 'image/webp';return null;}
-async function exportBackup(){flushAll();const t=toast('Sicherung wird erstellt…',0);try{const out={app:'NoodGotes',kind:'backup',v:1,created:Date.now(),folders:S.lib.folders,notebooks:[],pages:{},bins:{},thumbs:{}};const srcs=new Set(),add=x=>{if(typeof x==='string'&&(x.startsWith('a:')||x.startsWith('l:')))srcs.add(x);};
+/* backup file v2: a short text header, the description as JSON and then the PDFs and pictures as raw bytes.
+   No base64 and no single giant string, so large libraries fit (v1 JSON backups can still be read). */
+const BAK2='NOODGOTES-SICHERUNG 2\n';
+const fmtSize=n=>n>=1e9?(n/1e9).toFixed(1).replace('.',',')+' GB':Math.max(1,Math.round(n/1e6))+' MB';
+function bakErr(e){const n=e&&e.name,m=String(e&&e.message||'');if(n==='QuotaExceededError'||/space|quota|disk/i.test(m))return 'Die Sicherung ist fehlgeschlagen: Auf dem Laufwerk ist nicht genug Platz frei.';if(n==='NotAllowedError')return 'Die Sicherung ist fehlgeschlagen: Der Ordner darf nicht beschrieben werden. Wähle einen anderen Speicherort.';return 'Die Sicherung ist fehlgeschlagen'+(m?` (${m.slice(0,80)})`:'')+'.';}
+async function exportBackup(){flushAll();if(!STANDALONE&&navigator.onLine===false){toast('Ohne Internet kann die Claude-Version keine Sicherung machen. Offline geht das in der installierten App.',5200);return;}
+const name=`NoodGotes-Sicherung-${new Date().toISOString().slice(0,10)}.noodgotes`;let fh=null;
+if(STANDALONE&&typeof window.showSaveFilePicker==='function'){try{fh=await window.showSaveFilePicker({suggestedName:name,types:[{description:'NoodGotes-Sicherung',accept:{'application/octet-stream':['.noodgotes']}}]});}catch(e){if(e&&e.name==='AbortError')return;fh=null;}}
+const t=toast('Sicherung wird erstellt…',0);try{const out={app:'NoodGotes',kind:'backup',v:2,created:Date.now(),folders:S.lib.folders,notebooks:[],pages:{},bins:{},thumbs:{}};const srcs=new Set(),add=x=>{if(typeof x==='string'&&(x.startsWith('a:')||x.startsWith('l:')))srcs.add(x);};
 for(const n of S.lib.notebooks){out.notebooks.push(cp(n,{pages:n.pages.map(e=>e.slice(0,3))}));for(const q of n.pdfs){add(q.s);add(q.img);}let i=0;
 for(const e of n.pages){if(++i%25===0)t.set(`Sicherung · „${n.title}“ · Seite ${i} von ${n.pages.length}`);const r=pdfPart(n,e[0]),c=S.pages.get(e[0]);if(r&&n.v>=2&&!e[3]&&!(c&&(c._saved||c.items.length)))continue;const pg=await loadPage(n,e);if(r&&!pg._saved&&!pg.items.length)continue;
 out.pages[pg.id]={w:pg.w,h:pg.h,paper:pg.paper,bg:pg.bg||null,it:pg.items.map(it=>it._e||(it._e=encItem(it)))};if(pg.bg){add(pg.bg.src);add(pg.bg.img);}for(const it of pg.items)if(it.k==='i')add(it.src);}
 if(n.pdf){const th=THUMB.get(n.id)||((await Store.get('th_'+n.id).catch(()=>null))||{}).d;if(typeof th==='string')out.thumbs[n.id]=th;}}
-let k=0;for(const x of srcs){t.set(`Sicherung · Datei ${++k} von ${srcs.size}`);try{out.bins[x]=await toB64(await loadBin(x));}catch(e){console.warn('bin',x,e);}}
-out.decks=await backupDecks();out.todo=await tdLoad();out.exams=await exLoad();t.set('Sicherung wird gespeichert…');const blob=new Blob([JSON.stringify(out)],{type:'application/json'});t.close();await saveFile(`NoodGotes-Sicherung-${new Date().toISOString().slice(0,10)}.json`,blob);}catch(e){console.warn(e);t.close();toast('Die Sicherung ist fehlgeschlagen.',4200);}}
-async function importBackup(file){const t=toast('Sicherung wird eingelesen…',0);try{let d;try{d=JSON.parse(await file.text());}catch(e){throw new Error('Diese Datei ist keine lesbare Sicherung.');}if(!d||d.app!=='NoodGotes'||d.kind!=='backup'||!Array.isArray(d.notebooks))throw new Error('Das ist keine NoodGotes-Sicherung.');
-const bins=d.bins&&typeof d.bins==='object'?d.bins:{},dp=d.pages&&typeof d.pages==='object'?d.pages:{},L=normLib({notebooks:d.notebooks,folders:d.folders}),fmap=new Map();for(const f of L.folders){let ex=S.lib.folders.find(x=>x.name===f.name);if(!ex){ex={id:uid(),name:f.name,created:f.created||Date.now()};S.lib.folders.push(ex);}fmap.set(f.id,ex.id);}for(const f of L.folders){const ex=fOf(fmap.get(f.id));if(ex&&ex.p===undefined)ex.p=f.p?fmap.get(f.p)||null:null;}
-const pdfMap=new Map(),imgMap=new Map(),bytesOf=x=>typeof bins[x]==='string'?fromB64(bins[x]):null;
-const imgSrc=async x=>{if(typeof x!=='string')return null;if(x.startsWith('data:'))return imgUrl(x)?x:null;if(imgMap.has(x))return imgMap.get(x);const b=bytesOf(x);let r=null;if(b){const type=mimeOf(b)||'image/jpeg';r=Store.mode==='cloud'?await storeBin(b,type):`data:${type};base64,${bins[x]}`;}imgMap.set(x,r);return r;};
-const pdfSrc=async x=>{if(pdfMap.has(x))return pdfMap.get(x);const b=bytesOf(x);let parts=[];if(b){if(Store.mode!=='cloud'||b.byteLength<=MAXUP)parts=[{s:await storeBin(b,'application/pdf'),a:0,c:1e6}];else{let doc=null;parts=await splitUpload(b,null,async()=>doc||(doc=await(await pdfjs()).getDocument({data:new Uint8Array(b.slice(0)),isEvalSupported:false}).promise),t);}}pdfMap.set(x,parts);return parts;};
+let k=0,off=0,miss=0;const parts=[];for(const x of srcs){t.set(`Sicherung · Datei ${++k} von ${srcs.size}`);try{const b=await loadBin(x),bl=b instanceof Blob?b:new Blob([b]);out.bins[x]={o:off,n:bl.size};parts.push(bl);off+=bl.size;}catch(e){miss++;console.warn('bin',x,e);}}
+if(miss&&!STANDALONE){t.close();toast(`${miss===1?'Eine Datei konnte':miss+' Dateien konnten'} nicht geladen werden – prüf deine Internetverbindung und versuch es nochmal.`,5200);return;}
+out.decks=await backupDecks();out.todo=await tdLoad();out.exams=await exLoad();t.set('Sicherung wird gespeichert…');const meta=new Blob([JSON.stringify(out)]),blob=new Blob([BAK2+meta.size+'\n',meta,...parts],{type:'application/octet-stream'});
+const mt=miss?` · ${miss===1?'1 Datei fehlte':miss+' Dateien fehlten'}`:'';
+if(fh){const w=await fh.createWritable();try{await w.write(blob);await w.close();}catch(e){try{await w.abort();}catch(x){}throw e;}t.close();toast(`Sicherung gespeichert · ${fmtSize(blob.size)}`+mt,miss?5200:3600);}
+else{t.close();await saveFile(name,blob);if(miss)toast(`Sicherung erstellt${mt}.`,5200);}}catch(e){console.warn(e);t.close();toast(bakErr(e),5600);}}
+async function readBak(file){const head=await file.slice(0,96).text();
+if(head.startsWith(BAK2)){const a=BAK2.length,nl=head.indexOf('\n',a),len=parseInt(head.slice(a,nl),10);if(nl<0||!(len>0))throw new Error('Diese Sicherung ist beschädigt.');const s0=nl+1,base=s0+len;let d;try{d=JSON.parse(await file.slice(s0,base).text());}catch(e){throw new Error('Diese Sicherung ist beschädigt.');}
+const idx=d&&d.bins&&typeof d.bins==='object'?d.bins:{};return{d,bin:async x=>{const r=idx[x];if(!r||!Number.isFinite(r.o)||!Number.isFinite(r.n)||r.o<0||base+r.o+r.n>file.size)return null;return file.slice(base+r.o,base+r.o+r.n).arrayBuffer();}};}
+if(file.size>480e6)throw new Error('Diese Datei ist zu groß für eine alte Sicherung.');let d;try{d=JSON.parse(await file.text());}catch(e){throw new Error('Diese Datei ist keine lesbare Sicherung.');}const bins=d&&d.bins&&typeof d.bins==='object'?d.bins:{};return{d,bin:async x=>typeof bins[x]==='string'?fromB64(bins[x]):null};}
+async function importBackup(file){const t=toast('Sicherung wird eingelesen…',0);try{const B=await readBak(file),d=B.d;if(!d||d.app!=='NoodGotes'||d.kind!=='backup'||!Array.isArray(d.notebooks))throw new Error('Das ist keine NoodGotes-Sicherung.');
+const dp=d.pages&&typeof d.pages==='object'?d.pages:{},L=normLib({notebooks:d.notebooks,folders:d.folders}),fmap=new Map();for(const f of L.folders){let ex=S.lib.folders.find(x=>x.name===f.name);if(!ex){ex={id:uid(),name:f.name,created:f.created||Date.now()};S.lib.folders.push(ex);}fmap.set(f.id,ex.id);}for(const f of L.folders){const ex=fOf(fmap.get(f.id));if(ex&&ex.p===undefined)ex.p=f.p?fmap.get(f.p)||null:null;}
+const pdfMap=new Map(),imgMap=new Map(),bytesOf=x=>typeof x==='string'?B.bin(x):null;
+const imgSrc=async x=>{if(typeof x!=='string')return null;if(x.startsWith('data:'))return imgUrl(x)?x:null;if(imgMap.has(x))return imgMap.get(x);const b=await bytesOf(x);let r=null;if(b){const type=mimeOf(b)||'image/jpeg';r=Store.mode==='cloud'?await storeBin(b,type):`data:${type};base64,${await toB64(b)}`;}imgMap.set(x,r);return r;};
+const pdfSrc=async x=>{if(pdfMap.has(x))return pdfMap.get(x);const b=await bytesOf(x);let parts=[];if(b){if(Store.mode!=='cloud'||b.byteLength<=MAXUP)parts=[{s:await storeBin(b,'application/pdf'),a:0,c:1e6}];else{let doc=null;parts=await splitUpload(b,null,async()=>doc||(doc=await(await pdfjs()).getDocument({data:new Uint8Array(b.slice(0)),isEvalSupported:false}).promise),t);}}pdfMap.set(x,parts);return parts;};
 let cnt=0;const exMap=new Map();for(const n of L.notebooks){t.set(`Importiere „${n.title}“ (${++cnt} von ${L.notebooks.length})…`);const id=uid(),km=new Map(),nk=k=>{if(!km.has(k))km.set(k,uid());return km.get(k);};const pdfs=[],srcs=[];
 for(const q of n.pdfs){if(q.img){const x=await imgSrc(q.img);if(x){pdfs.push({k:nk(q.k),img:x,a:q.a,c:1});srcs.push(x);}continue;}for(const r of await pdfSrc(q.s)){if(r.a>=q.c)continue;pdfs.push(r.img?{k:nk(q.k),img:r.img,a:q.a+r.a,c:1}:{k:nk(q.k),s:r.s,a:q.a+r.a,c:Math.min(r.c,q.c-r.a)});srcs.push(r.s||r.img);}}
 const pages=[];let pi=0;for(const e of n.pages){if(++pi%25===0)t.set(`Importiere „${n.title}“ · Seite ${pi} von ${n.pages.length}`);const r=pdfPart(n,e[0]),pd=dp[e[0]],nid=r?`${nk(r.q.k)}-p${r.i}`:uid();if(!pd&&r){pages.push([nid,e[1],e[2]]);continue;}
