@@ -1,383 +1,8 @@
 {
  "v": 1,
  "src": "https://stundenplan.physiotherapieschule-cham.de/",
- "updated": "2026-12-11T20:54:58+00:00",
+ "updated": "2026-12-13T08:35:18+00:00",
  "weeks": [
-  {
-   "from": "2026-12-07",
-   "to": "2026-12-11",
-   "courses": [
-    {
-     "course": "OK 30",
-     "id": "OK30",
-     "days": [
-      "Montag",
-      "Dienstag",
-      "Mittwoch",
-      "Donnerstag",
-      "Freitag"
-     ],
-     "slots": [
-      {
-       "label": "08.15 bis 09.45",
-       "cells": [
-        {
-         "s": "Bewegungserziehung I",
-         "l": "Corinna Höpfl-Seebauer"
-        },
-        {
-         "s": "Physiologie",
-         "l": "Dr. Scheingraber"
-        },
-        {
-         "s": "KG Chir OK",
-         "l": "Petra Kienberger"
-        },
-        {
-         "s": "KL Gynäkologie",
-         "l": "Dr. Aukofer"
-        },
-        {
-         "s": "Bewegungserziehung I",
-         "l": "Corinna Höpfl-Seebauer"
-        }
-       ],
-       "t0": "08:15",
-       "t1": "09:45"
-      },
-      {
-       "label": "10.00 bis 11.30",
-       "cells": [
-        {
-         "s": "KG Gynäkologie",
-         "l": "Simone Bräu"
-        },
-        {
-         "s": "Physiologie",
-         "l": "Dr. Scheingraber"
-        },
-        {
-         "s": "KG Geriatrie",
-         "l": "Markus Klein"
-        },
-        {
-         "s": "KL Innere Medizin",
-         "l": "Dr. Aukofer"
-        },
-        {
-         "s": "Anatomie",
-         "l": "Timo Tauer"
-        }
-       ],
-       "t0": "10:00",
-       "t1": "11:30"
-      },
-      {
-       "label": "12.30 bis 14.00",
-       "cells": [
-        {
-         "s": "KG Pädiatrie OK",
-         "l": "Peter Bosl"
-        },
-        {
-         "s": "KG Chir OK",
-         "l": "Petra Kienberger"
-        },
-        {
-         "s": "Berufskunde",
-         "l": "Simone Baier"
-        },
-        {
-         "s": "KG Neurologie",
-         "l": "Kai Dombrofsky"
-        },
-        {
-         "s": "KG Innere Medizin",
-         "l": "Petra Kienberger"
-        }
-       ],
-       "t0": "12:30",
-       "t1": "14:00"
-      },
-      {
-       "label": "14.15 bis 15.45",
-       "cells": [
-        {
-         "s": "KG Pädiatrie OK",
-         "l": "Peter Bosl"
-        },
-        {
-         "s": "KG Orthopädie",
-         "l": "Georg Hüsch"
-        },
-        {
-         "s": "KG Innere Medizin",
-         "l": "Petra Kienberger"
-        },
-        {
-         "s": "KG Neurologie",
-         "l": "Kai Dombrofsky"
-        },
-        {
-         "s": "Berufskunde",
-         "l": "Simone Baier"
-        }
-       ],
-       "t0": "14:15",
-       "t1": "15:45"
-      },
-      {
-       "label": "16.00 bis 17.30",
-       "cells": [
-        null,
-        null,
-        null,
-        null,
-        null
-       ],
-       "t0": "16:00",
-       "t1": "17:30"
-      }
-     ]
-    },
-    {
-     "course": "MK 31",
-     "id": "MK31",
-     "days": [
-      "Montag",
-      "Dienstag",
-      "Mittwoch",
-      "Donnerstag",
-      "Freitag"
-     ],
-     "slots": [
-      {
-       "label": "08.15 bis 09.45",
-       "cells": [
-        {
-         "s": "KG Chirurgie",
-         "l": "Simone Bräu"
-        },
-        {
-         "s": "Praktikum",
-         "l": ""
-        },
-        {
-         "s": "Praktikum",
-         "l": ""
-        },
-        {
-         "s": "Praktikum",
-         "l": ""
-        },
-        {
-         "s": "Praktikum",
-         "l": ""
-        }
-       ],
-       "t0": "08:15",
-       "t1": "09:45"
-      },
-      {
-       "label": "10.00 bis 11.30",
-       "cells": [
-        {
-         "s": "Lymphdrainage",
-         "l": "Alois Kiefl"
-        },
-        null,
-        null,
-        null,
-        null
-       ],
-       "t0": "10:00",
-       "t1": "11:30"
-      },
-      {
-       "label": "12.30 bis 14.00",
-       "cells": [
-        {
-         "s": "SoFo Massage",
-         "l": "Markus Klein"
-        },
-        null,
-        null,
-        null,
-        null
-       ],
-       "t0": "12:30",
-       "t1": "14:00"
-      },
-      {
-       "label": "14.15 bis 15.45",
-       "cells": [
-        {
-         "s": "Präv/Reha",
-         "l": "Simone Baier"
-        },
-        null,
-        null,
-        null,
-        null
-       ],
-       "t0": "14:15",
-       "t1": "15:45"
-      },
-      {
-       "label": "16.00 bis 17.30",
-       "cells": [
-        null,
-        null,
-        null,
-        null,
-        null
-       ],
-       "t0": "16:00",
-       "t1": "17:30"
-      }
-     ]
-    },
-    {
-     "course": "UK 32",
-     "id": "UK32",
-     "days": [
-      "Montag",
-      "Dienstag",
-      "Mittwoch",
-      "Donnerstag",
-      "Freitag"
-     ],
-     "slots": [
-      {
-       "label": "08.15 bis 09.45",
-       "cells": [
-        {
-         "s": "PNF",
-         "l": "Markus Klein"
-        },
-        {
-         "s": "Physik + Biomechanik",
-         "l": "Ludwig Wenzl"
-        },
-        {
-         "s": "Trainings- und Bewegungslehre",
-         "l": "Stefan Jarosch"
-        },
-        {
-         "s": "KG Techniken",
-         "l": "Lisa Borowiak"
-        },
-        {
-         "s": "Anatomie",
-         "l": "Timo Tauer"
-        }
-       ],
-       "t0": "08:15",
-       "t1": "09:45"
-      },
-      {
-       "label": "10.00 bis 11.30",
-       "cells": [
-        {
-         "s": "Bewegungserziehung I",
-         "l": "Corinna Höpfl-Seebauer"
-        },
-        {
-         "s": "Physik + Biomechanik",
-         "l": "Ludwig Wenzl"
-        },
-        {
-         "s": "KG Innere Medizin",
-         "l": "Petra Kienberger"
-        },
-        {
-         "s": "Befund",
-         "l": "Peter Bosl"
-        },
-        {
-         "s": "KG Chirurgie",
-         "l": "Simone Bräu"
-        }
-       ],
-       "t0": "10:00",
-       "t1": "11:30"
-      },
-      {
-       "label": "12.30 bis 14.00",
-       "cells": [
-        {
-         "s": "Massage I",
-         "l": "Simone Baier"
-        },
-        {
-         "s": "Projekt UK",
-         "l": ""
-        },
-        {
-         "s": "Elektrotherapie",
-         "l": "praktische Prüfung"
-        },
-        {
-         "s": "Physiologie",
-         "l": "Dr. Scheingraber"
-        },
-        {
-         "s": "Elektrotherapie",
-         "l": "praktische Prüfung"
-        }
-       ],
-       "t0": "12:30",
-       "t1": "14:00"
-      },
-      {
-       "label": "14.15 bis 15.45",
-       "cells": [
-        {
-         "s": "Atemtherapie",
-         "l": "Markus Klein"
-        },
-        {
-         "s": "Projekt UK",
-         "l": ""
-        },
-        {
-         "s": "Elektrotherapie",
-         "l": "Sebastian Mayer"
-        },
-        {
-         "s": "Physiologie",
-         "l": "Dr. Scheingraber"
-        },
-        {
-         "s": "Elektrotherapie",
-         "l": "Sebastian Mayer"
-        }
-       ],
-       "t0": "14:15",
-       "t1": "15:45"
-      },
-      {
-       "label": "16.00 bis 17.30",
-       "cells": [
-        null,
-        null,
-        {
-         "s": "Elektrotherapie",
-         "l": "Sebastian Mayer"
-        },
-        null,
-        {
-         "s": "Elektrotherapie",
-         "l": "praktische Prüfung"
-        }
-       ],
-       "t0": "16:00",
-       "t1": "17:30"
-      }
-     ]
-    }
-   ]
-  },
   {
    "from": "2026-12-14",
    "to": "2026-12-18",
@@ -731,6 +356,339 @@
          "s": "H²O",
          "l": "Simone Baier"
         },
+        null,
+        null
+       ],
+       "t0": "16:00",
+       "t1": "17:30"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2026-12-21",
+   "to": "2026-12-25",
+   "courses": [
+    {
+     "course": "OK 30",
+     "id": "OK30",
+     "days": [
+      "Montag",
+      "Dienstag",
+      "Mittwoch",
+      "Donnerstag",
+      "Freitag"
+     ],
+     "slots": [
+      {
+       "label": "08.15 bis 09.45",
+       "cells": [
+        {
+         "s": "Bewegungserziehung I",
+         "l": "Corinna Höpfl-Seebauer"
+        },
+        {
+         "s": "Klassenleiterstunde",
+         "l": ""
+        },
+        {
+         "s": "KG Innere Medizin",
+         "l": "Onlineunterricht"
+        },
+        {
+         "s": "Ferien",
+         "l": ""
+        },
+        {
+         "s": "Ferien",
+         "l": ""
+        }
+       ],
+       "t0": "08:15",
+       "t1": "09:45"
+      },
+      {
+       "label": "10.00 bis 11.30",
+       "cells": [
+        {
+         "s": "Bewegungserziehung I",
+         "l": "Corinna Höpfl-Seebauer"
+        },
+        {
+         "s": "Weihnachtsfeier",
+         "l": ""
+        },
+        {
+         "s": "KG Neurologie",
+         "l": "Onlineunterricht"
+        },
+        null,
+        null
+       ],
+       "t0": "10:00",
+       "t1": "11:30"
+      },
+      {
+       "label": "12.30 bis 14.00",
+       "cells": [
+        {
+         "s": "Anatomie",
+         "l": "Timo Tauer"
+        },
+        {
+         "s": "Weihnachtsfeier",
+         "l": ""
+        },
+        {
+         "s": "KG Pädiatrie OK",
+         "l": "Onlineunterricht"
+        },
+        null,
+        null
+       ],
+       "t0": "12:30",
+       "t1": "14:00"
+      },
+      {
+       "label": "14.15 bis 15.45",
+       "cells": [
+        {
+         "s": "KG Geriatrie",
+         "l": "Markus Klein"
+        },
+        null,
+        {
+         "s": "KG Chirurgie",
+         "l": "Onlineunterricht"
+        },
+        null,
+        null
+       ],
+       "t0": "14:15",
+       "t1": "15:45"
+      },
+      {
+       "label": "16.00 bis 17.30",
+       "cells": [
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "t0": "16:00",
+       "t1": "17:30"
+      }
+     ]
+    },
+    {
+     "course": "MK 31",
+     "id": "MK31",
+     "days": [
+      "Montag",
+      "Dienstag",
+      "Mittwoch",
+      "Donnerstag",
+      "Freitag"
+     ],
+     "slots": [
+      {
+       "label": "08.15 bis 09.45",
+       "cells": [
+        null,
+        {
+         "s": "Klassenleiterstunde",
+         "l": ""
+        },
+        {
+         "s": "Unterrichtsprojekt",
+         "l": ""
+        },
+        {
+         "s": "Ferien",
+         "l": ""
+        },
+        {
+         "s": "Ferien",
+         "l": ""
+        }
+       ],
+       "t0": "08:15",
+       "t1": "09:45"
+      },
+      {
+       "label": "10.00 bis 11.30",
+       "cells": [
+        {
+         "s": "Anatomie",
+         "l": "Timo Tauer"
+        },
+        {
+         "s": "Weihnachtsfeier",
+         "l": ""
+        },
+        {
+         "s": "Unterrichtsprojekt",
+         "l": ""
+        },
+        null,
+        null
+       ],
+       "t0": "10:00",
+       "t1": "11:30"
+      },
+      {
+       "label": "12.30 bis 14.00",
+       "cells": [
+        {
+         "s": "Projekt Kochen AOK",
+         "l": ""
+        },
+        {
+         "s": "Weihnachtsfeier",
+         "l": ""
+        },
+        null,
+        null,
+        null
+       ],
+       "t0": "12:30",
+       "t1": "14:00"
+      },
+      {
+       "label": "14.15 bis 15.45",
+       "cells": [
+        {
+         "s": "Projekt Kochen AOK",
+         "l": ""
+        },
+        null,
+        null,
+        null,
+        null
+       ],
+       "t0": "14:15",
+       "t1": "15:45"
+      },
+      {
+       "label": "16.00 bis 17.30",
+       "cells": [
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "t0": "16:00",
+       "t1": "17:30"
+      }
+     ]
+    },
+    {
+     "course": "UK 32",
+     "id": "UK32",
+     "days": [
+      "Montag",
+      "Dienstag",
+      "Mittwoch",
+      "Donnerstag",
+      "Freitag"
+     ],
+     "slots": [
+      {
+       "label": "08.15 bis 09.45",
+       "cells": [
+        {
+         "s": "Projekt Kochen AOK",
+         "l": ""
+        },
+        {
+         "s": "Klassenleiterstunde",
+         "l": ""
+        },
+        {
+         "s": "Unterrichtsprojekt",
+         "l": ""
+        },
+        {
+         "s": "Ferien",
+         "l": ""
+        },
+        {
+         "s": "Ferien",
+         "l": ""
+        }
+       ],
+       "t0": "08:15",
+       "t1": "09:45"
+      },
+      {
+       "label": "10.00 bis 11.30",
+       "cells": [
+        {
+         "s": "Projekt Kochen AOK",
+         "l": ""
+        },
+        {
+         "s": "Weihnachtsfeier",
+         "l": ""
+        },
+        {
+         "s": "Unterrichtsprojekt",
+         "l": ""
+        },
+        null,
+        null
+       ],
+       "t0": "10:00",
+       "t1": "11:30"
+      },
+      {
+       "label": "12.30 bis 14.00",
+       "cells": [
+        {
+         "s": "Befund",
+         "l": "Peter Bosl"
+        },
+        {
+         "s": "Weihnachtsfeier",
+         "l": ""
+        },
+        {
+         "s": "Unterrichtsprojekt",
+         "l": ""
+        },
+        null,
+        null
+       ],
+       "t0": "12:30",
+       "t1": "14:00"
+      },
+      {
+       "label": "14.15 bis 15.45",
+       "cells": [
+        {
+         "s": "Massage I",
+         "l": "Simone Baier"
+        },
+        null,
+        {
+         "s": "Unterrichtsprojekt",
+         "l": ""
+        },
+        null,
+        null
+       ],
+       "t0": "14:15",
+       "t1": "15:45"
+      },
+      {
+       "label": "16.00 bis 17.30",
+       "cells": [
+        null,
+        null,
+        null,
         null,
         null
        ],
