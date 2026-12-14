@@ -699,7 +699,7 @@ body.tb-lib .tb.on{background:var(--bg)}
 .ms-c.wrong{background:repeating-linear-gradient(45deg,var(--well) 0 4px,color-mix(in srgb,#e03131 28%,var(--well)) 4px 8px)}
 .ms-fm{transition:background .2s,color .2s}.ms-fm[aria-pressed=true]{background:#e03131;color:#fff}
 /* 2048 */
-.t2{position:relative;width:min(440px,88vw,calc(100vh - 290px));min-width:260px;aspect-ratio:1;padding:10px;border-radius:22px;background:color-mix(in srgb,var(--ink) 9%,var(--well));display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:10px;touch-action:none;user-select:none}
+.t2b{position:relative;width:min(440px,88vw,calc(100vh - 290px));min-width:260px;aspect-ratio:1;padding:10px;border-radius:22px;background:color-mix(in srgb,var(--ink) 9%,var(--well));display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:10px;touch-action:none;user-select:none}
 .t2-bg{border-radius:14px;background:color-mix(in srgb,var(--chrome) 55%,transparent)}
 .t2-t{position:absolute;left:10px;top:10px;width:calc((100% - 50px)/4);aspect-ratio:1;transform:translate(calc(var(--c)*(100% + 10px)),calc(var(--r)*(100% + 10px)));transition:transform .12s ease-in-out;z-index:1;container-type:inline-size;--tc:#fff}
 .t2-t span{display:grid;place-items:center;width:100%;height:100%;border-radius:14px;background:var(--tb);color:var(--tc);font:800 44cqw/1 Figtree,sans-serif;letter-spacing:-.02em;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12),0 6px 14px -8px rgba(0,0,0,.4)}
@@ -758,7 +758,7 @@ body.tb-lib .tb.on{background:var(--bg)}
 .kt-av{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--pc) 70%,#fff),var(--pc) 65%);display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 4px 10px rgba(0,0,0,.35);transition:box-shadow .35s}
 .kt-seat.act .kt-av{animation:ktAct 1.3s ease-in-out infinite}
 @keyframes ktAct{0%,100%{box-shadow:0 0 0 2px #fff,0 0 0 5px rgba(255,214,51,.75),0 0 16px 2px rgba(255,214,51,.45)}50%{box-shadow:0 0 0 2px #fff,0 0 0 7px rgba(255,214,51,.95),0 0 26px 6px rgba(255,214,51,.6)}}
-.kt-nm b{display:block;font-size:14px;line-height:1.15}.kt-nm small{font-size:12.5px;opacity:.9;font-variant-numeric:tabular-nums;font-weight:600}.kt-nm small.neg{color:#ffc2c2}
+.kt-nm b{display:block;font-size:14px;line-height:1.15}.kt-nm small{font-size:12.5px;opacity:.9;font-variant-numeric:tabular-nums;font-weight:600}.kt-nm small.kt-neg{color:#ffc2c2}
 .kt-tk{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:#1b1c20;font-size:11.5px;font-weight:800;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .3s cubic-bezier(.2,1.4,.4,1)}.kt-tk.on{transform:none}
 .kt-badges{display:flex;gap:4px;min-height:20px}.kt-bdg{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.18);letter-spacing:.02em;animation:ktPop .3s cubic-bezier(.2,1.4,.4,1)}.kt-bdg.gold{background:linear-gradient(135deg,#ffe066,#f59f00);color:#3b2600}
 @keyframes ktPop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
@@ -780,7 +780,7 @@ body.tb-lib .tb.on{background:var(--bg)}
 .kc{width:var(--cw);height:calc(var(--cw)*1.55);background-size:100% 100%;border-radius:calc(var(--cw)*.075);box-shadow:0 2px 3px rgba(0,0,0,.18),0 8px 18px -8px rgba(0,0,0,.45)}
 .kt-center{position:absolute;left:50%;top:45%;width:0;height:0;z-index:2}
 .kt-tc{position:absolute;left:calc(var(--cw)*-.5);top:calc(var(--cw)*-.775);transform:rotate(var(--r));transition:box-shadow .35s}
-.kt-tc.t0{margin-top:calc(var(--cw)*.5)}.kt-tc.t1{margin-left:calc(var(--cw)*-.78)}.kt-tc.t2{margin-top:calc(var(--cw)*-.5)}.kt-tc.t3{margin-left:calc(var(--cw)*.78)}
+.kt-tc.kt-t0{margin-top:calc(var(--cw)*.5)}.kt-tc.kt-t1{margin-left:calc(var(--cw)*-.78)}.kt-tc.kt-t2{margin-top:calc(var(--cw)*-.5)}.kt-tc.kt-t3{margin-left:calc(var(--cw)*.78)}
 .kt-tc.win{box-shadow:0 0 0 3px #ffd43b,0 0 26px 8px rgba(255,212,59,.55)}
 .kt-fly{position:absolute;width:calc(var(--cw)*.6);height:calc(var(--cw)*.93);border-radius:6px;background:var(--back) center/100% 100%;z-index:7;pointer-events:none;box-shadow:0 6px 14px rgba(0,0,0,.35)}
 .kt-info{position:absolute;left:14px;top:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(50% - 110px);z-index:3}
@@ -814,7 +814,7 @@ body.tb-lib .tb.on{background:var(--bg)}
 .sk-note{font-size:12.5px;color:var(--mut);margin:8px 0 0;line-height:1.45}
 .sk-acc .sk-ar{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}.sk-ar b{flex:1}
 .sk-acc .btn.dan{margin-top:16px}
-.pos{color:light-dark(#2b8a3e,#69db7c)}.neg{color:light-dark(#e03131,#ff8787)}
+.kt-pos{color:light-dark(#2b8a3e,#69db7c)}.kt-neg{color:light-dark(#e03131,#ff8787)}
 .kt-dotc{width:12px;height:12px;border-radius:50%;background:var(--pc);flex:none;display:inline-block}
 .sk-hist{max-height:250px;overflow:auto;font-size:13px}.sk-hr{display:grid;grid-template-columns:46px 1.4fr 1fr auto;gap:8px;padding:6px 4px;border-bottom:1px solid var(--line);align-items:center}.sk-hr span:first-child{color:var(--mut)}
 .sk-acc h4{margin:16px 0 6px;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
@@ -4692,9 +4692,15 @@ else{const f=figure(s,r,id);b+=`<clipPath id="${id}f"><rect x="10" y="10" width=
 return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 310">${b}</svg>`;}
 function back(){let d='';for(let y=-1;y<14;y++)for(let x=-1;x<9;x++){const cx=12+x*24+(y%2?12:0),cy=12+y*22;d+=`<path d="M${cx} ${cy-11}l12 11-12 11-12-11z" fill="${(x+y)%2?'#2a6fdb':'#f4f8ff'}"/>`;}
 return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 310"><defs><clipPath id="bkc"><rect x="12" y="12" width="176" height="286" rx="9"/></clipPath></defs><rect x="1.5" y="1.5" width="197" height="307" rx="15" fill="#fbf8f0" stroke="#cdc3ae" stroke-width="2"/><rect x="12" y="12" width="176" height="286" rx="9" fill="#2a6fdb"/><g clip-path="url(#bkc)">${d}</g><rect x="12" y="12" width="176" height="286" rx="9" fill="none" stroke="#1d4fa8" stroke-width="2"/><rect x="62" y="122" width="76" height="66" rx="12" fill="#fbf8f0" stroke="#1d4fa8" stroke-width="2"/><text x="100" y="164" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#1d4fa8">NG</text></svg>`;}
-const cache=new Map();const url=c=>{if(!cache.has(c))cache.set(c,'url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(c==='back'?back():face(c))+'")');return cache.get(c);};
+const cache=new Map();const svgUrl=c=>{if(!cache.has(c))cache.set(c,'url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(c==='back'?back():face(c))+'")');return cache.get(c);};
+/* painted deck (karten/*.webp); falls back to the drawn SVG deck if the files are missing */
+let deck='paint',bk='rot',bad=false,pre=false;const file=c=>new URL('karten/'+c+'.webp',document.baseURI).href;
+const url=c=>{c=c||'back';return !bad&&(c==='back'?bk==='rot':deck==='paint')?'url("'+file(c)+'")':svgUrl(c);};
+function fallback(){if(bad)return;bad=true;document.querySelectorAll('.kc').forEach(e=>{e.style.backgroundImage=url(e.dataset.c);});document.querySelectorAll('.kt').forEach(e=>e.style.setProperty('--back',url('back')));document.querySelectorAll('.kt-mini[data-c]').forEach(e=>{e.style.backgroundImage=url(e.dataset.c);});}
+function preload(){if(pre)return;pre=true;for(const c of[...all,'back']){const i=new Image();i.onerror=fallback;i.decoding='async';i.src=file(c);}}
+function mode(o){if(o){if(o.deck)deck=o.deck;if(o.back)bk=o.back;}if(deck==='paint'||bk==='rot')preload();}
 function el(c,o={}){const e=document.createElement('div');e.className='kc'+(o.cls?' '+o.cls:'');e.style.backgroundImage=url(c||'back');if(c)e.dataset.c=c;e.setAttribute('role','img');e.setAttribute('aria-label',c?name(c):'verdeckte Karte');return e;}
-return{SU,SN,RK,RN,all,suit,rank,name,AUG,url,el,face,back};})();
+return{SU,SN,RK,RN,all,suit,rank,name,AUG,url,el,face,back,mode};})();
 /* ---- Kartentisch für Schafkopf und Watten ---- */
 const KTN=['Du','Elena','Alex','Luisa'],KTC=['#4c6ef5','#d6336c','#e8890c','#0ca678'];
 const KTABORT={abort:true};
@@ -4703,7 +4709,7 @@ function ktTable(root,o){const el=mk('div',{class:'kt kt-'+(o.felt||'gruen')}),c
 let alive=true,tempo=o.tempo||1;const timers=new Set();
 const seats=[0,1,2,3].map(p=>{const av=mk('div',{class:'kt-av',style:'--pc:'+KTC[p]},mk('span',{text:KTN[p][0]})),sub=mk('small'),badges=mk('div',{class:'kt-badges'}),fan=mk('div',{class:'kt-fan'}),bub=mk('div',{class:'kt-bub',role:'status'}),tk=mk('div',{class:'kt-tk'});
 const box=mk('div',{class:'kt-seat s'+p},mk('div',{class:'kt-who'},av,mk('div',{class:'kt-nm'},mk('b',{text:KTN[p]}),sub),tk),badges,p?fan:null,bub);return{box,av,sub,badges,fan,bub,tk};});
-el.style.setProperty('--back',BK.url('back'));el.append(mk('div',{class:'kt-felt'}),info,tl,center,seats[1].box,seats[2].box,seats[3].box,hand,seats[0].box,coach,panel);root.append(el);
+BK.mode({deck:o.deck,back:o.back});el.style.setProperty('--back',BK.url('back'));el.append(mk('div',{class:'kt-felt'}),info,tl,center,seats[1].box,seats[2].box,seats[3].box,hand,seats[0].box,coach,panel);root.append(el);
 const W=ms=>new Promise((res,rej)=>{if(!alive)return rej(KTABORT);const t=setTimeout(()=>{timers.delete(t);alive?res():rej(KTABORT);},ms*tempo);timers.add(t);});
 const probe=mk('i',{class:'kc',style:'position:absolute;visibility:hidden;pointer-events:none;left:0;top:0'});el.append(probe);const cw=()=>probe.offsetWidth||80;
 const seatPt=p=>{if(p===0){const r=hand.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height*.45};}const r=seats[p].av.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2};};
@@ -4722,7 +4728,7 @@ function hint(c){const w=hEls.get(c);if(!w)return;w.classList.remove('hint');voi
 addEventListener('resize',layout);
 /* trick in the middle */
 const slots=new Map();
-async function play(p,c){const k=BK.el(c,{cls:'kt-tc t'+p});k.style.setProperty('--r',((Math.random()*10-5)|0)+'deg');center.append(k);slots.set(p,k);const to=k.getBoundingClientRect();let from;
+async function play(p,c){const k=BK.el(c,{cls:'kt-tc kt-t'+p});k.style.setProperty('--r',((Math.random()*10-5)|0)+'deg');center.append(k);slots.set(p,k);const to=k.getBoundingClientRect();let from;
 if(p===0&&hEls.has(c)){const w=hEls.get(c);from=w.firstChild.getBoundingClientRect();w.remove();hEls.delete(c);H=H.filter(x=>x!==c);layout();}else{const pt=seatPt(p);from={left:pt.x-to.width/2,top:pt.y-to.height/2,width:to.width,height:to.height};if(p)setFan(p,Math.max(0,seats[p].fan.children.length-1));}
 gmAnim(k,[{transform:`translate(${from.left-to.left}px,${from.top-to.top}px) rotate(${p===0?0:(p===1?-30:p===3?30:180)}deg) scale(${p===0?1:.55})`,opacity:p===0?1:.2},{transform:`rotate(var(--r))`,opacity:1}],{duration:380*tempo,easing:'cubic-bezier(.2,.8,.25,1)'});await W(400);}
 async function collect(w,opts={}){await W(opts.pause||700);const win=slots.get(opts.mark??-1);if(win)win.classList.add('win');if(opts.mark!=null)await W(380);const pt=seatPt(w);const ks=[...slots.values()];
@@ -4736,7 +4742,7 @@ if(p)setFan(p,(start||0)+per);}giveMe();await W(320+q*40);}
 /* bubbles, badges, info */
 function say(p,t,ms){const b=seats[p].bub;b.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('on'),(ms||1700)*Math.max(.7,tempo));}
 function badges(p,list){seats[p].badges.replaceChildren(...list.map(x=>mk('span',{class:'kt-bdg '+(x.c||''),text:x.t})));}
-function setInfo(chips){const old=new Map([...info.children].map(e=>[e.dataset.k,e]));info.replaceChildren(...chips.filter(Boolean).map(x=>{if(typeof x==='string')x={t:x};const key=(x.c||'')+'|'+(x.card||'')+'|'+x.t;if(old.has(key))return old.get(key);const e=mk('span',{class:'kt-chip '+(x.c||''),title:x.title||null,'data-k':key},...(x.card?[mk('i',{class:'kt-mini',style:`background-image:${BK.url(x.card)}`})]:[]),x.t);return e;}));}
+function setInfo(chips){const old=new Map([...info.children].map(e=>[e.dataset.k,e]));info.replaceChildren(...chips.filter(Boolean).map(x=>{if(typeof x==='string')x={t:x};const key=(x.c||'')+'|'+(x.card||'')+'|'+x.t;if(old.has(key))return old.get(key);const e=mk('span',{class:'kt-chip '+(x.c||''),title:x.title||null,'data-k':key},...(x.card?[mk('i',{class:'kt-mini','data-c':x.card,style:`background-image:${BK.url(x.card)}`})]:[]),x.t);return e;}));}
 function coachSay(t,title){if(!t){coach.hidden=true;return;}coach.hidden=false;coach.replaceChildren(mk('b',{text:title||'Tutorial'}),...(Array.isArray(t)?t:[t]).map(x=>typeof x==='string'?mk('p',{text:x}):x));gmAnim(coach,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240});}
 function prompt(p){return new Promise((res,rej)=>{if(!alive)return rej(KTABORT);panel.hidden=false;const done=v=>{panel.hidden=true;panel.textContent='';res(v);};
 panel.replaceChildren(mk('div',{class:'kt-pbox'+(p.wide?' wide':'')},p.title?mk('h3',{text:p.title}):null,p.text?mk('p',{text:p.text}):null,p.body||null,p.buttons&&p.buttons.length?mk('div',{class:'kt-pbtns'},...p.buttons.map(b=>mk('button',{type:'button',class:'btn '+(b.c||''),disabled:b.disabled||null,title:b.title||null,onclick:()=>done(b.v)},b.html?mk('span',{html:b.html}):null,b.t))):null));
@@ -4746,7 +4752,7 @@ function sub(p,t,cls){seats[p].sub.textContent=t;seats[p].sub.className=cls||'';
 function tricks(p,n){seats[p].tk.textContent=n?String(n):'';seats[p].tk.classList.toggle('on',!!n);}
 function pulse(p){gmAnim(seats[p].av,[{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:420});}
 return{el,center,hand,tools:tl,seats,W,setFan,setHand,askCard,markLegal,hint,play,collect,clearCenter,deal,say,badges,setInfo,coachSay,prompt,sub,tricks,pulse,
-set tempo(v){tempo=v;},get tempo(){return tempo;},get alive(){return alive;},kill(){alive=false;for(const t of timers)clearTimeout(t);timers.clear();removeEventListener('resize',layout);},felt(f){el.className='kt kt-'+f;}};}
+set tempo(v){tempo=v;},get tempo(){return tempo;},get alive(){return alive;},kill(){alive=false;for(const t of timers)clearTimeout(t);timers.clear();removeEventListener('resize',layout);},felt(f){el.className='kt kt-'+f;},cards(deck,back){BK.mode({deck,back});el.style.setProperty('--back',BK.url('back'));el.querySelectorAll('.kc').forEach(k=>{k.style.backgroundImage=BK.url(k.dataset.c);});el.querySelectorAll('.kt-mini[data-c]').forEach(k=>{k.style.backgroundImage=BK.url(k.dataset.c);});}};}
 /* ---- Schafkopf: Regeln, Abrechnung, Bots ---- */
 const SKC=(()=>{
 const SU=['E','G','H','S'],SO={E:3,G:2,H:1,S:0},AUG={'7':0,'8':0,'9':0,'10':10,U:2,O:3,K:4,A:11},SN={E:'Eichel',G:'Gras',H:'Herz',S:'Schellen'};
@@ -4908,7 +4914,7 @@ const ruf=best.t==='sau'?best.s+'A':null,mate=ruf?Rd.hands0.findIndex(h=>h.inclu
 const res=settle({g:best,decl,declCards:decl.flatMap(p=>Rd.hands0[p]),tricks:Rd.tricks,mult:Rd.mult},C.T);Rd.res=res;await io.ev('end',Rd);return{R:Rd,res};}
 return{mkView,botAsk,runRound,SU,SN,AUG,aug,isT,tpow,fpow,es,beats,winIdx,trumpOrder,sortHand,legal,callable,options,grank,gname,laufende,minLauf,settle,strength,bid,bettelOk,rel,heur,pimc,evalGame,unseen,sample,BKALL};})();
 /* ---- Schafkopf: Tisch ---- */
-const SKDEF={lvl:'fort',tut:false,tempo:1,felt:'gruen',T:{sau:10,solo:50,lauf:10,bettel:30,ramsch:10},start:0,modes:{sau:true,solo:true,wenz:true,geier:false,fwenz:false,fgeier:false,bettel:true,tout:true,ramsch:false,kontra:true,klopfen:false}};
+const SKDEF={lvl:'fort',tut:false,tempo:1,deck:'paint',back:'rot',felt:'gruen',T:{sau:10,solo:50,lauf:10,bettel:30,ramsch:10},start:0,modes:{sau:true,solo:true,wenz:true,geier:false,fwenz:false,fgeier:false,bettel:true,tout:true,ramsch:false,kontra:true,klopfen:false}};
 const SKLV={anf:'Anfänger',fort:'Fortgeschritten',stamm:'Stammtisch'};
 function skSet(){const G=GS();if(!G.sk)G.sk={};const sk=G.sk;sk.set={...SKDEF,...(sk.set||{})};sk.set.T={...SKDEF.T,...(sk.set.T||{})};sk.set.modes={...SKDEF.modes,...(sk.set.modes||{}),sau:true};if(sk.dealer==null)sk.dealer=3;return sk;}
 function skSettingsBody(set,withStart){const s=JSON.parse(JSON.stringify(set));const eur=(k,l)=>{const i=mk('input',{class:'inp',type:'number',min:'0',step:'0.05',value:(s.T[k]/100).toFixed(2),'aria-label':l,onchange:e=>{s.T[k]=Math.max(0,Math.round(parseFloat(e.target.value.replace(',','.'))*100)||0);}});return mk('label',{class:'sk-tf'},mk('span',{text:l}),i,mk('em',{text:'€'}));};
@@ -4918,7 +4924,7 @@ const st=mk('input',{class:'inp',type:'number',step:'1',value:String((s.start||0
 const body=mk('div',{class:'sk-set'},mk('h4',{text:'Spielstärke'}),seg(Object.entries(SKLV),s.lvl,v=>{s.lvl=v;if(v==='anf'){s.tut=true;tut.checked=true;}}),mk('label',{class:'sk-ck'},tut,mk('span',{text:'Tutorial: Regeln erklären und Tipps zeigen'})),
 mk('h4',{text:'Tarif'}),mk('div',{class:'sk-tg'},eur('sau','Sauspiel'),eur('solo','Solo, Wenz, Geier'),eur('lauf','je Laufendem'),eur('bettel','Bettel'),eur('ramsch','Ramsch')),mk('p',{class:'sk-note',text:'Schneider und Schwarz kosten jeweils einen Sauspieltarif extra. Laufende zählen ab 3, bei Wenz und Geier ab 2. Tout zählt doppelt, Klopfen, Kontra und Re verdoppeln.'}),
 mk('h4',{text:'Spielarten'}),mk('div',{class:'sk-cg'},ck('sau','Sauspiel',true),ck('solo','Farbsolo'),ck('wenz','Wenz'),ck('geier','Geier'),ck('fwenz','Farbwenz'),ck('fgeier','Farbgeier'),ck('bettel','Bettel'),ck('tout','Tout'),ck('ramsch','Ramsch, wenn keiner spielt'),ck('kontra','Kontra und Re'),ck('klopfen','Klopfen')),
-mk('h4',{text:'Tisch'}),mk('div',{class:'sk-row'},seg([['gruen','Grün'],['blau','Blau'],['holz','Holz'],['nacht','Nacht']],s.felt,v=>{s.felt=v;}),seg([[1.4,'Gemütlich'],[1,'Normal'],[.6,'Flott']],s.tempo,v=>{s.tempo=v;})),
+mk('h4',{text:'Tisch'}),mk('div',{class:'sk-row'},seg([['gruen','Grün'],['blau','Blau'],['holz','Holz'],['nacht','Nacht']],s.felt,v=>{s.felt=v;}),seg([[1.4,'Gemütlich'],[1,'Normal'],[.6,'Flott']],s.tempo,v=>{s.tempo=v;})),mk('h4',{text:'Karten'}),mk('div',{class:'sk-row'},seg([['paint','Gemalt'],['svg','Klassisch']],s.deck,v=>{s.deck=v;}),seg([['rot','Rückseite rot'],['blau','Rückseite blau-weiß']],s.back,v=>{s.back=v;})),
 withStart?mk('label',{class:'sk-tf sk-start'},mk('span',{text:'Startguthaben pro Person'}),st,mk('em',{text:'€'})):null);body._get=()=>s;return body;}
 function skRules(){return mk('div',{class:'sk-rules'},
 mk('p',{text:'Vier Spieler, 32 Karten, jeder bekommt acht. Wer spielt, braucht mit seiner Partei mindestens 61 von 120 Augen. Augen: Sau 11, Zehner 10, König 4, Ober 3, Unter 2, 9-8-7 nichts.'}),
@@ -4927,17 +4933,17 @@ mk('p',{text:'Sauspiel: Du rufst eine Sau, die du nicht hast (keine Herz-Sau) �
 mk('p',{text:'Solo: Du spielst allein, die Trumpffarbe bestimmst du. Wenz: nur die Unter sind Trumpf. Geier: nur die Ober. Bettel: du darfst keinen Stich machen. Tout: du musst alle Stiche machen – zählt doppelt. Ramsch: keiner spielt, wer die meisten Augen hat, zahlt.'}),
 mk('p',{text:'Schneider: die Verlierer haben 30 Augen oder weniger. Schwarz: sie haben keinen Stich. Laufende: lückenlose höchste Trümpfe einer Partei, ab dem Eichel-Ober.'}));}
 function gSchafkopf(root,tools){const sk=skSet();let set=sk.set,T=null,alive=true,R0=null,humanTurn=null;
-root.textContent='';T=ktTable(root,{felt:set.felt,tempo:set.tempo});
+root.textContent='';T=ktTable(root,{felt:set.felt,tempo:set.tempo,deck:set.deck,back:set.back});
 const accB=mk('button',{type:'button',class:'mini',onclick:()=>account()},'Konto'),setB=mk('button',{type:'button',class:'mini',onclick:()=>settings()},'Einstellungen'),ruleB=mk('button',{type:'button',class:'mini',onclick:()=>dialog({title:'Schafkopf in Kürze',body:skRules(),ok:'Passt',cancel:'',wide:true})},'Regeln'),lvEl=mk('span',{class:'gm-chip'});
 tools.append(accB,setB,ruleB,lvEl);const tipB=mk('button',{type:'button',class:'kt-tbtn',onclick:()=>tip(),hidden:''},'Tipp');T.tools.append(tipB);
 const save=()=>saveSet();const L=()=>set.lvl;
-function balances(){const a=sk.acct;for(let p=0;p<4;p++)T.sub(p,a?ktMoney(a.bal[p]):'',a&&a.bal[p]<0?'neg':'');lvEl.textContent=SKLV[set.lvl]+(set.tut?' · Tutorial':'');}
-async function settings(){const b=skSettingsBody(set,false);if(!await dialog({title:'Schafkopf · Einstellungen',body:b,ok:'Übernehmen',wide:true}))return;const ns=b._get();sk.set=set=ns;save();T.felt(set.felt);T.tempo=set.tempo;balances();if(!set.tut)T.coachSay(null);toast('Gilt ab dem nächsten Spiel.');}
-async function account(){const a=sk.acct;const rows=mk('div',{class:'sk-acc'});if(a){const order=[0,1,2,3].sort((x,y)=>a.bal[y]-a.bal[x]);for(const p of order)rows.append(mk('div',{class:'sk-ar'},mk('i',{class:'kt-dotc',style:'--pc:'+KTC[p]}),mk('b',{text:KTN[p]}),mk('span',{class:a.bal[p]<0?'neg':'pos',text:ktMoney(a.bal[p])})));
-rows.append(mk('p',{class:'sk-note',text:`${a.n} ${a.n===1?'Spiel':'Spiele'} seit ${new Date(a.since).toLocaleDateString('de-DE')}`}));const h=mk('div',{class:'sk-hist'});for(const x of(a.hist||[]).slice().reverse().slice(0,25))h.append(mk('div',{class:'sk-hr'},mk('span',{text:'#'+x.n}),mk('span',{text:x.g}),mk('span',{text:x.who}),mk('b',{class:x.d[0]>0?'pos':x.d[0]<0?'neg':'',text:ktMoney(x.d[0],true)})));if(h.children.length)rows.append(mk('h4',{text:'Letzte Spiele'}),h);}
+function balances(){const a=sk.acct;for(let p=0;p<4;p++)T.sub(p,a?ktMoney(a.bal[p]):'',a&&a.bal[p]<0?'kt-neg':'');lvEl.textContent=SKLV[set.lvl]+(set.tut?' · Tutorial':'');}
+async function settings(){const b=skSettingsBody(set,false);if(!await dialog({title:'Schafkopf · Einstellungen',body:b,ok:'Übernehmen',wide:true}))return;const ns=b._get();sk.set=set=ns;save();T.felt(set.felt);T.cards(set.deck,set.back);T.tempo=set.tempo;balances();if(!set.tut)T.coachSay(null);toast('Gilt ab dem nächsten Spiel.');}
+async function account(){const a=sk.acct;const rows=mk('div',{class:'sk-acc'});if(a){const order=[0,1,2,3].sort((x,y)=>a.bal[y]-a.bal[x]);for(const p of order)rows.append(mk('div',{class:'sk-ar'},mk('i',{class:'kt-dotc',style:'--pc:'+KTC[p]}),mk('b',{text:KTN[p]}),mk('span',{class:a.bal[p]<0?'kt-neg':'kt-pos',text:ktMoney(a.bal[p])})));
+rows.append(mk('p',{class:'sk-note',text:`${a.n} ${a.n===1?'Spiel':'Spiele'} seit ${new Date(a.since).toLocaleDateString('de-DE')}`}));const h=mk('div',{class:'sk-hist'});for(const x of(a.hist||[]).slice().reverse().slice(0,25))h.append(mk('div',{class:'sk-hr'},mk('span',{text:'#'+x.n}),mk('span',{text:x.g}),mk('span',{text:x.who}),mk('b',{class:x.d[0]>0?'kt-pos':x.d[0]<0?'kt-neg':'',text:ktMoney(x.d[0],true)})));if(h.children.length)rows.append(mk('h4',{text:'Letzte Spiele'}),h);}
 const nb=mk('button',{type:'button',class:'btn dan',onclick:async()=>{if(!await dialog({title:'Neues Konto?',body:mk('p',{text:'Alle Kontostände und die Liste der Spiele werden zurückgesetzt.'}),ok:'Neues Konto',danger:true}))return;newAccount();}},'Neues Konto anlegen');rows.append(nb);
 await dialog({title:'Konto',body:rows,ok:'Schließen',cancel:'',wide:true});}
-async function newAccount(){const b=skSettingsBody(set,true);if(!await dialog({title:'Neues Konto',body:b,ok:'Konto anlegen',wide:true}))return false;sk.set=set=b._get();const st0=set.start||0;sk.acct={bal:[st0,st0,st0,st0],n:0,since:Date.now(),hist:[]};save();T.felt(set.felt);T.tempo=set.tempo;balances();restart();return true;}
+async function newAccount(){const b=skSettingsBody(set,true);if(!await dialog({title:'Neues Konto',body:b,ok:'Konto anlegen',wide:true}))return false;sk.set=set=b._get();const st0=set.start||0;sk.acct={bal:[st0,st0,st0,st0],n:0,since:Date.now(),hist:[]};save();T.felt(set.felt);T.cards(set.deck,set.back);T.tempo=set.tempo;balances();restart();return true;}
 let loopId=0;function restart(){loopId++;T.clearCenter();loop(loopId);}
 function gameChips(R){const g=R.g,ch=[];if(!g)return T.setInfo([]);const d=R.decl[0];ch.push({t:SKC.gname(g,true),c:'main',card:g.t==='sau'?g.s+'A':g.t==='wenz'?'EU':g.t==='geier'?'EO':g.t==='bettel'?null:g.t==='ramsch'?'HO':(g.t==='fwenz'?g.s+'U':g.t==='fgeier'?g.s+'O':g.s+'O')});if(d>=0)ch.push({t:'Spieler: '+KTN[d]});
 if(R.mult>1)ch.push({t:'×'+R.mult,c:'hot',title:'Klopfen, Kontra oder Re'});if(set.tut&&g.t!=='ramsch'&&d>=0){const pa=new Set(R.declKnown||[d]);let a=0,b=0;for(let p=0;p<4;p++)(pa.has(p)?(a+=R.pts[p]):(b+=R.pts[p]));ch.push({t:`Augen ${a} : ${b}`,c:'soft',title:'Spielerpartei : Gegner (soweit bekannt)'});}T.setInfo(ch);}
@@ -4995,7 +5001,7 @@ if(g.t==='ramsch'){if(res.durch!=null&&res.durch>=0){title=res.durch?`${KTN[res.
 else{const won=inSide?res.win:!res.win;title=won?'Gewonnen!':'Verloren';lose=!won;const who=R.declFull.map(p=>p?KTN[p]:'Du').join(' & ');
 text=g.t==='bettel'?(res.win?`${who} ${R.declFull[0]?'bringt':'bringst'} den Bettel durch.`:`${who} ${R.declFull[0]?'hat':'hast'} einen Stich gemacht.`):g.tout?(res.win?'Tout gewonnen – alle Stiche!':'Tout verloren.'):`${who}: ${res.sp} Augen · Gegner: ${res.op}`;}
 const lines=[];if(g.t!=='ramsch'){lines.push(['Spiel',SKC.gname(g)]);if(res.schneider)lines.push(['Schneider','ja']);if(res.schwarz)lines.push(['Schwarz','ja']);if(res.lauf)lines.push(['Laufende',String(res.lauf)]);if(R.mult>1)lines.push(['Verdoppelt','×'+R.mult]);lines.push(['Betrag je Person',ktMoney(res.amount)]);}
-const tbl=mk('div',{class:'sk-res'},...lines.map(([a,b])=>mk('div',{class:'sk-rl'},mk('span',{text:a}),mk('b',{text:b}))),mk('div',{class:'sk-rp'},...[0,1,2,3].map(p=>mk('div',{class:'sk-rpi'},mk('i',{class:'kt-dotc',style:'--pc:'+KTC[p]}),mk('span',{text:KTN[p]}),mk('b',{class:res.delta[p]>0?'pos':res.delta[p]<0?'neg':'',text:ktMoney(res.delta[p],true)}),mk('small',{text:sk.acct?ktMoney(sk.acct.bal[p]):''})))));
+const tbl=mk('div',{class:'sk-res'},...lines.map(([a,b])=>mk('div',{class:'sk-rl'},mk('span',{text:a}),mk('b',{text:b}))),mk('div',{class:'sk-rp'},...[0,1,2,3].map(p=>mk('div',{class:'sk-rpi'},mk('i',{class:'kt-dotc',style:'--pc:'+KTC[p]}),mk('span',{text:KTN[p]}),mk('b',{class:res.delta[p]>0?'kt-pos':res.delta[p]<0?'kt-neg':'',text:ktMoney(res.delta[p],true)}),mk('small',{text:sk.acct?ktMoney(sk.acct.bal[p]):''})))));
 if(!lose&&!draw)for(let p=0;p<4;p++)if(res.delta[p]>0)T.pulse(p);T.coachSay(null);
 await T.prompt({title,text,body:tbl,wide:true,buttons:[{t:'Nächstes Spiel',v:1,c:'pri'}]});}
 async function loop(id){try{while(alive&&id===loopId){if(!sk.acct){balances();const go=await T.prompt({title:'Servus beim Schafkopf!',text:'Elena, Alex und Luisa warten schon. Leg ein Konto an – dann wird bis in alle Ewigkeit abgerechnet. Tarif, Spielarten und Schwierigkeit kannst du vorher einstellen.',buttons:[{t:'Regeln',v:'r'},{t:'Konto anlegen',v:'k',c:'pri'}]});
@@ -5066,7 +5072,7 @@ function bummerl(M){const w=M.score[0]>=M.target?0:1,l=1-w;let n=1,kind='Bummerl
 function track(M){for(const t of[0,1])if(M.score[t]===0&&M.score[1-t]>=M.target-2)M.koite[t]=true;}
 return{SU,RK,ORD,SN,RN,KN,KRIT,ALL,pow,beats,winIdx,legal,label,isTr,isHigh,schlagPick,farbePick,heur,pimc,chance,quick,runHand,view,botAsk,bummerl,track,team};})();
 /* ---- Watten: Tisch ---- */
-const WTDEF={lvl:'fort',tut:false,tempo:1,felt:'holz',target:11,kr:true,tz:true,bieten:true,deuten:true};
+const WTDEF={lvl:'fort',tut:false,tempo:1,deck:'paint',back:'rot',felt:'holz',target:11,kr:true,tz:true,bieten:true,deuten:true};
 const WTG={HK:'spitzt den Mund',S7:'zwinkert',E7:'zeigt die Zungenspitze',H:'zieht die Augenbrauen hoch'};
 function wtSet(){const G=GS();if(!G.wt)G.wt={};const w=G.wt;w.set={...WTDEF,...(w.set||{})};return w;}
 function wtRules(){return mk('div',{class:'sk-rules'},
@@ -5075,7 +5081,7 @@ mk('p',{text:'Der Spieler nach dem Geber sagt den Schlag an (zum Beispiel Ober),
 mk('p',{text:'Es gibt keinen Farbzwang. Nur wenn Trumpf ausgespielt wird, muss man Trumpf geben – einen Schlag oder Kritischen darf man immer legen.'}),
 mk('p',{text:'Bieten: Wer dran ist, darf um einen Punkt mehr spielen wollen. Die Gegner halten – oder gehen, dann kriegen die anderen die bisherigen Punkte. Wer gespannt ist (nur noch zwei Punkte bis zum Ziel), darf nicht bieten.'}),
 mk('p',{text:'Wer zuerst 11 Punkte hat, gewinnt – die Verlierer kriegen ein Bummerl. Bei 11:0 ist es eine Woame: zwei Bummerl. Holt eine Partei von 0 gegen 9 oder 10 noch auf und gewinnt, ist es eine Koite: vier Bummerl.'}));}
-function gWatten(root,tools){const wt=wtSet();let set=wt.set,alive=true,turn=null,pend=null,raiseRes=null;root.textContent='';const T=ktTable(root,{felt:set.felt,tempo:set.tempo});
+function gWatten(root,tools){const wt=wtSet();let set=wt.set,alive=true,turn=null,pend=null,raiseRes=null;root.textContent='';const T=ktTable(root,{felt:set.felt,tempo:set.tempo,deck:set.deck,back:set.back});
 const accB=mk('button',{type:'button',class:'mini',onclick:()=>account()},'Bummerl'),setB=mk('button',{type:'button',class:'mini',onclick:()=>settings()},'Einstellungen'),ruleB=mk('button',{type:'button',class:'mini',onclick:()=>dialog({title:'Watten in Kürze',body:wtRules(),ok:'Passt',cancel:'',wide:true})},'Regeln'),lvEl=mk('span',{class:'gm-chip'});tools.append(accB,setB,ruleB,lvEl);
 const raiseB=mk('button',{type:'button',class:'kt-tbtn hot',hidden:'',onclick:()=>{if(raiseRes){const f=raiseRes;raiseRes=null;f(true);}}},'Bieten'),tipB=mk('button',{type:'button',class:'kt-tbtn',hidden:'',onclick:()=>{if(turn){const v=WTC.view(turn,0,'fort');T.hint(set.lvl==='stamm'?WTC.pimc(v,250):WTC.heur(v));}}},'Tipp');T.tools.append(raiseB,tipB);
 const save=()=>saveSet();
@@ -5086,11 +5092,11 @@ if(a)ch.push({t:`Bummerl: Wir ${a.bum[0]} · Die ${a.bum[1]}`,c:'soft'});T.setIn
 function setBody(withNew){const s={...set};const ck=(k,l)=>{const i=mk('input',{type:'checkbox'});i.checked=!!s[k];i.onchange=()=>{s[k]=i.checked;};return mk('label',{class:'sk-ck'},i,mk('span',{text:l}));};const tut=mk('input',{type:'checkbox'});tut.checked=!!s.tut;tut.onchange=()=>{s.tut=tut.checked;};
 const b=mk('div',{class:'sk-set'},mk('h4',{text:'Spielstärke'}),seg(Object.entries(SKLV),s.lvl,v=>{s.lvl=v;if(v==='anf'){s.tut=true;tut.checked=true;}}),mk('label',{class:'sk-ck'},tut,mk('span',{text:'Tutorial: Regeln erklären, Deuten übersetzen und Tipps zeigen'})),
 mk('h4',{text:'Ausgemacht wird'}),mk('div',{class:'sk-row'},mk('span',{class:'sk-lab',text:'Gespielt bis'}),seg([[11,'11'],[13,'13'],[15,'15'],[18,'18']],s.target,v=>{s.target=v;})),mk('div',{class:'sk-cg'},ck('kr','Kritische: Max, Welli, Biesl'),ck('tz','Trumpfzwang, wenn Trumpf kommt'),ck('bieten','Bieten und Gehen'),ck('deuten','Deuten')),
-mk('h4',{text:'Tisch'}),mk('div',{class:'sk-row'},seg([['gruen','Grün'],['blau','Blau'],['holz','Holz'],['nacht','Nacht']],s.felt,v=>{s.felt=v;}),seg([[1.4,'Gemütlich'],[1,'Normal'],[.6,'Flott']],s.tempo,v=>{s.tempo=v;})),
+mk('h4',{text:'Tisch'}),mk('div',{class:'sk-row'},seg([['gruen','Grün'],['blau','Blau'],['holz','Holz'],['nacht','Nacht']],s.felt,v=>{s.felt=v;}),seg([[1.4,'Gemütlich'],[1,'Normal'],[.6,'Flott']],s.tempo,v=>{s.tempo=v;})),mk('h4',{text:'Karten'}),mk('div',{class:'sk-row'},seg([['paint','Gemalt'],['svg','Klassisch']],s.deck,v=>{s.deck=v;}),seg([['rot','Rückseite rot'],['blau','Rückseite blau-weiß']],s.back,v=>{s.back=v;})),
 withNew?null:mk('p',{class:'sk-note',text:'Ein anderes Ziel gilt ab dem nächsten Bummerl.'}));b._get=()=>s;return b;}
-async function settings(){const b=setBody(false);if(!await dialog({title:'Watten · Einstellungen',body:b,ok:'Übernehmen',wide:true}))return;wt.set=set=b._get();save();T.felt(set.felt);T.tempo=set.tempo;if(!set.tut)T.coachSay(null);scoreChips(null);toast('Gilt ab der nächsten Runde.');}
+async function settings(){const b=setBody(false);if(!await dialog({title:'Watten · Einstellungen',body:b,ok:'Übernehmen',wide:true}))return;wt.set=set=b._get();save();T.felt(set.felt);T.cards(set.deck,set.back);T.tempo=set.tempo;if(!set.tut)T.coachSay(null);scoreChips(null);toast('Gilt ab der nächsten Runde.');}
 async function account(){const a=wt.acct,body=mk('div',{class:'sk-acc'});if(a){body.append(mk('div',{class:'wt-bum'},...[0,1].map(t=>mk('div',{class:'wt-bt'},mk('b',{text:t?'Elena & Luisa':'Du & Alex'}),mk('div',{class:'wt-strokes'},...Array.from({length:Math.min(a.bum[t],40)},(_,i)=>mk('i',{class:(i+1)%5===0?'x':''}))),mk('span',{text:a.bum[t]+' Bummerl'})))),mk('p',{class:'sk-note',text:`${a.n} ${a.n===1?'Spiel':'Spiele'} seit ${new Date(a.since).toLocaleDateString('de-DE')}`}));
-const h=mk('div',{class:'sk-hist'});for(const x of(a.hist||[]).slice().reverse().slice(0,20))h.append(mk('div',{class:'sk-hr'},mk('span',{text:'#'+x.n}),mk('span',{text:x.s}),mk('span',{text:x.kind}),mk('b',{class:x.l?'pos':'neg',text:(x.l?'Die':'Wir')+' +'+x.b})));if(h.children.length)body.append(mk('h4',{text:'Letzte Spiele'}),h);}
+const h=mk('div',{class:'sk-hist'});for(const x of(a.hist||[]).slice().reverse().slice(0,20))h.append(mk('div',{class:'sk-hr'},mk('span',{text:'#'+x.n}),mk('span',{text:x.s}),mk('span',{text:x.kind}),mk('b',{class:x.l?'kt-pos':'kt-neg',text:(x.l?'Die':'Wir')+' +'+x.b})));if(h.children.length)body.append(mk('h4',{text:'Letzte Spiele'}),h);}
 body.append(mk('button',{type:'button',class:'btn dan',onclick:async()=>{if(!await dialog({title:'Alles auf null?',body:mk('p',{text:'Alle Bummerl und das laufende Spiel werden zurückgesetzt.'}),ok:'Zurücksetzen',danger:true}))return;wt.acct={bum:[0,0],n:0,since:Date.now(),hist:[]};wt.m=null;save();scoreChips(null);restart();}},'Bummerl zurücksetzen'));
 await dialog({title:'Bummerl',body,ok:'Schließen',cancel:'',wide:true});}
 let loopId=0;function restart(){loopId++;T.clearCenter();loop(loopId);}
@@ -5121,7 +5127,7 @@ else if(type==='fold'){T.say(d.p,d.p===0?'Mir gehn.':'Na, mir gehn.',1500);await
 else if(type==='play'){await T.play(d.p,d.c);}
 else if(type==='trick'){T.tricks(d.w,H.tw[d.w]);await T.collect(d.w,{mark:d.w,pause:set.tut?850:600});T.pulse(d.w);scoreChips(H);}}};
 async function loop(id){try{while(alive&&id===loopId){if(!wt.acct){scoreChips(null);const go=await T.prompt({title:'Servus beim Watten!',text:'Du spielst mit Alex (oben) gegen Elena und Luisa. Gespielt wird um Bummerl – die werden fortlaufend aufgeschrieben.',buttons:[{t:'Regeln',v:'r'},{t:'Los geht’s',v:'k',c:'pri'}]});
-if(go==='r'){await dialog({title:'Watten in Kürze',body:wtRules(),ok:'Passt',cancel:'',wide:true});continue;}const b=setBody(true);if(!await dialog({title:'Neues Watten',body:b,ok:'Los geht’s',wide:true}))continue;wt.set=set=b._get();T.felt(set.felt);T.tempo=set.tempo;wt.acct={bum:[0,0],n:0,since:Date.now(),hist:[]};wt.m=null;save();}
+if(go==='r'){await dialog({title:'Watten in Kürze',body:wtRules(),ok:'Passt',cancel:'',wide:true});continue;}const b=setBody(true);if(!await dialog({title:'Neues Watten',body:b,ok:'Los geht’s',wide:true}))continue;wt.set=set=b._get();T.felt(set.felt);T.cards(set.deck,set.back);T.tempo=set.tempo;wt.acct={bum:[0,0],n:0,since:Date.now(),hist:[]};wt.m=null;save();}
 const m=M();scoreChips(null);const H=await WTC.runHand({kr:set.kr,tz:set.tz,bieten:set.bieten,deuten:set.deuten},m,io);if(!alive||id!==loopId)return;
 m.score[H.win]+=H.points;WTC.track(m);m.dealer=(m.dealer+1)%4;save();scoreChips(null);const we=H.win===0;T.coachSay(null);
 for(const p of[0,1,2,3])if(WTC.team(p)===H.win)T.pulse(p);T.say(we?2:1,we?(H.folded!=null?'Die san ganga!':'Passt!'):(H.folded!=null?'Ihr seids ganga.':'Mei, Pech.'),1600);
@@ -5383,7 +5389,7 @@ board.addEventListener('click',e=>{const el=e.target.closest('.ms-c');if(!el||lp
 fresh();return{end(){clk.kill();clearTimeout(lp);}};}
 
 /* ---- 2048 ---- */
-function g2048(root,tools){const st=GS().t2||(GS().t2={best:0});let tiles=[],score=0,won=false,dead=false,nid=1,busy=0,pend=null;const scEl=mk('b',{text:'0'}),bestEl=mk('b',{text:String(st.best||0)}),board=mk('div',{class:'t2'},...Array.from({length:16},()=>mk('i',{class:'t2-bg'})));
+function g2048(root,tools){const st=GS().t2||(GS().t2={best:0});let tiles=[],score=0,won=false,dead=false,nid=1,busy=0,pend=null;const scEl=mk('b',{text:'0'}),bestEl=mk('b',{text:String(st.best||0)}),board=mk('div',{class:'t2b'},...Array.from({length:16},()=>mk('i',{class:'t2-bg'})));
 root.append(mk('div',{class:'gm-stage'},gmStat(['Punkte',scEl],['Rekord',bestEl]),board,mk('p',{class:'gm-hint',text:'Pfeiltasten oder wischen. Gleiche Zahlen verschmelzen zur doppelten Zahl.'})));tools.append(mk('button',{type:'button',class:'mini',onclick:()=>fresh()},'Neues Spiel'));
 const pos=(el,t)=>{el.style.setProperty('--r',t.r);el.style.setProperty('--c',t.c);};
 function mkTile(v,r,c,cls){const t={id:nid++,v,r,c,el:mk('div',{class:'t2-t v'+Math.min(v,4096)+(cls?' '+cls:'')},mk('span',{text:String(v)}))};pos(t.el,t);board.append(t.el);tiles.push(t);return t;}
