@@ -829,6 +829,23 @@ body.tb-lib .tb.on{background:var(--bg)}
 @media (max-width:760px){.kt{--cw:clamp(44px,11.5vw,62px);min-height:500px}.kt-hand{width:calc(100% - 16px)}.kt-seat.s0{bottom:calc(var(--cw)*1.75 + 6px);left:10px}.kt-seat.s1{left:8px}.kt-seat.s3{right:8px}
 .kt-who{padding:4px 10px 4px 4px}.kt-av{width:32px;height:32px;font-size:14px}.kt-nm b{font-size:12.5px}.kt-nm small{font-size:11px}.kt-info{max-width:calc(100% - 28px);top:auto;bottom:calc(var(--cw)*1.75 + 60px);left:10px}.kt-seat.s2{top:10px}
 .kt-coach{left:10px;right:10px;width:auto;top:auto;bottom:calc(var(--cw)*1.75 + 104px)}.kt-tools{bottom:calc(var(--cw)*1.75 + 8px);right:10px}.sk-rp{grid-template-columns:repeat(2,1fr)}.sk-pr{flex-direction:column;gap:4px}.sk-pr>b{padding-top:0}}
+
+/* Münze für Klopfen, Kontra und Re */
+.kt-coin{display:flex;align-items:center;gap:9px;border:0;margin:0;background:rgba(0,0,0,.3);color:#fff;font:inherit;padding:5px 15px 5px 5px;border-radius:999px;cursor:pointer;box-shadow:0 0 0 1.5px rgba(255,214,51,.6),0 8px 20px -10px rgba(0,0,0,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:ktPop .3s ease-out;transition:opacity .3s .35s,transform .3s .35s;perspective:300px}
+.kt-coin:hover .kt-cd{transform:translateY(-2px) rotate(-12deg)}
+.kt-coin:focus-visible{outline:2px solid #ffd633;outline-offset:3px}
+.kt-cd{position:relative;flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;color:#6b4100;background:radial-gradient(circle at 34% 28%,#fff6c4 0,#f7d24f 36%,#d99c16 70%,#a86d05 100%);box-shadow:inset 0 0 0 3px rgba(255,236,150,.6),inset 0 -4px 7px rgba(110,60,0,.45),0 4px 10px -2px rgba(0,0,0,.5);transition:transform .2s;animation:ktCoin 1.6s ease-in-out infinite}
+.kt-cd>span{position:relative;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.kt-cr{position:absolute;left:-5px;top:-5px;width:52px;height:52px;transform:rotate(-90deg);overflow:visible}
+.kt-cr circle{fill:none;stroke:#ffd633;stroke-width:3;stroke-linecap:round;stroke-dasharray:154;stroke-dashoffset:0;animation:ktRing var(--ms,3000ms) linear forwards}
+.kt-cl{display:flex;flex-direction:column;line-height:1.15;text-align:left}.kt-cl b{font-size:14.5px}.kt-cl small{font-size:11.5px;opacity:.78;white-space:nowrap}
+.kt-coin.flip .kt-cd{animation:ktFlip .55s ease-in-out}
+.kt-coin.out{opacity:0;transform:scale(.7);pointer-events:none}
+@keyframes ktCoin{0%,100%{box-shadow:inset 0 0 0 3px rgba(255,236,150,.6),inset 0 -4px 7px rgba(110,60,0,.45),0 4px 10px -2px rgba(0,0,0,.5),0 0 0 0 rgba(255,214,51,0)}50%{box-shadow:inset 0 0 0 3px rgba(255,236,150,.6),inset 0 -4px 7px rgba(110,60,0,.45),0 4px 10px -2px rgba(0,0,0,.5),0 0 0 7px rgba(255,214,51,.22)}}
+@keyframes ktRing{to{stroke-dashoffset:154}}
+@keyframes ktFlip{from{transform:rotateY(0) scale(1)}50%{transform:rotateY(360deg) scale(1.2)}to{transform:rotateY(720deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.kt-cd,.kt-coin.flip .kt-cd{animation:none}}
+@media (max-width:760px){.kt-cd{width:36px;height:36px;font-size:12.5px}.kt-cr{width:46px;height:46px}.kt-coin{padding:4px 12px 4px 4px;gap:7px}.kt-cl b{font-size:13px}.kt-cl small{font-size:10.5px}}
 /* Ende Spiele */
 /* Lernplan */
 .ex{position:fixed;inset:0;z-index:55;background:var(--desk);display:flex;flex-direction:column;animation:tdIn .34s cubic-bezier(.2,.8,.2,1)}
@@ -4740,6 +4757,9 @@ async function deal(dealer,per,start,giveMe){const pt=seatPt(dealer),order=[1,2,
 b.style.left=pt.x-er.left+'px';b.style.top=pt.y-er.top+'px';gmAnim(b,[{transform:'translate(-50%,-50%) scale(.6) rotate(0)'},{transform:`translate(calc(-50% + ${to.x-pt.x}px),calc(-50% + ${to.y-pt.y}px)) scale(.9) rotate(${180+q*7}deg)`}],{duration:300*tempo,delay:q*40*tempo,easing:'cubic-bezier(.3,.7,.3,1)',fill:'forwards'});setTimeout(()=>b.remove(),(300+q*40)*tempo+40);q++;}
 if(p)setFan(p,(start||0)+per);}giveMe();await W(320+q*40);}
 /* bubbles, badges, info */
+function coin(o){const b=mk('button',{type:'button',class:'kt-coin','aria-label':o.t+(o.sub?' – '+o.sub:'')}),d=mk('i',{class:'kt-cd'});d.innerHTML=(o.ms?'<svg class="kt-cr" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24.5"/></svg>':'')+'<span>×2</span>';
+b.append(d,mk('span',{class:'kt-cl'},mk('b',{text:o.t}),o.sub?mk('small',{text:o.sub}):null));if(o.ms)b.style.setProperty('--ms',o.ms+'ms');let closed=false;
+const ctl={el:b,close(){if(closed)return;closed=true;b.classList.add('out');setTimeout(()=>b.remove(),900);}};b.addEventListener('click',()=>{if(closed)return;b.classList.add('flip');o.click&&o.click();ctl.close();});seats[0].box.append(b);return ctl;}
 function say(p,t,ms){const b=seats[p].bub;b.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('on'),(ms||1700)*Math.max(.7,tempo));}
 function badges(p,list){seats[p].badges.replaceChildren(...list.map(x=>mk('span',{class:'kt-bdg '+(x.c||''),text:x.t})));}
 function setInfo(chips){const old=new Map([...info.children].map(e=>[e.dataset.k,e]));info.replaceChildren(...chips.filter(Boolean).map(x=>{if(typeof x==='string')x={t:x};const key=(x.c||'')+'|'+(x.card||'')+'|'+x.t;if(old.has(key))return old.get(key);const e=mk('span',{class:'kt-chip '+(x.c||''),title:x.title||null,'data-k':key},...(x.card?[mk('i',{class:'kt-mini','data-c':x.card,style:`background-image:${BK.url(x.card)}`})]:[]),x.t);return e;}));}
@@ -4751,7 +4771,7 @@ setTimeout(()=>{const b=panel.querySelector('.btn.pri')||panel.querySelector('.b
 function sub(p,t,cls){seats[p].sub.textContent=t;seats[p].sub.className=cls||'';}
 function tricks(p,n){seats[p].tk.textContent=n?String(n):'';seats[p].tk.classList.toggle('on',!!n);}
 function pulse(p){gmAnim(seats[p].av,[{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:420});}
-return{el,center,hand,tools:tl,seats,W,setFan,setHand,askCard,markLegal,hint,play,collect,clearCenter,deal,say,badges,setInfo,coachSay,prompt,sub,tricks,pulse,
+return{el,center,hand,tools:tl,seats,W,setFan,setHand,askCard,markLegal,hint,play,collect,clearCenter,deal,say,coin,badges,setInfo,coachSay,prompt,sub,tricks,pulse,
 set tempo(v){tempo=v;},get tempo(){return tempo;},get alive(){return alive;},kill(){alive=false;for(const t of timers)clearTimeout(t);timers.clear();removeEventListener('resize',layout);},felt(f){el.className='kt kt-'+f;},cards(deck,back){BK.mode({deck,back});el.style.setProperty('--back',BK.url('back'));el.querySelectorAll('.kc').forEach(k=>{k.style.backgroundImage=BK.url(k.dataset.c);});el.querySelectorAll('.kt-mini[data-c]').forEach(k=>{k.style.backgroundImage=BK.url(k.dataset.c);});}};}
 /* ---- Schafkopf: Regeln, Abrechnung, Bots ---- */
 const SKC=(()=>{
@@ -4901,9 +4921,13 @@ const want=[];for(const p of order){const w=await io.ask(Rd,p,'want',{});await i
 let best=null,owner=-1;for(const p of want){const min=best?grank(best)+1:1;const g=await io.ask(Rd,p,'game',{min,cur:best,owner});if(!g){await io.ev('drop',{p});continue;}
 if(best&&owner>=0){const g2=await io.ask(Rd,owner,'match',{min:grank(g),cg:g,by:p});if(g2){best=g2;await io.ev('claim',{p:owner,g:g2,match:true});await io.ev('drop',{p});continue;}}best=g;owner=p;await io.ev('claim',{p,g});}
 if(!best){if(C.modes.ramsch){best={t:'ramsch'};owner=-1;}else{await io.ev('zam',Rd);return{zam:true,R:Rd};}}
-Rd.g=best;Rd.decl=owner>=0?[owner]:[];for(let p=0;p<4;p++)Rd.hands[p]=sortHand(Rd.hands[p],best);await io.ev('game',Rd);
-if(C.modes.kontra&&best.t!=='ramsch'){const ruf=best.t==='sau'?best.s+'A':null;let k=false;for(const p of order){if(p===owner||(ruf&&hands[p].includes(ruf)))continue;if(await io.ask(Rd,p,'kontra',{})){Rd.mult*=2;k=true;await io.ev('kontra',{p});break;}}
-if(k){const side=[owner,...[0,1,2,3].filter(p=>ruf&&hands[p].includes(ruf))];for(const p of side){if(await io.ask(Rd,p,'re',{})){Rd.mult*=2;await io.ev('re',{p});break;}}}}
+Rd.g=best;Rd.decl=owner>=0?[owner]:[];for(let p=0;p<4;p++)Rd.hands[p]=sortHand(Rd.hands[p],best);
+/* Kontra and Re: bots decide right away; with io.coin the human uses a coin on the table instead of being asked */
+if(C.modes.kontra&&best.t!=='ramsch'){const ruf=best.t==='sau'?best.s+'A':null,side=[owner,...[0,1,2,3].filter(p=>p!==owner&&ruf&&Rd.hands0[p].includes(ruf))],bot=p=>!(io.coin&&p===0);Rd.kon={by:-1,re:-1,side};
+Rd.kontra=async(p,ask)=>{if(Rd.kon.by>=0||side.includes(p))return false;Rd.kon.by=p;Rd.mult*=2;await io.ev('kontra',{p});for(const q of side){if(!bot(q))continue;if(await(ask||io.ask)(Rd,q,'re',{})){Rd.kon.re=q;Rd.mult*=2;await io.ev('re',{p:q});break;}}return true;};
+Rd.re=async p=>{if(Rd.kon.by<0||Rd.kon.re>=0||!side.includes(p))return false;Rd.kon.re=p;Rd.mult*=2;await io.ev('re',{p});return true;};}
+await io.ev('game',Rd);
+if(Rd.kon){for(const p of order){if(Rd.kon.by>=0)break;if(Rd.kon.side.includes(p)||(io.coin&&p===0))continue;if(await io.ask(Rd,p,'kontra',{})){await Rd.kontra(p);break;}}}
 let leader=order[0];for(let t=0;t<8;t++){Rd.trick=[];Rd.leader=leader;for(let i=0;i<4;i++){const p=(leader+i)%4,L=legal(Rd.hands[p],Rd.trick.map(x=>x.c),best,Rd.st);let c=await io.ask(Rd,p,'play',{L});if(!L.includes(c))c=L[0];
 if(Rd.trick.length){const ls=es(Rd.trick[0].c,best);if(es(c,best)!==ls)Rd.voids[p].add(ls);if(best.t==='sau'&&!Rd.st.calledDone&&ls===best.s&&c!==best.s+'A')Rd.notRuf.add(p);}
 Rd.hands[p]=Rd.hands[p].filter(x=>x!==c);Rd.trick.push({p,c});await io.ev('play',{p,c,R:Rd});}
@@ -4967,7 +4991,8 @@ if(set.modes.fwenz)row('Farbwenz',['E','G','H','S'].map(s=>btn({t:'fwenz',s},SKC
 if(set.modes.tout){const c=mk('input',{type:'checkbox'});c.checked=tout;c.onchange=()=>{tout=c.checked;draw();};box.append(mk('label',{class:'sk-ck sk-tout'},c,mk('span',{text:'Tout ansagen – alle Stiche, zählt doppelt'})));}};
 draw();box._bind=f=>{bind=f;};return box;}
 async function humanAsk(R,type,d){T.seats[0].box.classList.add('act');try{
-if(type==='klopf'){return await T.prompt({title:'Klopfen?',text:'Du siehst deine ersten vier Karten. Wer klopft, verdoppelt den Preis des Spiels.',buttons:[{t:'Nicht klopfen',v:false},{t:'Klopfen',v:true,c:'pri'}]});}
+if(type==='klopf'){const ms=Math.round(Math.max(2400,3600*set.tempo));if(set.tut){const rec=SKC.botAsk(R,0,'klopf',d,'fort',set.modes,set.T);T.coachSay(['Willst du klopfen? Dann tipp auf die Münze neben deinem Namen – das verdoppelt den Preis. Sonst geht’s gleich weiter.',rec?'Mit diesen vier Karten könnte sich Klopfen lohnen.':'Mit diesen vier Karten würde ich nicht klopfen.']);}
+return await new Promise(res=>{let done=false,t=0;const fin=v=>{if(done)return;done=true;clearTimeout(t);ctl.close();res(v);},ctl=T.coin({t:'Klopfen',sub:'Münze antippen',ms,click:()=>fin(true)});t=setTimeout(()=>fin(false),ms);});}
 if(type==='want'){const rec=SKC.bid(R.hands[0],SKC.options(R.hands[0],set.modes,1),'fort');humanTurn={kind:'bid',rec:rec?SKC.gname(rec):null};tipB.hidden=!set.tut;
 if(set.tut)T.coachSay([rec?`Mit deinem Blatt wäre ${SKC.gname(rec)} gut spielbar.`:'Dein Blatt ist eher zum Mitspielen: Sag lieber „Weiter“.','Fürs Sauspiel brauchst du ungefähr vier bis fünf Trümpfe, darunter ein paar Ober oder Unter.']);
 return await T.prompt({title:'Spielst du?',text:'Reihum sagt jeder, ob er ein Spiel hat.',buttons:[{t:'Weiter',v:false},{t:'I hätt a Spiel',v:true,c:'pri'}]});}
@@ -4977,10 +5002,15 @@ return await T.prompt({title,text,body,wide:true,buttons:[{t:type==='match'?'Las
 if(type==='kontra')return await T.prompt({title:'Kontra?',text:`${KTN[R.decl[0]]} spielt ${SKC.gname(R.g)}. Glaubst du, dass das schiefgeht? Kontra verdoppelt.`,buttons:[{t:'Nein',v:false},{t:'Kontra!',v:true,c:'pri'}]});
 if(type==='re')return await T.prompt({title:'Re?',text:'Gegen euch wurde Kontra gegeben. Mit Re verdoppelst du nochmal.',buttons:[{t:'Nein',v:false},{t:'Re!',v:true,c:'pri'}]});
 if(type==='play'){humanTurn={kind:'play',R};tipB.hidden=false;explainPlay(R,d.L);const c=await T.askCard(d.L);return c;}}finally{T.seats[0].box.classList.remove('act');humanTurn=null;tipB.hidden=true;}}
-const io={ask:async(R,p,type,d)=>{if(!alive)throw KTABORT;if(p===0)return humanAsk(R,type,d);T.seats[p].box.classList.add('act');try{await T.W(type==='play'?(set.lvl==='stamm'?240:420):type==='kontra'||type==='re'||type==='klopf'?260:520);
+let coinCtl=null;const quick=(R,p,type,d)=>SKC.botAsk(R,p,type,{...d,ms:0},set.lvl,set.modes,set.T);
+function coinOff(){if(coinCtl){coinCtl.close();coinCtl=null;}}
+function coinSync(R){if(!alive||!R||!R.kon||R.coinDone){coinOff();return;}const k=R.kon,mine=k.side.includes(0),want=mine?(k.by>=0&&k.re<0?'re':null):(k.by<0?'kontra':null);
+if(!want){coinOff();return;}if(coinCtl&&coinCtl.kind===want)return;coinOff();
+coinCtl=T.coin({t:want==='re'?'Re':'Kontra',sub:want==='re'?'gegen euch kam Kontra':'bis zu deiner ersten Karte',click:async()=>{coinCtl=null;R.coinDone=true;try{if(want==='re')await R.re(0);else await R.kontra(0,quick);}catch(e){if(e!==KTABORT)console.warn(e);}}});coinCtl.kind=want;}
+const io={coin:true,ask:async(R,p,type,d)=>{if(!alive)throw KTABORT;if(p===0)return humanAsk(R,type,d);T.seats[p].box.classList.add('act');try{await T.W(type==='play'?(set.lvl==='stamm'?240:420):type==='kontra'||type==='re'||type==='klopf'?260:520);
 if(!alive)throw KTABORT;return SKC.botAsk(R,p,type,{...d,ms:set.lvl==='stamm'?260:0},set.lvl,set.modes,set.T);}finally{T.seats[p].box.classList.remove('act');}},
 ev:async(type,d)=>{if(!alive)throw KTABORT;const R=d&&d.hands?d:d&&d.R;
-if(type==='deal'){R0=R;T.clearCenter();T.setHand([]);for(let p=0;p<4;p++){T.setFan(p,0);T.tricks(p,0);T.badges(p,p===R.dealer?[{t:'Geber'}]:[]);}T.setInfo([{t:'Geber: '+KTN[R.dealer]}]);T.coachSay(null);
+if(type==='deal'){coinOff();R0=R;T.clearCenter();T.setHand([]);for(let p=0;p<4;p++){T.setFan(p,0);T.tricks(p,0);T.badges(p,p===R.dealer?[{t:'Geber'}]:[]);}T.setInfo([{t:'Geber: '+KTN[R.dealer]}]);T.coachSay(null);
 await T.deal(R.dealer,4,0,()=>T.setHand(SKC.sortHand(R.hands[0].slice(0,4)),{from:R.dealer}));}
 else if(type==='deal2'){await T.deal(R.dealer,4,4,()=>T.setHand(SKC.sortHand(R.hands[0]),{from:R.dealer}));}
 else if(type==='klopf'){T.say(d.p,'Klopf, klopf!');await T.W(500);}
@@ -4989,12 +5019,12 @@ else if(type==='drop'){if(d.p)T.say(d.p,'Na, dann ned.',1300);await T.W(300);}
 else if(type==='claim'){T.say(d.p,(d.match?'I aa: ':'')+SKC.gname(d.g),2000);await T.W(d.p?900:400);}
 else if(type==='zam'){T.say(R.dealer,'Zamgschmissn – neu geben!',1800);T.setHand([]);for(let p=1;p<4;p++)T.setFan(p,0);await T.W(1300);}
 else if(type==='game'){const d0=R.decl[0];if(R.g.t==='ramsch')T.say(R.dealer,'Koana mog? Dann Ramsch!',1800);for(let p=0;p<4;p++)T.badges(p,[...(p===R.dealer?[{t:'Geber'}]:[]),...(p===d0?[{t:'Spieler',c:'gold'}]:[])]);R.declKnown=[d0];
-if(R.g.t==='sau'&&R.hands[0].includes(R.g.s+'A'))R.declKnown.push(0);T.setHand(R.hands[0]);gameChips(R);explainGame(R);await T.W(500);}
-else if(type==='kontra'||type==='re'){T.say(d.p,type==='kontra'?'Kontra!':'Re!',1600);gameChips(R0);await T.W(600);}
-else if(type==='play'){await T.play(d.p,d.c);const R1=d.R;if(R1.g.t==='sau'&&d.c===R1.g.s+'A'&&d.p!==R1.decl[0]){R1.declKnown=[R1.decl[0],d.p];const bs=[...(d.p===R1.dealer?[{t:'Geber'}]:[]),{t:'Partner',c:'gold'}];T.badges(d.p,bs);if(d.p)T.say(d.p,'Do is’ de Sau!',1300);}}
+if(R.g.t==='sau'&&R.hands[0].includes(R.g.s+'A'))R.declKnown.push(0);T.setHand(R.hands[0]);gameChips(R);explainGame(R);coinSync(R);await T.W(500);}
+else if(type==='kontra'||type==='re'){T.say(d.p,type==='kontra'?'Kontra!':'Re!',1600);gameChips(R0);coinSync(R0);await T.W(600);}
+else if(type==='play'){if(d.p===0&&d.R.kon&&!d.R.coinDone){d.R.coinDone=true;coinOff();}await T.play(d.p,d.c);const R1=d.R;if(R1.g.t==='sau'&&d.c===R1.g.s+'A'&&d.p!==R1.decl[0]){R1.declKnown=[R1.decl[0],d.p];const bs=[...(d.p===R1.dealer?[{t:'Geber'}]:[]),{t:'Partner',c:'gold'}];T.badges(d.p,bs);if(d.p)T.say(d.p,'Do is’ de Sau!',1300);}}
 else if(type==='trick'){const R1=d.R,w=d.w;T.tricks(w,R1.tr[w]);await T.collect(w,{mark:w,pause:set.lvl==='anf'||set.tut?900:650});T.pulse(w);gameChips(R1);
 if(set.tut){const pts=d.cards.reduce((a,c)=>a+SKC.aug(c),0),wc=R1.tricks[R1.tricks.length-1].by.find(x=>x.p===w).c;T.coachSay(`${w?KTN[w]+' sticht':'Du stichst'} mit ${BK.name(wc)} – ${pts} ${pts===1?'Auge':'Augen'}.`);}}
-else if(type==='end'){}}};
+else if(type==='end'){coinOff();}}};
 function rememberResult(R,res){const a=sk.acct;if(!a)return;for(let p=0;p<4;p++)a.bal[p]+=res.delta[p];a.n++;const g=R.g,who=g.t==='ramsch'?'alle':R.declFull.map(p=>KTN[p]).join(' + ');a.hist=(a.hist||[]).concat([{n:a.n,t:Date.now(),g:SKC.gname(g,true),who,d:res.delta}]).slice(-60);save();balances();}
 async function result(R,res){const g=R.g;let title,text,lose=false,draw=false;const inSide=R.declFull.includes(0);
 if(g.t==='ramsch'){if(res.durch!=null&&res.durch>=0){title=res.durch?`${KTN[res.durch]} macht einen Durchmarsch`:'Durchmarsch!';}else{const ls=res.losers;title=ls.includes(0)?'Du zahlst':'Glück gehabt';lose=ls.includes(0);text=`${ls.map(p=>KTN[p]).join(' und ')} ${ls.length>1?'haben':'hat'} mit ${res.pts[ls[0]]} Augen die meisten.`;}}
