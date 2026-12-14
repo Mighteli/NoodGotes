@@ -1,7 +1,7 @@
 {
  "v": 1,
  "src": "https://stundenplan.physiotherapieschule-cham.de/",
- "updated": "2026-12-13T08:35:18+00:00",
+ "updated": "2026-12-14T20:54:33+00:00",
  "weeks": [
   {
    "from": "2026-12-14",
@@ -433,8 +433,8 @@
        "label": "12.30 bis 14.00",
        "cells": [
         {
-         "s": "Anatomie",
-         "l": "Timo Tauer"
+         "s": "KG Geriatrie",
+         "l": "Markus Klein"
         },
         {
          "s": "Weihnachtsfeier",
@@ -453,10 +453,7 @@
       {
        "label": "14.15 bis 15.45",
        "cells": [
-        {
-         "s": "KG Geriatrie",
-         "l": "Markus Klein"
-        },
+        null,
         null,
         {
          "s": "KG Chirurgie",
@@ -496,7 +493,10 @@
       {
        "label": "08.15 bis 09.45",
        "cells": [
-        null,
+        {
+         "s": "KG Chirurgie",
+         "l": "Simone Bräu"
+        },
         {
          "s": "Klassenleiterstunde",
          "l": ""
@@ -520,10 +520,7 @@
       {
        "label": "10.00 bis 11.30",
        "cells": [
-        {
-         "s": "Anatomie",
-         "l": "Timo Tauer"
-        },
+        null,
         {
          "s": "Weihnachtsfeier",
          "l": ""
