@@ -1,7 +1,7 @@
 {
  "v": 1,
  "src": "https://stundenplan.physiotherapieschule-cham.de/",
- "updated": "2026-12-16T15:25:09+00:00",
+ "updated": "2026-12-16T23:03:59+00:00",
  "weeks": [
   {
    "from": "2026-12-14",
@@ -645,8 +645,8 @@
        "label": "12.30 bis 14.00",
        "cells": [
         {
-         "s": "Befund",
-         "l": "Peter Bosl"
+         "s": "Massage I",
+         "l": "Simone Baier"
         },
         {
          "s": "Weihnachtsfeier",
@@ -665,10 +665,7 @@
       {
        "label": "14.15 bis 15.45",
        "cells": [
-        {
-         "s": "Massage I",
-         "l": "Simone Baier"
-        },
+        null,
         null,
         {
          "s": "Unterrichtsprojekt",
