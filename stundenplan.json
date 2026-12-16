@@ -1,7 +1,7 @@
 {
  "v": 1,
  "src": "https://stundenplan.physiotherapieschule-cham.de/",
- "updated": "2026-12-16T00:23:15+00:00",
+ "updated": "2026-12-16T15:25:09+00:00",
  "weeks": [
   {
    "from": "2026-12-14",
@@ -107,7 +107,7 @@
          "l": "Timo Tauer"
         },
         {
-         "s": "KG Innere Medizin",
+         "s": "KG Chirurgie",
          "l": "Petra Kienberger"
         },
         {
@@ -352,10 +352,7 @@
        "cells": [
         null,
         null,
-        {
-         "s": "H²O",
-         "l": "Simone Baier"
-        },
+        null,
         null,
         null
        ],
