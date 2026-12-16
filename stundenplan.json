@@ -1,7 +1,7 @@
 {
  "v": 1,
  "src": "https://stundenplan.physiotherapieschule-cham.de/",
- "updated": "2026-12-14T20:54:33+00:00",
+ "updated": "2026-12-16T00:23:15+00:00",
  "weeks": [
   {
    "from": "2026-12-14",
@@ -65,8 +65,8 @@
          "l": "Dr. Aukofer"
         },
         {
-         "s": "KG Chir OK",
-         "l": "Petra Kienberger"
+         "s": "Anatomie",
+         "l": "Timo Tauer"
         }
        ],
        "t0": "10:00",
@@ -456,7 +456,7 @@
         null,
         null,
         {
-         "s": "KG Chirurgie",
+         "s": "Sportmedizin",
          "l": "Onlineunterricht"
         },
         null,
@@ -520,7 +520,10 @@
       {
        "label": "10.00 bis 11.30",
        "cells": [
-        null,
+        {
+         "s": "Weihnachtsfeier",
+         "l": "Frei zur Bearbeitung"
+        },
         {
          "s": "Weihnachtsfeier",
          "l": ""
