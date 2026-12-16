@@ -846,6 +846,14 @@ body.tb-lib .tb.on{background:var(--bg)}
 @keyframes ktFlip{from{transform:rotateY(0) scale(1)}50%{transform:rotateY(360deg) scale(1.2)}to{transform:rotateY(720deg) scale(1)}}
 @media (prefers-reduced-motion:reduce){.kt-cd,.kt-coin.flip .kt-cd{animation:none}}
 @media (max-width:760px){.kt-cd{width:36px;height:36px;font-size:12.5px}.kt-cr{width:46px;height:46px}.kt-coin{padding:4px 12px 4px 4px;gap:7px}.kt-cl b{font-size:13px}.kt-cl small{font-size:10.5px}}
+/* Eigenes Kartenblatt */
+.kimp{display:flex;flex-direction:column;gap:6px}
+.kimp-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kimp-row select{font:inherit;font-weight:600;padding:5px 8px;border-radius:9px;border:1px solid var(--line,#d0d4de);background:var(--card,#fff);color:inherit;min-width:96px}
+.kimp-th{display:flex;gap:3px;flex-wrap:wrap}
+.kimp-row canvas{width:30px;height:46px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.28)}
+.kimp-l{min-width:96px;font-weight:600}
+@media (max-width:760px){.kimp-row canvas{width:26px;height:40px}}
 /* Ende Spiele */
 /* Lernplan */
 .ex{position:fixed;inset:0;z-index:55;background:var(--desk);display:flex;flex-direction:column;animation:tdIn .34s cubic-bezier(.2,.8,.2,1)}
@@ -4711,13 +4719,78 @@ function back(){let d='';for(let y=-1;y<14;y++)for(let x=-1;x<9;x++){const cx=12
 return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 310"><defs><clipPath id="bkc"><rect x="12" y="12" width="176" height="286" rx="9"/></clipPath></defs><rect x="1.5" y="1.5" width="197" height="307" rx="15" fill="#fbf8f0" stroke="#cdc3ae" stroke-width="2"/><rect x="12" y="12" width="176" height="286" rx="9" fill="#2a6fdb"/><g clip-path="url(#bkc)">${d}</g><rect x="12" y="12" width="176" height="286" rx="9" fill="none" stroke="#1d4fa8" stroke-width="2"/><rect x="62" y="122" width="76" height="66" rx="12" fill="#fbf8f0" stroke="#1d4fa8" stroke-width="2"/><text x="100" y="164" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#1d4fa8">NG</text></svg>`;}
 const cache=new Map();const svgUrl=c=>{if(!cache.has(c))cache.set(c,'url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(c==='back'?back():face(c))+'")');return cache.get(c);};
 /* painted deck (karten/*.webp); falls back to the drawn SVG deck if the files are missing */
-let deck='paint',bk='rot',bad=false,pre=false;const file=c=>new URL('karten/'+c+'.webp',document.baseURI).href;
-const url=c=>{c=c||'back';return !bad&&(c==='back'?bk==='rot':deck==='paint')?'url("'+file(c)+'")':svgUrl(c);};
-function fallback(){if(bad)return;bad=true;document.querySelectorAll('.kc').forEach(e=>{e.style.backgroundImage=url(e.dataset.c);});document.querySelectorAll('.kt').forEach(e=>e.style.setProperty('--back',url('back')));document.querySelectorAll('.kt-mini[data-c]').forEach(e=>{e.style.backgroundImage=url(e.dataset.c);});}
+let deck='paint',bk='rot',bad=false,pre=false,own=null,ownP=null;const file=c=>new URL('karten/'+c+'.webp',document.baseURI).href;
+const url=c=>{c=c||'back';if((c==='back'?bk:deck)==='eigen'&&own&&own[c])return 'url("'+own[c]+'")';return !bad&&(c==='back'?bk!=='blau':deck!=='svg')?'url("'+file(c)+'")':svgUrl(c);};
+function refresh(){document.querySelectorAll('.kc').forEach(e=>{e.style.backgroundImage=url(e.dataset.c);});document.querySelectorAll('.kt').forEach(e=>e.style.setProperty('--back',url('back')));document.querySelectorAll('.kt-mini[data-c]').forEach(e=>{e.style.backgroundImage=url(e.dataset.c);});}
+function fallback(){if(bad)return;bad=true;refresh();}
+/* own deck: the person's own card images, kept in a separate local IndexedDB on this device only (never synced or exported) */
+function odb(){return new Promise(res=>{try{const q=indexedDB.open('noodgotes-karten',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null);q.onblocked=()=>res(null);}catch(e){res(null);}});}
+async function ownGet(){const db=await odb();if(!db)return null;return new Promise(res=>{try{const r=db.transaction('k').objectStore('k').get('deck');r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null);}catch(e){res(null);}});}
+async function ownPut(v){const db=await odb();if(!db)throw new Error('Der Gerätespeicher ist nicht verfügbar.');return new Promise((res,rej)=>{const tx=db.transaction('k','readwrite'),os=tx.objectStore('k');if(v)os.put(v,'deck');else os.delete('deck');tx.oncomplete=()=>res();tx.onerror=tx.onabort=()=>rej(tx.error||new Error('Speichern fehlgeschlagen'));});}
+function ownSet(d){if(own)for(const k in own)URL.revokeObjectURL(own[k]);own=null;if(d&&d.cards){own={};for(const k in d.cards)own[k]=URL.createObjectURL(d.cards[k]);if(d.back)own.back=URL.createObjectURL(d.back);}refresh();}
+function ownLoad(){if(!ownP)ownP=ownGet().then(d=>{ownSet(d);return d;}).catch(()=>null);return ownP;}
+async function ownSave(d){await ownPut(d);ownP=Promise.resolve(d);ownSet(d);}
+const ownInfo=()=>own?{cards:Object.keys(own).filter(k=>k!=='back').length,back:!!own.back}:null;
 function preload(){if(pre)return;pre=true;for(const c of[...all,'back']){const i=new Image();i.onerror=fallback;i.decoding='async';i.src=file(c);}}
-function mode(o){if(o){if(o.deck)deck=o.deck;if(o.back)bk=o.back;}if(deck==='paint'||bk==='rot')preload();}
+function mode(o){if(o){if(o.deck)deck=o.deck;if(o.back)bk=o.back;}if(deck!=='svg'||bk!=='blau')preload();if(deck==='eigen'||bk==='eigen')ownLoad();}
 function el(c,o={}){const e=document.createElement('div');e.className='kc'+(o.cls?' '+o.cls:'');e.style.backgroundImage=url(c||'back');if(c)e.dataset.c=c;e.setAttribute('role','img');e.setAttribute('aria-label',c?name(c):'verdeckte Karte');return e;}
-return{SU,SN,RK,RN,all,suit,rank,name,AUG,url,el,face,back,mode};})();
+return{SU,SN,RK,RN,all,suit,rank,name,AUG,url,el,face,back,mode,ownLoad,ownSave,ownInfo,refresh};})();
+/* ---------- Eigenes Kartenblatt: Bogen laden, Karten erkennen, nur lokal speichern ---------- */
+const KIMP={
+async img(file){const u=URL.createObjectURL(file);try{const im=new Image();im.decoding='async';im.src=u;await im.decode();return im;}finally{setTimeout(()=>URL.revokeObjectURL(u),8000);}},
+/* finds card rectangles: rows of cards separated by background, cards in a row separated by background */
+detect(im){const k=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),W=Math.max(1,Math.round(im.naturalWidth*k)),H=Math.max(1,Math.round(im.naturalHeight*k));
+const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(im,0,0,W,H);const px=g.getImageData(0,0,W,H).data;
+const fr=[[],[],[]],add=(x,y)=>{const i=(y*W+x)*4;fr[0].push(px[i]);fr[1].push(px[i+1]);fr[2].push(px[i+2]);};for(let x=0;x<W;x+=2){add(x,0);add(x,1);add(x,H-1);add(x,H-2);}for(let y=0;y<H;y+=2){add(0,y);add(1,y);add(W-1,y);add(W-2,y);}
+const bg=fr.map(a=>{a.sort((p,q)=>p-q);return a[a.length>>1];}),m=new Uint8Array(W*H);
+for(let i=0,j=0;j<W*H;i+=4,j++)m[j]=Math.max(Math.abs(px[i]-bg[0]),Math.abs(px[i+1]-bg[1]),Math.abs(px[i+2]-bg[2]))>14?1:0;
+const runs=(p,lim)=>{const o=[];let s=-1,gap=0;for(let i=0;i<p.length;i++){if(p[i]>lim){if(s<0)s=i;gap=0;}else if(s>=0&&++gap>1){o.push([s,i-gap+1]);s=-1;gap=0;}}if(s>=0)o.push([s,p.length-gap]);return o;},mid=a=>a.slice().sort((p,q)=>p-q)[a.length>>1]||0;
+const rp=new Float32Array(H);for(let y=0;y<H;y++){let c=0;for(let x=0;x<W;x++)c+=m[y*W+x];rp[y]=c;}
+let bands=runs(rp,Math.max(2,W*.004)).filter(b=>b[1]-b[0]>H*.04);const mh=mid(bands.map(b=>b[1]-b[0]));bands=bands.filter(b=>b[1]-b[0]>mh*.6);
+const rows=[];for(const[y0,y1]of bands){const h=y1-y0,cp=new Float32Array(W);for(let x=0;x<W;x++){let c=0;for(let y=y0;y<y1;y++)c+=m[y*W+x];cp[x]=c;}
+let cols=runs(cp,Math.max(1,h*.004));const mw=mid(cols.map(c=>c[1]-c[0]));cols=cols.filter(c=>c[1]-c[0]>mw*.6);
+const has=(y,x0,x1)=>{let c=0;for(let x=x0;x<x1;x++)c+=m[y*W+x];return c>(x1-x0)*.02;};
+rows.push(cols.map(([x0,x1])=>{let t=y0,b=y1;while(t<b&&!has(t,x0,x1))t++;while(b>t&&!has(b-1,x0,x1))b--;return{x:x0/k,y:t/k,w:(x1-x0)/k,h:(b-t)/k};}).filter(r=>r.h>0&&r.w/r.h>.38&&r.w/r.h<.95));}
+return rows.filter(r=>r.length);},
+/* 4 suit rows of 8 (7–Sau) or 9 (6–Sau) cards; one extra card at a row's end or on its own is the back */
+assign(rows){const f={};for(const r of rows)if(r.length>=8)f[r.length]=(f[r.length]||0)+1;let M=0,b=0;for(const n in f)if(f[n]>b||(f[n]===b&&+n<M)){b=f[n];M=+n;}
+if(M!==8&&M!==9)return null;const ranks=M===9?['6','7','8','9','10','U','O','K','A']:['7','8','9','10','U','O','K','A'],sr=[],ex=[];
+for(const r of rows){if(r.length===M)sr.push(r);else if(r.length===M+1){sr.push(r.slice(0,M));ex.push(r[M]);}else if(r.length<=2)ex.push(...r);}
+return sr.length>=4?{ranks,rows:sr.slice(0,4),back:ex[0]||null}:null;},
+/* first guess for the suit of each row: most red = Herz, most green = Gras, the other two in reading order Eichel, Schellen */
+guess(im,rows){const cv=document.createElement('canvas');cv.width=48;cv.height=74;const g=cv.getContext('2d',{willReadFrequently:true});
+const sc=rows.map(r=>{let red=0,grn=0,n=0;for(const c of r.slice(0,5)){g.clearRect(0,0,48,74);g.drawImage(im,c.x,c.y,c.w,c.h,0,0,48,74);const d=g.getImageData(0,0,48,74).data;for(let i=0;i<d.length;i+=4){const R=d[i],G=d[i+1],B=d[i+2];if(R>150&&G<95&&B<95)red++;else if(G>R+25&&G>B+15)grn++;n++;}}return{red:red/n,grn:grn/n};});
+const out=rows.map(()=>null),pick=(f,s)=>{let bi=-1,bv=-1e9;sc.forEach((v,i)=>{if(!out[i]&&f(v)>bv){bv=f(v);bi=i;}});if(bi>=0)out[bi]=s;};
+pick(v=>v.red-v.grn,'H');pick(v=>v.grn-v.red,'G');const rest=['E','S'];let j=0;return out.map(s=>s||rest[j++]||'E');},
+cut(im,r,W=320,H=496){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),ix=r.w*.012,iy=r.h*.008,rad=W*.075;
+const rr=(x,y,w,h,q)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,q);else g.rect(x,y,w,h);};rr(0,0,W,H,rad);g.save();g.clip();g.fillStyle='#fff';g.fillRect(0,0,W,H);g.imageSmoothingQuality='high';
+g.drawImage(im,r.x+ix,r.y+iy,r.w-2*ix,r.h-2*iy,0,0,W,H);g.restore();g.lineWidth=2;g.strokeStyle='rgba(0,0,0,.14)';rr(1,1,W-2,H-2,rad-1);g.stroke();return cv;},
+blob(cv){return new Promise(res=>cv.toBlob(b=>b?res(b):cv.toBlob(res,'image/png'),'image/webp',.9));}};
+
+/* the "Karten" section of the Schafkopf and Watten settings */
+function kDeckUI(s){const wrap=mk('div',{class:'kimp'}),inp=mk('input',{type:'file',accept:'image/*',hidden:''});let info=null,busy=false;
+const note=t=>mk('p',{class:'sk-note',text:t});
+function segs(){return mk('div',{class:'sk-row'},seg([['paint','Gemalt'],['svg','Klassisch'],['eigen','Eigenes']],s.deck,v=>{s.deck=v;draw();}),seg([['rot','Rückseite rot'],['blau','Rückseite blau-weiß'],['eigen','Eigene Rückseite']],s.back,v=>{s.back=v;draw();}));}
+function draw(){busy=false;const want=s.deck==='eigen'||s.back==='eigen',kids=[segs()];
+if(info)kids.push(note(`Eigenes Blatt geladen: ${info.cards} Karten${info.back?' und Rückseite':''}. Es liegt nur auf diesem Gerät und wird nirgends hochgeladen.`),mk('div',{class:'sk-row'},mk('button',{type:'button',class:'btn',onclick:()=>{inp.value='';inp.click();}},'Anderes Blatt laden …'),mk('button',{type:'button',class:'btn',onclick:async()=>{await BK.ownSave(null);info=null;if(s.deck==='eigen')s.deck='paint';if(s.back==='eigen')s.back='rot';draw();}},'Eigenes Blatt entfernen')));
+else{kids.push(note('Lade ein Bild mit deinen Karten: vier Reihen, eine Farbe pro Reihe, von der 7 (oder 6) bis zur Sau – die Rückseite gern als extra Karte am Ende der ersten Reihe. Das Bild bleibt nur auf diesem Gerät.'),mk('div',{class:'sk-row'},mk('button',{type:'button',class:want?'btn pri':'btn',onclick:()=>{inp.value='';inp.click();}},'Kartenbogen laden …')));}
+if(s.back==='eigen'&&info&&!info.back)kids.push(note('In deinem Bild war keine Rückseite – bis dahin wird die rote verwendet.'));
+wrap.replaceChildren(...kids,inp);}
+function fail(t){wrap.replaceChildren(segs(),note(t),mk('div',{class:'sk-row'},mk('button',{type:'button',class:'btn',onclick:()=>{inp.value='';inp.click();}},'Anderes Bild wählen …'),mk('button',{type:'button',class:'btn',onclick:draw},'Zurück')),inp);}
+inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;busy=true;wrap.replaceChildren(note('Erkenne die Karten …'),inp);
+let im,a;try{im=await KIMP.img(f);a=KIMP.assign(KIMP.detect(im));}catch(e){return fail('Dieses Bild ließ sich nicht öffnen. Versuch es mit einem PNG oder JPG.');}
+if(!a)return fail('Ich habe keine vier sauberen Kartenreihen gefunden. Am besten klappt ein gerades Bild ohne Schräglage, alle Karten mit etwas Abstand nebeneinander und einfarbigem Hintergrund.');
+const suits=KIMP.guess(im,a.rows),keep=a.ranks.map((r,i)=>r==='6'?-1:i).filter(i=>i>=0),cuts=a.rows.map(r=>keep.map(i=>KIMP.cut(im,r[i]))),bc=a.back?KIMP.cut(im,a.back):null;
+const rows=a.rows.map((r,i)=>{const sel=mk('select',{'aria-label':'Farbe dieser Reihe'},...['E','G','H','S'].map(x=>{const o=mk('option',{value:x,text:BK.SN[x]});if(x===suits[i])o.selected=true;return o;}));sel.onchange=()=>{suits[i]=sel.value;chk();};
+return mk('div',{class:'kimp-row'},sel,mk('div',{class:'kimp-th'},...cuts[i].map(c=>{const t=mk('canvas',{width:52,height:80});t.getContext('2d').drawImage(c,0,0,52,80);return t;})));});
+const warn=note(''),okB=mk('button',{type:'button',class:'btn pri',onclick:async()=>{okB.disabled=true;okB.textContent='Speichere …';try{const cards={};
+for(let i=0;i<4;i++)for(let j=0;j<keep.length;j++)cards[suits[i]+a.ranks[keep[j]]]=await KIMP.blob(cuts[i][j]);
+await BK.ownSave({cards,back:bc?await KIMP.blob(bc):null,created:Date.now()});info=BK.ownInfo();s.deck='eigen';if(bc)s.back='eigen';draw();toast('Eigenes Kartenblatt gespeichert');}
+catch(e){okB.disabled=false;okB.textContent='Übernehmen';warn.textContent='Speichern hat nicht geklappt: '+(e&&e.message||e);}}},'Übernehmen');
+function chk(){const ok=new Set(suits).size===4;okB.disabled=!ok;warn.textContent=ok?'Prüf kurz, ob jede Reihe die richtige Farbe hat. Die 6er werden nicht gebraucht.':'Jede Farbe darf nur einmal vorkommen.';}
+const back=bc?mk('div',{class:'kimp-row'},mk('span',{class:'kimp-l',text:'Rückseite'}),(()=>{const t=mk('canvas',{width:52,height:80});t.getContext('2d').drawImage(bc,0,0,52,80);return t;})()):note('Keine Rückseite gefunden – du kannst die rote oder blau-weiße nehmen.');
+wrap.replaceChildren(note(`${4*keep.length} Karten erkannt.`),...rows,back,warn,mk('div',{class:'sk-row'},okB,mk('button',{type:'button',class:'btn',onclick:draw},'Abbrechen')),inp);chk();};
+draw();BK.ownLoad().then(()=>{info=BK.ownInfo();if(!busy)draw();});return wrap;}
 /* ---- Kartentisch für Schafkopf und Watten ---- */
 const KTN=['Du','Elena','Alex','Luisa'],KTC=['#4c6ef5','#d6336c','#e8890c','#0ca678'];
 const KTABORT={abort:true};
@@ -4948,7 +5021,7 @@ const st=mk('input',{class:'inp',type:'number',step:'1',value:String((s.start||0
 const body=mk('div',{class:'sk-set'},mk('h4',{text:'Spielstärke'}),seg(Object.entries(SKLV),s.lvl,v=>{s.lvl=v;if(v==='anf'){s.tut=true;tut.checked=true;}}),mk('label',{class:'sk-ck'},tut,mk('span',{text:'Tutorial: Regeln erklären und Tipps zeigen'})),
 mk('h4',{text:'Tarif'}),mk('div',{class:'sk-tg'},eur('sau','Sauspiel'),eur('solo','Solo, Wenz, Geier'),eur('lauf','je Laufendem'),eur('bettel','Bettel'),eur('ramsch','Ramsch')),mk('p',{class:'sk-note',text:'Schneider und Schwarz kosten jeweils einen Sauspieltarif extra. Laufende zählen ab 3, bei Wenz und Geier ab 2. Tout zählt doppelt, Klopfen, Kontra und Re verdoppeln.'}),
 mk('h4',{text:'Spielarten'}),mk('div',{class:'sk-cg'},ck('sau','Sauspiel',true),ck('solo','Farbsolo'),ck('wenz','Wenz'),ck('geier','Geier'),ck('fwenz','Farbwenz'),ck('fgeier','Farbgeier'),ck('bettel','Bettel'),ck('tout','Tout'),ck('ramsch','Ramsch, wenn keiner spielt'),ck('kontra','Kontra und Re'),ck('klopfen','Klopfen')),
-mk('h4',{text:'Tisch'}),mk('div',{class:'sk-row'},seg([['gruen','Grün'],['blau','Blau'],['holz','Holz'],['nacht','Nacht']],s.felt,v=>{s.felt=v;}),seg([[1.4,'Gemütlich'],[1,'Normal'],[.6,'Flott']],s.tempo,v=>{s.tempo=v;})),mk('h4',{text:'Karten'}),mk('div',{class:'sk-row'},seg([['paint','Gemalt'],['svg','Klassisch']],s.deck,v=>{s.deck=v;}),seg([['rot','Rückseite rot'],['blau','Rückseite blau-weiß']],s.back,v=>{s.back=v;})),
+mk('h4',{text:'Tisch'}),mk('div',{class:'sk-row'},seg([['gruen','Grün'],['blau','Blau'],['holz','Holz'],['nacht','Nacht']],s.felt,v=>{s.felt=v;}),seg([[1.4,'Gemütlich'],[1,'Normal'],[.6,'Flott']],s.tempo,v=>{s.tempo=v;})),mk('h4',{text:'Karten'}),kDeckUI(s),
 withStart?mk('label',{class:'sk-tf sk-start'},mk('span',{text:'Startguthaben pro Person'}),st,mk('em',{text:'€'})):null);body._get=()=>s;return body;}
 function skRules(){return mk('div',{class:'sk-rules'},
 mk('p',{text:'Vier Spieler, 32 Karten, jeder bekommt acht. Wer spielt, braucht mit seiner Partei mindestens 61 von 120 Augen. Augen: Sau 11, Zehner 10, König 4, Ober 3, Unter 2, 9-8-7 nichts.'}),
@@ -5122,7 +5195,7 @@ if(a)ch.push({t:`Bummerl: Wir ${a.bum[0]} · Die ${a.bum[1]}`,c:'soft'});T.setIn
 function setBody(withNew){const s={...set};const ck=(k,l)=>{const i=mk('input',{type:'checkbox'});i.checked=!!s[k];i.onchange=()=>{s[k]=i.checked;};return mk('label',{class:'sk-ck'},i,mk('span',{text:l}));};const tut=mk('input',{type:'checkbox'});tut.checked=!!s.tut;tut.onchange=()=>{s.tut=tut.checked;};
 const b=mk('div',{class:'sk-set'},mk('h4',{text:'Spielstärke'}),seg(Object.entries(SKLV),s.lvl,v=>{s.lvl=v;if(v==='anf'){s.tut=true;tut.checked=true;}}),mk('label',{class:'sk-ck'},tut,mk('span',{text:'Tutorial: Regeln erklären, Deuten übersetzen und Tipps zeigen'})),
 mk('h4',{text:'Ausgemacht wird'}),mk('div',{class:'sk-row'},mk('span',{class:'sk-lab',text:'Gespielt bis'}),seg([[11,'11'],[13,'13'],[15,'15'],[18,'18']],s.target,v=>{s.target=v;})),mk('div',{class:'sk-cg'},ck('kr','Kritische: Max, Welli, Biesl'),ck('tz','Trumpfzwang, wenn Trumpf kommt'),ck('bieten','Bieten und Gehen'),ck('deuten','Deuten')),
-mk('h4',{text:'Tisch'}),mk('div',{class:'sk-row'},seg([['gruen','Grün'],['blau','Blau'],['holz','Holz'],['nacht','Nacht']],s.felt,v=>{s.felt=v;}),seg([[1.4,'Gemütlich'],[1,'Normal'],[.6,'Flott']],s.tempo,v=>{s.tempo=v;})),mk('h4',{text:'Karten'}),mk('div',{class:'sk-row'},seg([['paint','Gemalt'],['svg','Klassisch']],s.deck,v=>{s.deck=v;}),seg([['rot','Rückseite rot'],['blau','Rückseite blau-weiß']],s.back,v=>{s.back=v;})),
+mk('h4',{text:'Tisch'}),mk('div',{class:'sk-row'},seg([['gruen','Grün'],['blau','Blau'],['holz','Holz'],['nacht','Nacht']],s.felt,v=>{s.felt=v;}),seg([[1.4,'Gemütlich'],[1,'Normal'],[.6,'Flott']],s.tempo,v=>{s.tempo=v;})),mk('h4',{text:'Karten'}),kDeckUI(s),
 withNew?null:mk('p',{class:'sk-note',text:'Ein anderes Ziel gilt ab dem nächsten Bummerl.'}));b._get=()=>s;return b;}
 async function settings(){const b=setBody(false);if(!await dialog({title:'Watten · Einstellungen',body:b,ok:'Übernehmen',wide:true}))return;wt.set=set=b._get();save();T.felt(set.felt);T.cards(set.deck,set.back);T.tempo=set.tempo;if(!set.tut)T.coachSay(null);scoreChips(null);toast('Gilt ab der nächsten Runde.');}
 async function account(){const a=wt.acct,body=mk('div',{class:'sk-acc'});if(a){body.append(mk('div',{class:'wt-bum'},...[0,1].map(t=>mk('div',{class:'wt-bt'},mk('b',{text:t?'Elena & Luisa':'Du & Alex'}),mk('div',{class:'wt-strokes'},...Array.from({length:Math.min(a.bum[t],40)},(_,i)=>mk('i',{class:(i+1)%5===0?'x':''}))),mk('span',{text:a.bum[t]+' Bummerl'})))),mk('p',{class:'sk-note',text:`${a.n} ${a.n===1?'Spiel':'Spiele'} seit ${new Date(a.since).toLocaleDateString('de-DE')}`}));
